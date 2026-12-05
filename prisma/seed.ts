@@ -8,6 +8,10 @@ async function main() {
 
   // 1. Superadmin User (Harden with bcrypt cost 12 & env variables)
   const adminEmail = process.env.SEED_ADMIN_EMAIL || "admin@upitra.ac.id";
+  // The fallback password is public (this repo is public): never use it in production.
+  if (process.env.NODE_ENV === "production" && !process.env.SEED_ADMIN_PASSWORD) {
+    throw new Error("SEED_ADMIN_PASSWORD wajib diisi saat NODE_ENV=production");
+  }
   const adminPassword = process.env.SEED_ADMIN_PASSWORD || "AdminSecurePass!2026";
   const hashedPassword = await bcrypt.hash(adminPassword, 12);
   const admin = await prisma.user.upsert({
