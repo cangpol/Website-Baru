@@ -1,0 +1,197 @@
+# ==============================================================================
+# UPITRA VPS stack: one Caddy (HTTPS), one PostgreSQL, one container per app.
+#
+#   upitra.ac.id / www  -> website   (this repo, Next.js)
+#   pmb.upitra.ac.id    -> pmb-web   (PMB repo, React + nginx)
+#                          pmb-api   (PMB repo, Rust) for /api/*
+#
+# Folder layout expected on the server (see deploy/README.md):
+#   /opt/upitra/Website-Baru   <- this repo (compose runs from ./deploy)
+#   /opt/upitra/PMB            <- the PMB repo
+#
+# Only Caddy publishes ports (80/443). PostgreSQL sits on an internal network
+# with no route to the host or the internet.
+# ==============================================================================
+
+name: upitra
+
+x-logging: &logging
+  driver: json-file
+  options:
+    max-size: "20m"
+    max-file: "5"
+
+networks:
+  # Caddy + every app it proxies to. Also gives apps outbound internet (SMTP, Midtrans).
+  web:
+  # Database network: internal = no internet, no host access.
+  db:
+    internal: true
+  # PMB only: the PMB web container's nginx expects the API at host "api".
+  pmb:
+    internal: true
+
+volumes:
+  caddy-data:        # TLS certificates (keep it!)
+  caddy-config:
+  postgres-data:
+  pmb-uploads:       # files uploaded by applicants (back this up)
+  website-uploads:   # images uploaded in the website admin (back this up)
+
+services:
+  # ---------------------------------------------------------------------------
+  # Reverse proxy with automatic HTTPS (Let's Encrypt)
+  # ---------------------------------------------------------------------------
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"   # HTTP/3
+    environment:
+      ACME_EMAIL: ${ACME_EMAIL:?set ACME_EMAIL in .env}
+      MAIN_DOMAIN: ${MAIN_DOMAIN:-upitra.ac.id}
+      PMB_DOMAIN: ${PMB_DOMAIN:-pmb.upitra.ac.id}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+    networks: [web]
+    depends_on: [website, pmb-web, pmb-api]
+    logging: *logging
+
+  # ---------------------------------------------------------------------------
+  # PostgreSQL 16: one server, one database + user per app
+  # ---------------------------------------------------------------------------
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    shm_size: 256mb
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+      # Read only on the very first start, by postgres-init/01-create-app-databases.sh
+      PMB_DB_PASSWORD: ${PMB_DB_PASSWORD:?set PMB_DB_PASSWORD in .env}
+      WEBSITE_DB_PASSWORD: ${WEBSITE_DB_PASSWORD:?set WEBSITE_DB_PASSWORD in .env}
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+      - ./postgres-init:/docker-entrypoint-initdb.d:ro
+    networks: [db]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+    logging: *logging
+
+  # ---------------------------------------------------------------------------
+  # PMB backend (Rust/Axum). Runs its own SQL migrations on start.
+  # ---------------------------------------------------------------------------
+  pmb-api:
+    build:
+      context: ${PMB_DIR:-../../PMB}/apps/api
+    image: upitra/pmb-api:latest
+    restart: unless-stopped
+    environment:
+      APP_ENV: production
+      PORT: "8080"
+      API_HOST: 0.0.0.0
+      DATABASE_URL: postgres://pmb:${PMB_DB_PASSWORD}@postgres:5432/pmb
+      # Redis is only used by an informational health field; nothing needs it.
+      REDIS_URL: redis://127.0.0.1:6379
+      UPLOAD_DIR: /app/uploads
+      SESSION_SECRET: ${PMB_SESSION_SECRET:?set PMB_SESSION_SECRET in .env}
+      CORS_ORIGIN: https://${PMB_DOMAIN:-pmb.upitra.ac.id}
+      COOKIE_SECURE: "true"
+      PAYMENT_GATEWAY_PROVIDER: ${PMB_PAYMENT_GATEWAY_PROVIDER:-mock}
+      MOCK_PAYMENT_SECRET: ${PMB_MOCK_PAYMENT_SECRET:-}
+      MIDTRANS_SERVER_KEY: ${PMB_MIDTRANS_SERVER_KEY:-}
+      MIDTRANS_CLIENT_KEY: ${PMB_MIDTRANS_CLIENT_KEY:-}
+      MIDTRANS_IS_PRODUCTION: ${PMB_MIDTRANS_IS_PRODUCTION:-false}
+      WAJIB_VERIFIKASI_EMAIL: ${PMB_WAJIB_VERIFIKASI_EMAIL:-false}
+      SMTP_HOST: ${PMB_SMTP_HOST:-}
+      SMTP_PORT: ${PMB_SMTP_PORT:-587}
+      SMTP_USERNAME: ${PMB_SMTP_USERNAME:-}
+      SMTP_PASSWORD: ${PMB_SMTP_PASSWORD:-}
+      SMTP_FROM: ${PMB_SMTP_FROM:-}
+      RUST_LOG: info,tower_http=info
+    volumes:
+      - pmb-uploads:/app/uploads
+    networks:
+      web: {}
+      db: {}
+      pmb:
+        aliases: [api]
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://localhost:8080/api/health/ready || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+      start_period: 30s
+    logging: *logging
+
+  # ---------------------------------------------------------------------------
+  # PMB frontend (React build served by nginx)
+  # ---------------------------------------------------------------------------
+  pmb-web:
+    build:
+      context: ${PMB_DIR:-../../PMB}/apps/web
+    image: upitra/pmb-web:latest
+    restart: unless-stopped
+    networks: [web, pmb]
+    depends_on:
+      pmb-api:
+        condition: service_healthy
+    logging: *logging
+
+  # ---------------------------------------------------------------------------
+  # Main website (Next.js). website-migrate syncs the Prisma schema first.
+  # ---------------------------------------------------------------------------
+  website-migrate:
+    build:
+      context: ..
+      target: builder        # has the Prisma CLI; the slim runtime image does not
+    image: upitra/website-tools:latest
+    restart: "no"
+    command: ["npx", "prisma", "db", "push", "--skip-generate"]
+    environment:
+      DATABASE_URL: postgresql://website:${WEBSITE_DB_PASSWORD}@postgres:5432/website?schema=public
+      SEED_ADMIN_EMAIL: ${WEBSITE_SEED_ADMIN_EMAIL:-admin@upitra.ac.id}
+      SEED_ADMIN_PASSWORD: ${WEBSITE_SEED_ADMIN_PASSWORD:-}
+    networks: [db]
+    depends_on:
+      postgres:
+        condition: service_healthy
+    logging: *logging
+
+  website:
+    build:
+      context: ..
+    image: upitra/website:latest
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+      PORT: "3000"
+      DATABASE_URL: postgresql://website:${WEBSITE_DB_PASSWORD}@postgres:5432/website?schema=public
+      ADMIN_SESSION_SECRET: ${WEBSITE_SESSION_SECRET:?set WEBSITE_SESSION_SECRET in .env}
+      NEXTAUTH_SECRET: ${WEBSITE_SESSION_SECRET}
+      NEXTAUTH_URL: https://${MAIN_DOMAIN:-upitra.ac.id}
+      STORAGE_DRIVER: local
+    volumes:
+      - website-uploads:/app/uploads
+    networks: [web, db]
+    depends_on:
+      website-migrate:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:3000/api/health >/dev/null || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+      start_period: 30s
+    logging: *logging
