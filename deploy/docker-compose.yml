@@ -1,9 +1,10 @@
 # ==============================================================================
 # UPITRA VPS stack: one Caddy (HTTPS), one PostgreSQL, one container per app.
 #
-#   upitra.ac.id / www  -> website   (this repo, Next.js)
-#   pmb.upitra.ac.id    -> pmb-web   (PMB repo, React + nginx)
-#                          pmb-api   (PMB repo, Rust) for /api/*
+#   MAIN_DOMAIN (+ WWW_DOMAIN) -> website   (this repo, Next.js)
+#   PMB_DOMAIN                 -> pmb-web   (PMB repo, React + nginx)
+#                                 pmb-api   (PMB repo, Rust) for /api/*
+# Test names first (new.upitra.ac.id, pmb-new.upitra.ac.id), real names at cutover.
 #
 # Folder layout expected on the server (see deploy/README.md):
 #   /opt/upitra/Website-Baru   <- this repo (compose runs from ./deploy)
@@ -51,8 +52,9 @@ services:
       - "443:443/udp"   # HTTP/3
     environment:
       ACME_EMAIL: ${ACME_EMAIL:?set ACME_EMAIL in .env}
-      MAIN_DOMAIN: ${MAIN_DOMAIN:-upitra.ac.id}
-      PMB_DOMAIN: ${PMB_DOMAIN:-pmb.upitra.ac.id}
+      MAIN_DOMAIN: ${MAIN_DOMAIN:-new.upitra.ac.id}
+      WWW_DOMAIN: ${WWW_DOMAIN:-}
+      PMB_DOMAIN: ${PMB_DOMAIN:-pmb-new.upitra.ac.id}
     volumes:
       - ./Caddyfile:/etc/caddy/Caddyfile:ro
       - caddy-data:/data
@@ -103,7 +105,7 @@ services:
       REDIS_URL: redis://127.0.0.1:6379
       UPLOAD_DIR: /app/uploads
       SESSION_SECRET: ${PMB_SESSION_SECRET:?set PMB_SESSION_SECRET in .env}
-      CORS_ORIGIN: https://${PMB_DOMAIN:-pmb.upitra.ac.id}
+      CORS_ORIGIN: https://${PMB_DOMAIN:-pmb-new.upitra.ac.id}
       COOKIE_SECURE: "true"
       PAYMENT_GATEWAY_PROVIDER: ${PMB_PAYMENT_GATEWAY_PROVIDER:-mock}
       MOCK_PAYMENT_SECRET: ${PMB_MOCK_PAYMENT_SECRET:-}
@@ -180,7 +182,7 @@ services:
       DATABASE_URL: postgresql://website:${WEBSITE_DB_PASSWORD}@postgres:5432/website?schema=public
       ADMIN_SESSION_SECRET: ${WEBSITE_SESSION_SECRET:?set WEBSITE_SESSION_SECRET in .env}
       NEXTAUTH_SECRET: ${WEBSITE_SESSION_SECRET}
-      NEXTAUTH_URL: https://${MAIN_DOMAIN:-upitra.ac.id}
+      NEXTAUTH_URL: https://${MAIN_DOMAIN:-new.upitra.ac.id}
       STORAGE_DRIVER: local
     volumes:
       - website-uploads:/app/uploads

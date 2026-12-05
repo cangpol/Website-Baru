@@ -9,6 +9,9 @@ One server runs every UPITRA site in Docker:
 | (private, no address) | `postgres` | one database per app |
 | ports 80 and 443 | `caddy` | gets HTTPS certificates by itself |
 
+Until the cutover the sites run on the test names `new.upitra.ac.id` and
+`pmb-new.upitra.ac.id` (set in `.env`).
+
 Only Caddy is reachable from the internet. PostgreSQL has no open port; each app
 has its own database and login and cannot read the others.
 
@@ -19,24 +22,24 @@ Lines starting with `#` are comments; you do not type them.
 
 ## 0. Before you start: DNS
 
-HTTPS certificates are only issued once the domains point at the VPS. In the DNS
-panel for `upitra.ac.id`, create these **A records**:
+The real names (`upitra.ac.id`, `pmb.upitra.ac.id`) still point at the old
+servers, so the stack first runs on **test names**. These A records already exist:
 
 | Name | Value |
 |---|---|
-| `@` (upitra.ac.id) | `202.155.136.95` |
-| `www` | `202.155.136.95` |
-| `pmb` | `202.155.136.95` |
+| `new` (new.upitra.ac.id) | `202.155.136.95` |
+| `pmb-new` (pmb-new.upitra.ac.id) | `202.155.136.95` |
 
-Check from the VPS (each line must print `202.155.136.95`):
+`.env.example` is already set to these names. Check from the VPS (each line must
+print `202.155.136.95`):
 
 ```bash
-dig +short upitra.ac.id
-dig +short www.upitra.ac.id
-dig +short pmb.upitra.ac.id
+dig +short new.upitra.ac.id
+dig +short pmb-new.upitra.ac.id
 ```
 
-If `dig` is missing: `sudo apt install -y dnsutils`. DNS changes can take up to a few hours.
+If `dig` is missing: `sudo apt install -y dnsutils`. Moving the real names over
+is a separate step at the end: see **Going live** below.
 
 ## 1. Let your user run Docker (once)
 
@@ -132,7 +135,7 @@ docker compose logs -f caddy      # Ctrl+C to stop watching
 ```
 
 Look for `certificate obtained successfully` for each domain. Then open
-`https://upitra.ac.id` and `https://pmb.upitra.ac.id` in a browser.
+`https://new.upitra.ac.id` and `https://pmb-new.upitra.ac.id` in a browser.
 
 ## 5. First admin accounts
 
@@ -144,11 +147,21 @@ Look for `certificate obtained successfully` for each domain. Then open
 docker compose run --rm website-migrate npx prisma db seed
 ```
 
-Log in at `https://upitra.ac.id/admin/login` and change the password.
+Log in at `https://new.upitra.ac.id/admin/login` and change the password.
 
-**PMB:** do **not** run the PMB `seed` program on this server: it creates demo
-accounts with a publicly known password. See `docs/LAPORAN_PEMERIKSAAN_DAN_DEPLOY_VPS.md`
-in the PMB repo for creating the first Super Admin.
+**PMB:** create the first Super Admin with the `buat-superadmin` command
+(use the real name, email and phone number):
+
+```bash
+docker compose exec pmb-api /app/buat-superadmin --email admin@upitra.ac.id --nama "Nama Lengkap" --no-hp 081234567890
+```
+
+It prints a random temporary password once. Write it down, log in at
+`https://pmb-new.upitra.ac.id/login`, and change it. If the password is lost, run
+the same command with `--reset` at the end to get a new one.
+
+Do **not** run the PMB `seed` program on this server: it creates demo accounts
+with a publicly known password.
 
 ## 6. Daily backups
 
@@ -210,6 +223,56 @@ PMB outside busy hours.
 4. Add a `lms.{$MAIN_DOMAIN} { ... }` block to `Caddyfile` (an example is at the bottom).
 5. Add a DNS A record for `lms` pointing at the VPS.
 6. `docker compose up -d --build` and `docker compose restart caddy`.
+
+## Going live (cutover) and rolling back
+
+Do this only after everything works on the test names. Pick a quiet time.
+Below, "old" values are what the DNS panel shows today; write them down first.
+
+| Record | Old value (today) | New value |
+|---|---|---|
+| `upitra.ac.id` A | `117.20.58.44` | `202.155.136.95` |
+| `www` | (none, or whatever it is) | A `202.155.136.95` |
+| `pmb` | CNAME `lbpmb.civitas.id` | A `202.155.136.95` (delete the CNAME first) |
+| `mail` | CNAME `upitra.ac.id` | A `117.20.58.44` (see step 2) |
+
+Leave every other record alone (`sign`, `siper`, `sisdm`, `vote`, `ucc`,
+`immersion`, `spmi`, `backup`, `adminpmb`, the TXT records for email).
+
+**1. A day before: lower the TTL.** Set the TTL of the `upitra.ac.id` A record
+(and `www` if it exists) to `300`, then wait at least 4 hours (the old TTL is
+14400 seconds). This makes the switch, and any rollback, take minutes instead of hours.
+
+**2. Protect `mail`.** `mail.upitra.ac.id` is a CNAME to `upitra.ac.id`, so moving
+the main record would silently move `mail` to the new VPS too. Change `mail` to an
+**A record `117.20.58.44`** before the switch, so it keeps going where it goes today.
+
+**3. Back up.** On the VPS: `./scripts/backup.sh`.
+
+**4. Change DNS** to the new values in the table above.
+
+**5. Switch the stack to the real names.** On the VPS:
+
+```bash
+cd /opt/upitra/Website-Baru/deploy
+nano .env
+#   MAIN_DOMAIN=upitra.ac.id
+#   WWW_DOMAIN=www.upitra.ac.id
+#   PMB_DOMAIN=pmb.upitra.ac.id
+docker compose up -d
+docker compose logs -f caddy      # wait for "certificate obtained successfully"
+```
+
+**6. Check** `https://upitra.ac.id`, `https://www.upitra.ac.id` (should jump to
+`upitra.ac.id`), `https://pmb.upitra.ac.id`, and that log in works on both.
+Also check one old subdomain still works, for example `https://sign.upitra.ac.id`.
+
+**Rollback** (if something is wrong): put the old DNS values back
+(`upitra.ac.id` A `117.20.58.44`, `pmb` CNAME `lbpmb.civitas.id`). With TTL 300
+visitors are back on the old servers within minutes. Nothing on the VPS needs
+to change; anything saved on the new sites in the meantime stays in its database.
+
+**Afterwards:** the `new` and `pmb-new` records can be deleted, and the TTLs raised again.
 
 ## Useful commands
 

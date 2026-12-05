@@ -1,6 +1,6 @@
 # Caddy gets and renews HTTPS certificates by itself (Let's Encrypt).
 # This only works once the DNS A records point at this server.
-# Domains come from .env (MAIN_DOMAIN, PMB_DOMAIN) through docker-compose.yml.
+# Host names come from .env (MAIN_DOMAIN, WWW_DOMAIN, PMB_DOMAIN) through docker-compose.yml.
 
 {
 	email {$ACME_EMAIL}
@@ -17,16 +17,20 @@
 }
 
 # ---------------------------------------------------------------------------
-# Main website: www redirects to the bare domain
+# Main website. If WWW_DOMAIN is set, that name redirects to MAIN_DOMAIN.
 # ---------------------------------------------------------------------------
-www.{$MAIN_DOMAIN} {
-	redir https://{$MAIN_DOMAIN}{uri} permanent
-}
+{$MAIN_DOMAIN} {$WWW_DOMAIN} {
+	@other_name not host {$MAIN_DOMAIN}
+	redir @other_name https://{$MAIN_DOMAIN}{uri} permanent
 
-{$MAIN_DOMAIN} {
 	import security
 	encode zstd gzip
-	reverse_proxy website:3000
+	reverse_proxy website:3000 {
+		# The app sends HSTS with includeSubDomains + preload, which would force
+		# HTTPS on every *.upitra.ac.id host (sign, siper, sisdm, vote, ...),
+		# including ones on the old server. Replace it with a header for this host only.
+		header_down Strict-Transport-Security "max-age=31536000"
+	}
 }
 
 # ---------------------------------------------------------------------------
