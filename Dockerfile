@@ -4,6 +4,8 @@ RUN apk add --no-cache libc6-compat
 WORKDIR /app
 
 COPY package.json package-lock.json ./
+# npm ci runs the "postinstall: prisma generate" hook, which needs the schema.
+COPY prisma ./prisma
 RUN npm ci
 
 # 2. Builder stage
@@ -36,8 +38,10 @@ COPY --from=builder /app/prisma ./prisma
 COPY --from=builder /app/node_modules/.prisma ./node_modules/.prisma
 COPY --from=builder /app/node_modules/@prisma ./node_modules/@prisma
 
-# Prerender cache folder
-RUN mkdir .next && chown nextjs:nodejs .next
+# Prerender cache folder, plus the uploads folder (local storage driver writes to
+# /app/uploads). Creating it here owned by nextjs means a fresh Docker volume
+# mounted on it is writable by the app.
+RUN mkdir .next uploads && chown nextjs:nodejs .next uploads
 
 # Standalone build output
 COPY --from=builder --chown=nextjs:nodejs /app/.next/standalone ./
