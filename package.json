@@ -69,5 +69,8 @@
     "@vercel/oidc": {
       "@vercel/cli-config": "0.3.6"
     }
+  },
+  "engines": {
+    "node": ">=24.0.0"
   }
 }
