@@ -7,7 +7,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import FloatingWhatsApp from "@/components/FloatingWhatsApp";
 import AkademikCalendar from "@/components/AkademikCalendar";
-import { prodiList } from "@/lib/prodiData";
+import { prodiList, getProdiBySlug } from "@/lib/prodiData";
 
 interface AkademikBanner {
   title: string;
@@ -109,6 +109,8 @@ const shortRole = (role: string) => role.split(" / ")[0].replace(/\s*\(.*?\)\s*/
 export default function AkademikOverviewPage() {
   const [banner, setBanner] = useState<AkademikBanner>(defaultBanner);
   const [faculties, setFaculties] = useState<FakultasItem[]>(fakultasData);
+  // Foto utama prodi yang diganti dari admin (Program.coverImage), dikunci dengan slug halaman publik.
+  const [prodiCovers, setProdiCovers] = useState<Record<string, string>>({});
 
   useEffect(() => {
     fetch("/api/banner?page=akademik")
@@ -143,6 +145,16 @@ export default function AkademikOverviewPage() {
               };
             })
           );
+
+          // Hanya foto yang benar-benar disimpan admin (versi > 1); data awal seed tetap memakai foto bawaan.
+          const covers: Record<string, string> = {};
+          for (const fac of json.data as { programs?: { slug: string; coverImage?: string | null; version?: number }[] }[]) {
+            for (const prog of fac.programs ?? []) {
+              const pageSlug = getProdiBySlug(prog.slug)?.slug;
+              if (pageSlug && prog.coverImage && (prog.version ?? 1) > 1) covers[pageSlug] = prog.coverImage;
+            }
+          }
+          setProdiCovers(covers);
         }
       })
       .catch(() => {});
@@ -249,7 +261,7 @@ export default function AkademikOverviewPage() {
                 >
                   <div className="relative aspect-[16/10] w-full overflow-hidden bg-slate-100">
                     <Image
-                      src={prodiImages[p.slug] ?? p.heroImage}
+                      src={prodiCovers[p.slug] ?? prodiImages[p.slug] ?? p.heroImage}
                       alt={p.name}
                       fill
                       sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
