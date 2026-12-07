@@ -52,6 +52,12 @@ sudo bash setup-vps.sh
 ```
 
 Skrip berhenti sebelum `docker compose up` agar Anda mengisi `.env` (domain, SSO). Sesudahnya update otomatis lewat GitHub Actions atau `deploy/scripts/update.sh`.
+
+GitHub Actions (`.github/workflows/ci-cd.yml`) men-deploy setiap push ke `main` setelah CI lulus.
+Secret repo (Settings -> Secrets and variables -> Actions): `VPS_HOST`, `VPS_USER`,
+`VPS_SSH_KEY` (private key khusus deploy), `VPS_KNOWN_HOSTS` (hasil
+`ssh-keyscan -t ed25519 <IP>` yang dijalankan **di VPS**, agar host key dipin), dan opsional `VPS_PORT`.
+Tanpa secret ini job deploy gagal tanpa menyentuh server.
 Langkah manual di bawah tetap berlaku bila Anda tidak memakai skrip.
 
 ## 1. Let your user run Docker (once)
