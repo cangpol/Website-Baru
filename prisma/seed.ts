@@ -112,6 +112,8 @@ async function main() {
           featured: true,
           coverImage: "https://images.unsplash.com/photo-1523240795612-9a054b0db644?w=1200&auto=format&fit=crop&q=80",
         },
+        { name: "Hukum", slug: "hukum", degreeLevel: DegreeLevel.BACHELOR, degreeTitle: "S.H.", accreditation: "Coming Soon", campusLocation: "Surakarta", shortDesc: null, fullDesc: null, careerProspect: null, tuitionFeeEst: null, featured: false, coverImage: null },
+        { name: "Ilmu Komunikasi", slug: "ilmu-komunikasi", degreeLevel: DegreeLevel.BACHELOR, degreeTitle: "S.I.Kom.", accreditation: "Coming Soon", campusLocation: "Surakarta", shortDesc: null, fullDesc: null, careerProspect: null, tuitionFeeEst: null, featured: false, coverImage: null },
       ],
     },
     {
@@ -156,6 +158,7 @@ async function main() {
       slug: "health",
       description: "Fakultas Kesehatan UPITRA berfokus pada pendidikan tenaga kesehatan profesional, keselamatan kerja korporat, fisioterapi klinis, dan keperawatan vokasi dengan dukungan jejaring rumah sakit dan layanan kesehatan Triputra Group.",
       programs: [
+        { name: "Psikologi", slug: "psikologi", degreeLevel: DegreeLevel.BACHELOR, degreeTitle: "S.Psi.", accreditation: "Coming Soon", campusLocation: "Surakarta", shortDesc: null, fullDesc: null, careerProspect: null, tuitionFeeEst: null, featured: false, coverImage: null },
         {
           name: "Kesehatan & Keselamatan Kerja (K3)",
           slug: "kesehatan-dan-keselamatan-kerja",

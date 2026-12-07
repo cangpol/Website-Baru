@@ -6,6 +6,10 @@ import FloatingWhatsApp from "@/components/FloatingWhatsApp";
 import ProdiDetailView from "@/components/ProdiDetailView";
 import type { Metadata } from "next";
 import { getPublicProgramOverride } from "@/server/programs";
+import { prisma } from "@/lib/prisma";
+import ProdiSimpleView from "@/components/ProdiSimpleView";
+
+const findProgram = (slug: string) => prisma.program.findFirst({ where: { slug, deletedAt: null } }).catch(() => null);
 
 // Gabungkan data statis dengan perubahan dari admin (database).
 async function withOverride<T extends { slug: string; aliases: string[] }>(prodi: T): Promise<T> {
@@ -37,6 +41,9 @@ export async function generateMetadata({
   const { prodiSlug } = await params;
   const base = getProdiBySlug(prodiSlug);
   const prodi = base ? await withOverride(base) : undefined;
+
+  const added = prodi ? null : await findProgram(prodiSlug);
+  if (added) return { title: `${added.name} - Universitas Pignatelli Triputra`, description: added.shortDesc ?? undefined };
 
   if (!prodi) {
     return {
@@ -72,7 +79,9 @@ export default async function ProdiPage({
   const base = getProdiBySlug(prodiSlug);
 
   if (!base) {
-    notFound();
+    const added = await findProgram(prodiSlug);
+    if (!added) notFound();
+    return <ProdiSimpleView program={added} />;
   }
   const prodi = await withOverride(base);
 

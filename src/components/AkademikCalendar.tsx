@@ -1,15 +1,15 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import FullCalendar from "@fullcalendar/react";
 import dayGridPlugin from "@fullcalendar/daygrid";
 import listPlugin from "@fullcalendar/list";
-import type { DatesSetArg, EventInput, EventMountArg } from "@fullcalendar/core";
-import { ChevronDown, FileText } from "lucide-react";
+import type { DatesSetArg, EventClickArg, EventInput, EventMountArg } from "@fullcalendar/core";
+import { ChevronDown, FileText, X } from "lucide-react";
 import { CalendarEvent, generateAcademicCalendarPdf } from "@/lib/generateAcademicCalendarPdf";
 import "./akademik-calendar.css";
 
-type AgendaItem = CalendarEvent & { startAt?: string; endAt?: string };
+type AgendaItem = CalendarEvent & { startAt?: string; endAt?: string; registrationUrl?: string };
 
 const pad = (n: number) => String(n).padStart(2, "0");
 const toIso = (d: Date) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
@@ -35,6 +35,62 @@ function toCalendarInput(item: AgendaItem): EventInput {
     allDay: true,
     display: lastDay > item.start_date ? "block" : "list-item",
   };
+}
+
+// Tanggal dan jam ditampilkan persis seperti tersimpan (UTC), sama dengan kalendernya.
+const longDate = (iso: string) =>
+  new Date(`${iso}T00:00:00Z`).toLocaleDateString("id-ID", { weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+
+function schedule(e: AgendaItem) {
+  const date = e.end_date > e.start_date ? `${longDate(e.start_date)} – ${longDate(e.end_date)}` : longDate(e.start_date);
+  const time = e.startAt && !e.startAt.includes("T00:00:00") ? `${e.startAt.slice(11, 16)}${e.endAt ? `–${e.endAt.slice(11, 16)}` : ""}` : "";
+  return { date, time };
+}
+
+function EventDialog({ event, onClose }: { event: AgendaItem; onClose: () => void }) {
+  const ref = useRef<HTMLDialogElement>(null);
+  useEffect(() => {
+    if (!ref.current?.open) ref.current?.showModal();
+  }, []);
+  const { date, time } = schedule(event);
+  const rows = [["Tanggal", date], ["Waktu", time], ["Lokasi", event.location]].filter(([, v]) => v);
+
+  return (
+    <dialog
+      ref={ref}
+      onClose={onClose}
+      // Klik di luar kotak (latar gelap) menutup pop up.
+      onClick={(e) => e.target === e.currentTarget && ref.current?.close()}
+      aria-labelledby="agenda-judul"
+      className="m-auto w-[min(92vw,480px)] rounded-2xl p-0 shadow-2xl backdrop:bg-slate-900/60"
+    >
+      <div className="max-h-[80vh] space-y-4 overflow-y-auto p-6">
+        <div className="flex items-start justify-between gap-3">
+          <div>
+            <span className="rounded-full bg-blue-50 px-2.5 py-0.5 text-[11px] font-bold text-[#006bbd]">{event.category}</span>
+            <h3 id="agenda-judul" className="mt-2 text-lg font-extrabold leading-snug text-slate-900">{event.name}</h3>
+          </div>
+          <button type="button" onClick={() => ref.current?.close()} aria-label="Tutup" className="rounded-md p-1 text-slate-500 hover:bg-slate-100">
+            <X className="h-5 w-5" />
+          </button>
+        </div>
+        <dl className="space-y-1.5 text-sm">
+          {rows.map(([label, value]) => (
+            <div key={label} className="flex gap-3">
+              <dt className="w-16 shrink-0 font-semibold text-slate-500">{label}</dt>
+              <dd className="text-slate-800">{value}</dd>
+            </div>
+          ))}
+        </dl>
+        {event.description && <p className="whitespace-pre-line text-sm leading-relaxed text-slate-600">{event.description}</p>}
+        {/^https?:\/\//.test(event.registrationUrl ?? "") && (
+          <a href={event.registrationUrl} target="_blank" rel="noopener noreferrer" className="inline-block rounded-md bg-[#006bbd] px-4 py-2 text-xs font-bold text-white hover:bg-[#005a9e]">
+            Daftar Acara
+          </a>
+        )}
+      </div>
+    </dialog>
+  );
 }
 
 const showEventTooltip = ({ el, event }: EventMountArg) => {
@@ -80,6 +136,7 @@ export default function AkademikCalendar() {
               type?: string;
               description?: string;
               location?: string;
+              registrationUrl?: string;
             }): AgendaItem => ({
               id: item.id,
               startAt: item.startDate,
@@ -90,6 +147,7 @@ export default function AkademikCalendar() {
               category: item.type || "Akademik",
               description: item.description || "",
               location: item.location || "",
+              registrationUrl: item.registrationUrl || "",
             })
           )
         );
@@ -99,6 +157,11 @@ export default function AkademikCalendar() {
   }, []);
 
   const { year, month } = period;
+  const [selected, setSelected] = useState<AgendaItem | null>(null);
+  const handleEventClick = useCallback(
+    ({ event }: EventClickArg) => setSelected(events.find((e) => String(e.id) === event.id) ?? null),
+    [events]
+  );
   const calendarEvents = useMemo(() => events.map(toCalendarInput), [events]);
 
   const handleDatesSet = useCallback(({ view }: DatesSetArg) => {
@@ -133,10 +196,14 @@ export default function AkademikCalendar() {
           height="auto"
           events={calendarEvents}
           eventDidMount={showEventTooltip}
+          eventClick={handleEventClick}
+          eventInteractive
           datesSet={handleDatesSet}
           noEventsContent={EMPTY_TEXT[status]}
         />
       </div>
+
+      {selected && <EventDialog event={selected} onClose={() => setSelected(null)} />}
 
       {/* Dokumen kalender akademik */}
       <div className="flex items-center gap-3 rounded-xl bg-white p-3 shadow-[0_2px_8px_rgba(15,23,42,0.12)] ring-1 ring-slate-100 sm:p-4">

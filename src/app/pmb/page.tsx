@@ -23,6 +23,7 @@ export default async function PmbPage() {
   let programs: ProgramOption[] = [];
   try {
     programs = (await prisma.program.findMany({
+      where: { deletedAt: null, accreditation: { not: "Coming Soon" } },
       select: { id: true, name: true, degreeLevel: true },
       orderBy: { name: "asc" },
     })) as ProgramOption[];

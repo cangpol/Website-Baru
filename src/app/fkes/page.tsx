@@ -126,6 +126,7 @@ export default async function FakultasKesehatanPage() {
                     {prodi.desc}
                   </p>
 
+                  {prodi.prospek.length > 0 && (
                   <div className="pt-3 border-t border-slate-100 space-y-1.5">
                     <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Prospek Karir Utama:</span>
                     <div className="flex flex-wrap gap-1.5">
@@ -136,8 +137,12 @@ export default async function FakultasKesehatanPage() {
                       ))}
                     </div>
                   </div>
+                  )}
                 </div>
 
+                {prodi.akreditasi.toUpperCase() === "COMING SOON" ? (
+                  <span className="w-full inline-flex justify-center py-3 px-4 rounded-xl bg-amber-50 text-amber-800 font-bold text-xs">Coming Soon</span>
+                ) : (
                 <Link
                   href={`/${prodi.slug}`}
                   className="w-full inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-blue-50 text-blue-700 font-bold text-xs hover:bg-blue-600 hover:text-white transition-all shadow-xs"
@@ -145,6 +150,7 @@ export default async function FakultasKesehatanPage() {
                   <span>Detail Kurikulum & Pendaftaran</span>
                   <ArrowRight className="w-3.5 h-3.5" />
                 </Link>
+                )}
               </div>
             ))}
           </div>

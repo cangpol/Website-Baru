@@ -9,6 +9,7 @@ export default async function ProgramsPage() {
 
   try {
     programs = (await prisma.program.findMany({
+      where: { deletedAt: null },
       include: { faculty: true },
       orderBy: { name: "asc" },
     })) as unknown as ProgramItem[];

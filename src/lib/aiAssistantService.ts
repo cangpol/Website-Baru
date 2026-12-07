@@ -212,13 +212,13 @@ function categoryBoost(query: string, category: string): number {
 function detectIntent(message: string): string | null {
   const q = normalize(message);
 
-  if (/(kontak|wa|whatsapp|call center|hubungi|menghubungi|telepon|no hp|nomor (hp|wa|telepon|admisi|kontak))/.test(q)) {
+  if (/\b(kontak|wa|whatsapp|call center|hubungi|menghubungi|telepon|no hp|nomor (hp|wa|telepon|admisi|kontak))\b/.test(q)) {
     return INTENT_ENTRY_IDS.contact;
   }
-  if (/(lokasi|alamat|maps|letak)|dimana (kampus|upitra)|(kampus|upitra) (itu )?dimana/.test(q)) {
+  if (/\b(lokasi|alamat|maps|letak)\b|\bdimana (kampus|upitra)\b|\b(kampus|upitra) (itu )?dimana\b/.test(q)) {
     return INTENT_ENTRY_IDS.location;
   }
-  if (/(cara daftar|daftar pmb|link pmb|registrasi maba|link pendaftaran)/.test(q)) {
+  if (/\b(cara daftar|daftar pmb|link pmb|registrasi maba|link pendaftaran)\b/.test(q)) {
     return INTENT_ENTRY_IDS.register;
   }
   return null;

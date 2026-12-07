@@ -25,3 +25,23 @@
     text-align: center;
   }
 }
+
+/* Judul agenda dibungkus (tidak terpotong) dan terlihat bisa diklik. */
+.akademik-calendar .fc-daygrid-event {
+  cursor: pointer;
+  white-space: normal;
+  align-items: flex-start;
+}
+
+.akademik-calendar .fc-daygrid-event .fc-event-title {
+  overflow-wrap: anywhere;
+}
+
+.akademik-calendar .fc-daygrid-event .fc-daygrid-event-dot {
+  margin-top: 4px;
+  flex-shrink: 0;
+}
+
+.akademik-calendar .fc-list-event {
+  cursor: pointer;
+}

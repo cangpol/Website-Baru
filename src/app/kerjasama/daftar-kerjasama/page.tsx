@@ -1,5 +1,7 @@
 import { EXTRA_DEFAULTS } from "@/lib/pageContentExtra";
 import { getPageContentMerged } from "@/server/page-content";
+import { getMouList } from "@/server/partners";
+import { isSaved } from "@/server/saved";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import FloatingWhatsApp from "@/components/FloatingWhatsApp";
@@ -24,7 +26,18 @@ export const metadata: Metadata = {
 
 export default async function DaftarKerjasamaPage() {
   const __c = await getPageContentMerged("daftar-kerjasama");
-  const mouList = __c.mouList as (typeof EXTRA_DEFAULTS)["daftar-kerjasama"]["mouList"];
+  // Daftar dari /admin/kerjasama (tab MoU) menggantikan isi bawaan begitu disimpan.
+  const mouList = (await isSaved("admin_kerjasama_mou"))
+    ? (await getMouList()).map((m) => ({
+        mitra: m.partnerName,
+        jenis: m.documentType,
+        nomor: m.signatory,
+        bidang: m.scope,
+        berlakuHingga: `${m.startYear} - ${m.endYear}`,
+        status: m.status,
+        fileUrl: m.fileUrl,
+      }))
+    : (__c.mouList as ((typeof EXTRA_DEFAULTS)["daftar-kerjasama"]["mouList"][number] & { fileUrl?: string })[]);
   return (
     <div className="min-h-screen bg-slate-50 flex flex-col font-sans">
       <Navbar />
@@ -93,7 +106,7 @@ export default async function DaftarKerjasamaPage() {
                   <tr key={idx} className="hover:bg-blue-50/40 transition-colors">
                     <td className="py-4 px-4 font-mono font-bold text-slate-400">{idx + 1}</td>
                     <td className="py-4 px-4 font-bold text-[#0b2545]">
-                      {item.mitra}
+                      {item.fileUrl ? <a href={item.fileUrl} target="_blank" rel="noopener noreferrer" className="underline">{item.mitra}</a> : item.mitra}
                       <span className="block text-[10px] text-blue-700 font-normal mt-0.5">{item.jenis}</span>
                     </td>
                     <td className="py-4 px-4 text-slate-500 font-mono text-xs">{item.nomor}</td>

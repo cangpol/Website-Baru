@@ -1262,6 +1262,22 @@ export const EXTRA_DEFAULTS = {
           "Content Strategist",
           "Diplomatic & Public Relations Officer"
         ]
+      },
+      {
+        "name": "S1 Hukum",
+        "slug": "hukum",
+        "degree": "Sarjana Hukum (S.H.)",
+        "akreditasi": "COMING SOON",
+        "desc": "Program studi ini akan segera dibuka.",
+        "prospek": []
+      },
+      {
+        "name": "S1 Ilmu Komunikasi",
+        "slug": "ilmu-komunikasi",
+        "degree": "Sarjana Ilmu Komunikasi (S.I.Kom.)",
+        "akreditasi": "COMING SOON",
+        "desc": "Program studi ini akan segera dibuka.",
+        "prospek": []
       }
     ],
     "labFSH": [
@@ -1319,6 +1335,14 @@ export const EXTRA_DEFAULTS = {
           "Emergency Response Nurse",
           "Perawat Home Care Mandiri"
         ]
+      },
+      {
+        "name": "S1 Psikologi",
+        "slug": "psikologi",
+        "degree": "Sarjana Psikologi (S.Psi.)",
+        "akreditasi": "COMING SOON",
+        "desc": "Program studi ini akan segera dibuka.",
+        "prospek": []
       }
     ],
     "labFKes": [

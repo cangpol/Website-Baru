@@ -67,7 +67,7 @@ export async function getFacultiesWithPrograms() {
         fullDesc: p.fullDesc,
         careerProspect: p.careerProspect,
         tuitionFeeEst: p.tuitionFeeEst ? Number(p.tuitionFeeEst) : null,
-        coverImage: p.coverImage || "/images/ar-vr.jpg",
+        coverImage: p.coverImage,
         featured: p.featured,
         version: p.version,
       })),

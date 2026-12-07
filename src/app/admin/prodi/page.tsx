@@ -71,6 +71,7 @@ export default function AdminProdiCrudPage() {
   const [formTuition, setFormTuition] = useState("");
   const [formShortDesc, setFormShortDesc] = useState("");
   const [formCareer, setFormCareer] = useState("");
+  const [formFullDesc, setFormFullDesc] = useState("");
   const [formCoverImage, setFormCoverImage] = useState("");
 
   // Load from database
@@ -132,6 +133,7 @@ export default function AdminProdiCrudPage() {
     setFormTuition("");
     setFormShortDesc("");
     setFormCareer("");
+    setFormFullDesc("");
     setFormCoverImage("");
     setModalOpen(true);
   };
@@ -148,6 +150,7 @@ export default function AdminProdiCrudPage() {
     setFormShortDesc(item.shortDesc);
     setFormCareer(item.careerProspects || item.careerProspect || item.career || "");
     setFormCoverImage(item.coverImage);
+    setFormFullDesc(item.fullDesc || "");
     setModalOpen(true);
   };
 
@@ -174,7 +177,7 @@ export default function AdminProdiCrudPage() {
         accreditation: formAccreditation || "Baik Sekali",
         campusLocation: editingItem?.campusLocation || "Surakarta",
         shortDesc: formShortDesc || null,
-        fullDesc: editingItem?.fullDesc || null,
+        fullDesc: formFullDesc.trim() || null,
         careerProspect: formCareer || null,
         tuitionFeeEst: digits ? Number(digits) : null,
         coverImage: formCoverImage || null,
@@ -516,6 +519,7 @@ export default function AdminProdiCrudPage() {
                     <option value="Unggul">Unggul</option>
                     <option value="Baik Sekali">Baik Sekali</option>
                     <option value="Baik">Baik</option>
+                    <option value="Coming Soon">Coming Soon (belum dibuka)</option>
                   </select>
                 </div>
 
@@ -538,6 +542,17 @@ export default function AdminProdiCrudPage() {
                   value={formShortDesc}
                   onChange={(e) => setFormShortDesc(e.target.value)}
                   placeholder="Ringkasan kurikulum dan fokus pembelajaran..."
+                  className="w-full bg-blue-50 border border-blue-100 rounded-xl p-2.5 text-slate-900"
+                />
+              </div>
+
+              <div>
+                <label htmlFor="prodi-full-desc" className="block text-slate-700 font-semibold mb-1">Deskripsi Lengkap (satu paragraf per baris)</label>
+                <textarea
+                  id="prodi-full-desc"
+                  rows={5}
+                  value={formFullDesc}
+                  onChange={(e) => setFormFullDesc(e.target.value)}
                   className="w-full bg-blue-50 border border-blue-100 rounded-xl p-2.5 text-slate-900"
                 />
               </div>

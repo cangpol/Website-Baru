@@ -1,5 +1,7 @@
 import { EXTRA_DEFAULTS } from "@/lib/pageContentExtra";
 import { getPageContentMerged } from "@/server/page-content";
+import { getRisetPublications } from "@/server/articles";
+import { isSaved } from "@/server/saved";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import FloatingWhatsApp from "@/components/FloatingWhatsApp";
@@ -31,6 +33,7 @@ export default async function PusatPenelitianPublikasiPage() {
   const __c = await getPageContentMerged("pusat-penelitian");
   const roadmapRiset = __c.roadmapRiset as (typeof EXTRA_DEFAULTS)["pusat-penelitian"]["roadmapRiset"];
   const jurnalList = __c.jurnalList as (typeof EXTRA_DEFAULTS)["pusat-penelitian"]["jurnalList"];
+  const publikasi = (await isSaved("admin_riset_publications")) ? await getRisetPublications() : [];
   return (
     <div className="min-h-screen bg-slate-50 flex flex-col font-sans">
       <Navbar />
@@ -185,6 +188,24 @@ export default async function PusatPenelitianPublikasiPage() {
             ))}
           </div>
         </section>
+
+        {publikasi.length > 0 && (
+          <section className="space-y-4">
+            <h2 className="text-2xl sm:text-3xl font-black text-[#0b2545]">Publikasi Riset</h2>
+            {publikasi.map((p) => (
+              <article key={p.id} className="bg-white rounded-2xl p-6 border border-slate-200 space-y-1">
+                <h3 className="text-base font-bold text-[#0b2545]">{p.title}</h3>
+                <p className="text-xs text-slate-500">{p.researcher} • {p.faculty} • {p.journalName} ({p.indexedIn}, {p.year})</p>
+                <p className="text-xs text-slate-600 leading-relaxed">{p.abstractText}</p>
+                {p.doiOrUrl && (
+                  <a href={p.doiOrUrl} target="_blank" rel="noopener noreferrer" className="text-xs font-semibold text-blue-600 underline">
+                    Baca publikasi
+                  </a>
+                )}
+              </article>
+            ))}
+          </section>
+        )}
 
         {/* Panduan Hibah & Pedoman Riset */}
         <section className="bg-gradient-to-r from-[#06172e] to-[#0b2545] rounded-3xl p-8 sm:p-12 text-white border border-blue-900 shadow-xl flex flex-col md:flex-row items-center justify-between gap-6">

@@ -8,6 +8,7 @@ import Footer from "@/components/Footer";
 import FloatingWhatsApp from "@/components/FloatingWhatsApp";
 import AkademikCalendar from "@/components/AkademikCalendar";
 import { prodiList } from "@/lib/prodiData";
+import { buildProdiCards, levelName, type DbProgram } from "@/lib/akademikProdi";
 
 interface AkademikBanner {
   title: string;
@@ -104,11 +105,25 @@ const prodiImages: Record<string, string> = {
   keperawatan: "/images/akademik/prodi-keperawatan.jpg",
 };
 
-const shortRole = (role: string) => role.split(" / ")[0].replace(/\s*\(.*?\)\s*/g, " ").trim();
+// Dipakai hanya bila database tidak bisa dibaca.
+const fallbackPrograms: DbProgram[] = prodiOrder
+  .map((slug) => prodiList.find((p) => p.slug === slug))
+  .filter((p): p is NonNullable<typeof p> => Boolean(p))
+  .map((p) => ({ name: p.name.replace(/^(S1|D3) /, ""), slug: p.slug, degreeLevel: p.name.startsWith("D3") ? "DIPLOMA" : "BACHELOR", coverImage: null }));
+
+function Card({ href, className, children }: { href: string | null; className: string; children: React.ReactNode }) {
+  return href ? (
+    <Link href={href} className={`${className} transition-transform hover:-translate-y-1`}>{children}</Link>
+  ) : (
+    <div className={className}>{children}</div>
+  );
+}
 
 export default function AkademikOverviewPage() {
   const [banner, setBanner] = useState<AkademikBanner>(defaultBanner);
   const [faculties, setFaculties] = useState<FakultasItem[]>(fakultasData);
+
+  const [dbPrograms, setDbPrograms] = useState<DbProgram[]>(fallbackPrograms);
 
   useEffect(() => {
     fetch("/api/banner?page=akademik")
@@ -124,11 +139,12 @@ export default function AkademikOverviewPage() {
       })
       .catch(() => {});
 
-    // Deskripsi & foto fakultas dapat diubah dari admin; daftar prodi mengikuti desain.
+    // Data fakultas dan program studi mengikuti admin.
     fetch("/api/faculties")
       .then((res) => res.json())
       .then((json) => {
         if (json?.ok && Array.isArray(json.data) && json.data.length > 0) {
+          setDbPrograms(json.data.flatMap((d: { programs?: DbProgram[] }) => d.programs ?? []));
           setFaculties((prev) =>
             prev.map((f) => {
               // Fakultas Kesehatan berkode FH di database.
@@ -140,6 +156,7 @@ export default function AkademikOverviewPage() {
                 name: match.name || f.name,
                 cover: match.icon || f.cover,
                 desc: match.description || f.desc,
+                prodiTags: (match.programs as DbProgram[]).map(levelName),
               };
             })
           );
@@ -148,10 +165,7 @@ export default function AkademikOverviewPage() {
       .catch(() => {});
   }, []);
 
-  const programs = useMemo(
-    () => prodiOrder.map((slug) => prodiList.find((p) => p.slug === slug)).filter((p): p is NonNullable<typeof p> => Boolean(p)),
-    []
-  );
+  const programs = useMemo(() => buildProdiCards(dbPrograms, prodiImages, prodiOrder), [dbPrograms]);
 
   return (
     <div className="flex min-h-screen flex-col bg-white font-sans text-slate-800">
@@ -242,15 +256,15 @@ export default function AkademikOverviewPage() {
 
             <div className="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
               {programs.map((p) => (
-                <Link
-                  key={p.slug}
-                  href={`/${p.slug}`}
-                  className="group flex flex-col overflow-hidden rounded-xl bg-white shadow-[0_3px_10px_rgba(0,107,189,0.18)] ring-1 ring-blue-50 transition-transform hover:-translate-y-1"
+                <Card
+                  key={p.key}
+                  href={p.href}
+                  className="group flex flex-col overflow-hidden rounded-xl bg-white shadow-[0_3px_10px_rgba(0,107,189,0.18)] ring-1 ring-blue-50"
                 >
                   <div className="relative aspect-[16/10] w-full overflow-hidden bg-slate-100">
                     <Image
-                      src={prodiImages[p.slug] ?? p.heroImage}
-                      alt={p.name}
+                      src={p.image}
+                      alt={p.title}
                       fill
                       sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                       className="object-cover transition-transform duration-500 group-hover:scale-105"
@@ -258,23 +272,26 @@ export default function AkademikOverviewPage() {
                   </div>
                   <div className="flex flex-1 flex-col gap-2.5 p-4">
                     <h3 className="text-lg font-extrabold leading-tight text-slate-900">
-                      {p.name}
-                      {p.slug === "keperawatan" && (
+                      {p.title}
+                      {!p.href && (
+                        <span className="mt-1 block w-fit rounded-full bg-amber-100 px-2.5 py-0.5 text-[11px] font-bold text-amber-800">Coming Soon</span>
+                      )}
+                      {p.href === "/keperawatan" && (
                         <span className="block text-sm font-bold italic text-slate-700">(Managed by TEN)</span>
                       )}
                     </h3>
                     <div className="flex flex-wrap gap-1.5">
-                      {p.careerPaths.slice(0, 4).map((c) => (
+                      {p.tags.map((tag) => (
                         <span
-                          key={c.role}
+                          key={tag}
                           className="max-w-full truncate rounded-full bg-blue-50 px-2.5 py-0.5 text-[10px] font-bold text-[#006bbd] ring-1 ring-blue-100"
                         >
-                          {shortRole(c.role)}
+                          {tag}
                         </span>
                       ))}
                     </div>
                   </div>
-                </Link>
+                </Card>
               ))}
             </div>
           </div>

@@ -7,6 +7,7 @@ import FloatingWhatsApp from "@/components/FloatingWhatsApp";
 import Image from "next/image";
 import { MessageCircle, ExternalLink } from "lucide-react";
 import { usePageContent } from "@/lib/usePageContent";
+import LayananExtras from "@/components/LayananExtras";
 
 // ── SVG brand icons ──
 function InstagramIcon({ className = "w-5 h-5" }: { className?: string }) {
@@ -155,6 +156,8 @@ export default function LayananIndexPage() {
             ))}
           </div>
         </section>
+
+        <LayananExtras className={pad} />
 
         {/* Media Sosial */}
         <section className="bg-[#cce0f2]">
