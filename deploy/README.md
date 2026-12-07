@@ -214,6 +214,58 @@ Only the containers whose code changed are rebuilt and restarted. PMB users are
 logged out when `pmb-api` restarts (sessions are kept in memory), so update
 PMB outside busy hours.
 
+### Automatic deploy of the website (GitHub Actions)
+
+Every push to `main` of this repo runs `.github/workflows/deploy.yml`, which
+connects to the VPS over SSH and runs `deploy/scripts/update.sh`: `git pull`,
+rebuild `website` (and `website-migrate`, so database changes are applied),
+restart it, and delete old images. PMB is not touched. You can also start it by
+hand from **Actions → Deploy to VPS → Run workflow**, or run the script on the VPS.
+
+The deploy key can only run that one script (a "forced command"), so even if
+the key leaked it could not open a shell on the server. Set it up once:
+
+**On the VPS** (as the user that owns `/opt/upitra`, e.g. `raisokerjo`):
+
+```bash
+ssh-keygen -t ed25519 -f ~/.ssh/github_deploy -N "" -C "github-actions-deploy"
+# allow that key to run ONLY the update script:
+echo "restrict,command=\"/opt/upitra/Website-Baru/deploy/scripts/update.sh\" $(cat ~/.ssh/github_deploy.pub)" >> ~/.ssh/authorized_keys
+chmod 600 ~/.ssh/authorized_keys
+cat ~/.ssh/github_deploy            # private key: copy for VPS_SSH_KEY
+ssh-keyscan -t ed25519 202.155.136.95 2>/dev/null   # copy for VPS_KNOWN_HOSTS
+```
+
+Then delete the private key from the server: `rm ~/.ssh/github_deploy` (keep the `.pub`).
+
+**On GitHub**, open **cangpol/Website-Baru → Settings → Secrets and variables →
+Actions → New repository secret** and add:
+
+| Secret | Value |
+|---|---|
+| `VPS_HOST` | `202.155.136.95` |
+| `VPS_USER` | `raisokerjo` |
+| `VPS_SSH_KEY` | the whole private key, including the `BEGIN` and `END` lines |
+| `VPS_KNOWN_HOSTS` | the line `ssh-keyscan` printed (starts with `202.155.136.95 ssh-ed25519`) |
+
+`VPS_KNOWN_HOSTS` pins the server's identity: if it ever changes (for example the
+VPS is reinstalled) the deploy fails instead of trusting an unknown server. Run
+the `ssh-keyscan` line again and update the secret. If SSH is not on port 22, add
+a repository **variable** `VPS_PORT`, and scan with `ssh-keyscan -p PORT ...`.
+
+**Check:** push a commit to `main` (or use **Run workflow**) and watch the log
+under **Actions**. It shows the script's output; a failed build stops the deploy
+and the running site stays as it was.
+
+Notes:
+
+- The script runs `git pull --ff-only`. If someone edits files in
+  `/opt/upitra/Website-Baru` on the server and the pull fails, undo those edits
+  (`git status`, `git checkout -- FILE`). `deploy/.env` is not in Git and is safe.
+- It does not run `backup.sh` first; the nightly backup still runs.
+- Changes to `docker-compose.yml` or `Caddyfile` for other services still need
+  `docker compose up -d` by hand.
+
 ## 8. Adding another site later (for example the LMS)
 
 1. Clone its repo into `/opt/upitra/`.

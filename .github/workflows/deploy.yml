@@ -1,0 +1,77 @@
+# Deploy the website to the VPS on every push to main.
+#
+# The VPS side restricts the deploy key to one forced command
+# (deploy/scripts/update.sh), so this job only opens an SSH connection;
+# the server decides what runs. Setup: see deploy/README.md, "Automatic deploy".
+#
+# Repository secrets (Settings -> Secrets and variables -> Actions):
+#   VPS_HOST         server address, e.g. 202.155.136.95
+#   VPS_USER         user that owns /opt/upitra and is in the docker group
+#   VPS_SSH_KEY      private deploy key (whole file, including BEGIN/END lines)
+#   VPS_KNOWN_HOSTS  the server's host key line(s), from `ssh-keyscan` on the VPS
+# Optional repository variable:
+#   VPS_PORT         SSH port if not 22
+
+name: Deploy to VPS
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Never run two deploys at once; a newer push waits for the running one.
+concurrency:
+  group: deploy-vps
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Check secrets are set
+        env:
+          VPS_HOST: ${{ secrets.VPS_HOST }}
+          VPS_USER: ${{ secrets.VPS_USER }}
+          VPS_SSH_KEY: ${{ secrets.VPS_SSH_KEY }}
+          VPS_KNOWN_HOSTS: ${{ secrets.VPS_KNOWN_HOSTS }}
+        run: |
+          missing=0
+          for name in VPS_HOST VPS_USER VPS_SSH_KEY VPS_KNOWN_HOSTS; do
+            if [ -z "${!name}" ]; then
+              echo "::error::Repository secret $name is not set (see deploy/README.md)"
+              missing=1
+            fi
+          done
+          exit $missing
+
+      - name: Run update on the VPS
+        env:
+          VPS_HOST: ${{ secrets.VPS_HOST }}
+          VPS_USER: ${{ secrets.VPS_USER }}
+          VPS_PORT: ${{ vars.VPS_PORT || '22' }}
+          VPS_SSH_KEY: ${{ secrets.VPS_SSH_KEY }}
+          VPS_KNOWN_HOSTS: ${{ secrets.VPS_KNOWN_HOSTS }}
+        run: |
+          set -euo pipefail
+          install -d -m 700 ~/.ssh
+          printf '%s\n' "$VPS_SSH_KEY" > ~/.ssh/deploy_key
+          printf '%s\n' "$VPS_KNOWN_HOSTS" > ~/.ssh/known_hosts
+          chmod 600 ~/.ssh/deploy_key ~/.ssh/known_hosts
+          # Host key is pinned by VPS_KNOWN_HOSTS: a changed key fails instead of being trusted.
+          ssh -i ~/.ssh/deploy_key \
+              -p "$VPS_PORT" \
+              -o IdentitiesOnly=yes \
+              -o StrictHostKeyChecking=yes \
+              -o UserKnownHostsFile=~/.ssh/known_hosts \
+              -o BatchMode=yes -T \
+              -o ServerAliveInterval=30 \
+              -o ServerAliveCountMax=10 \
+              "$VPS_USER@$VPS_HOST"
+
+      - name: Remove key
+        if: always()
+        run: rm -f ~/.ssh/deploy_key
