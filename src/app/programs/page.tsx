@@ -45,3 +45,6 @@ export default async function ProgramsPage() {
     </div>
   );
 }
+
+// Baca database tiap permintaan: konten dari admin langsung tampil (tidak dibekukan saat build).
+export const dynamic = "force-dynamic";
