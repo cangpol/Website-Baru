@@ -1,0 +1,76 @@
+# Caddy gets and renews HTTPS certificates by itself (Let's Encrypt).
+# This only works once the DNS A records point at this server.
+# Host names come from .env (MAIN_DOMAIN, WWW_DOMAIN, PMB_DOMAIN) through docker-compose.yml.
+
+{
+	email {$ACME_EMAIL}
+}
+
+# Shared security headers. "?" = only set when the app did not already send it.
+(security) {
+	header {
+		?Strict-Transport-Security "max-age=31536000"
+		?X-Content-Type-Options "nosniff"
+		?Referrer-Policy "strict-origin-when-cross-origin"
+		-Server
+	}
+}
+
+# ---------------------------------------------------------------------------
+# Main website. If WWW_DOMAIN is set, that name redirects to MAIN_DOMAIN.
+# ---------------------------------------------------------------------------
+{$MAIN_DOMAIN} {$WWW_DOMAIN} {
+	@other_name not host {$MAIN_DOMAIN}
+	redir @other_name https://{$MAIN_DOMAIN}{uri} permanent
+
+	import security
+	encode zstd gzip
+	reverse_proxy website:3000 {
+		# The app sends HSTS with includeSubDomains + preload, which would force
+		# HTTPS on every *.upitra.ac.id host (sign, siper, sisdm, vote, ...),
+		# including ones on the old server. Replace it with a header for this host only.
+		header_down Strict-Transport-Security "max-age=31536000"
+	}
+}
+
+# ---------------------------------------------------------------------------
+# PMB: /api/* goes to the Rust API, everything else to the React app
+# ---------------------------------------------------------------------------
+{$PMB_DOMAIN} {
+	import security
+	encode zstd gzip
+
+	header {
+		?X-Frame-Options "SAMEORIGIN"
+		?Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline' https://app.sandbox.midtrans.com https://app.midtrans.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; connect-src 'self' https://app.sandbox.midtrans.com https://app.midtrans.com; frame-src 'self' https://app.sandbox.midtrans.com https://app.midtrans.com;"
+	}
+
+	handle /api/* {
+		# Applicant documents and RPL portfolios are up to 25 MB
+		request_body {
+			max_size 25MB
+		}
+		reverse_proxy pmb-api:8080
+	}
+
+	handle /health {
+		rewrite * /health/ready
+		reverse_proxy pmb-api:8080
+	}
+
+	handle {
+		reverse_proxy pmb-web:80
+	}
+}
+
+# ---------------------------------------------------------------------------
+# Adding another site later (for example the LMS):
+#   1. add its service to docker-compose.yml on the "web" network
+#   2. add a block like this, then: docker compose restart caddy
+#
+# lms.{$MAIN_DOMAIN} {
+# 	import security
+# 	encode zstd gzip
+# 	reverse_proxy lms:8080
+# }
+# ---------------------------------------------------------------------------
