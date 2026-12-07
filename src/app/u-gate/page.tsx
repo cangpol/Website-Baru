@@ -1,67 +1,29 @@
 "use client";
 
-import { useState, useTransition, Suspense } from "react";
-import { useRouter, useSearchParams } from "next/navigation";
-import { 
-  ShieldCheck, 
-  Lock, 
-  Mail, 
-  KeyRound, 
-  ArrowRight, 
-  AlertCircle,
-  Eye,
-  EyeOff
-} from "lucide-react";
+import { Suspense } from "react";
+import { useSearchParams } from "next/navigation";
+import { ShieldCheck, ArrowRight, AlertCircle } from "lucide-react";
 import Image from "next/image";
-import { loginAdminAction } from "@/app/actions/auth";
+
+const ERRORS: Record<string, string> = {
+  config: "SSO belum dikonfigurasi di server. Hubungi Biro TI.",
+  expired: "Sesi login kedaluwarsa. Silakan coba lagi.",
+  denied: "Login Microsoft gagal atau dibatalkan.",
+  domain: "Gunakan akun email @upitra.ac.id.",
+  unregistered: "Akun Anda belum terdaftar sebagai admin.",
+  server: "Terjadi kesalahan sistem. Coba beberapa saat lagi.",
+};
 
 function UGateLoginForm() {
-  const router = useRouter();
   const searchParams = useSearchParams();
-  // Cegah open redirect: hanya izinkan path internal di bawah /admin.
   const rawRedirect = searchParams.get("redirect") || "/admin";
+  // Cegah open redirect (divalidasi ulang di server).
   const redirectTarget =
     rawRedirect.startsWith("/admin") && !rawRedirect.startsWith("//") && !rawRedirect.includes("\\")
       ? rawRedirect
       : "/admin";
-
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
-  const [gatewayKey, setGatewayKey] = useState("");
-  // Akun demo hanya tampil saat development, atau bila NEXT_PUBLIC_SHOW_DEMO_LOGIN="true".
-  const showDemo = process.env.NODE_ENV !== "production" || process.env.NEXT_PUBLIC_SHOW_DEMO_LOGIN === "true";
-  const [showPassword, setShowPassword] = useState(false);
-  const [error, setError] = useState<string | null>(null);
-  const [isPending, startTransition] = useTransition();
-
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    setError(null);
-
-    // Gateway Key hanya lapisan tambahan di sisi klien (bukan kontrol keamanan utama).
-    // Tidak ada nilai bawaan: jika env tidak diatur, pemeriksaan dilewati.
-    const validKey = process.env.NEXT_PUBLIC_ADMIN_GATEWAY_KEY;
-    if (validKey && gatewayKey.trim() !== validKey) {
-      setError("Security Gateway Key instansi tidak valid. Akses ditolak.");
-      return;
-    }
-
-    startTransition(async () => {
-      const formData = new FormData();
-      formData.set("email", email);
-      formData.set("password", password);
-
-      const result = await loginAdminAction({ success: false, message: "" }, formData);
-
-      if (result.success) {
-        // Alihkan ke rute admin yang dituju
-        router.push(redirectTarget);
-        router.refresh();
-      } else {
-        setError(result.message);
-      }
-    });
-  };
+  const errorCode = searchParams.get("error");
+  const error = errorCode ? (ERRORS[errorCode] ?? ERRORS.server) : null;
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-blue-50/80 via-white to-sky-50 flex flex-col justify-center items-center px-4 sm:px-6 lg:px-8 relative overflow-hidden font-sans">
@@ -107,116 +69,13 @@ function UGateLoginForm() {
           </div>
         )}
 
-        {/* Login Form */}
-        <form onSubmit={handleSubmit} className="space-y-4">
-          
-          {/* Email Field */}
-          <div>
-            <label className="block text-xs font-semibold text-slate-700 mb-1.5">
-              Alamat Email Resmi
-            </label>
-            <div className="relative">
-              <Mail className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
-              <input
-                type="email"
-                required
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                placeholder="admin@upitra.ac.id"
-                className="w-full bg-slate-50/80 border border-slate-200 rounded-xl pl-10 pr-4 py-2.5 text-xs text-[#06172e] placeholder-slate-400 focus:bg-white focus:outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-100 transition"
-              />
-            </div>
-          </div>
-
-          {/* Password Field */}
-          <div>
-            <label className="block text-xs font-semibold text-slate-700 mb-1.5">
-              Kata Sandi
-            </label>
-            <div className="relative">
-              <Lock className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
-              <input
-                type={showPassword ? "text" : "password"}
-                required
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                placeholder="••••••••"
-                className="w-full bg-slate-50/80 border border-slate-200 rounded-xl pl-10 pr-10 py-2.5 text-xs text-[#06172e] placeholder-slate-400 focus:bg-white focus:outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-100 transition"
-              />
-              <button
-                type="button"
-                onClick={() => setShowPassword(!showPassword)}
-                className="text-slate-400 hover:text-blue-700 absolute right-3 top-1/2 -translate-y-1/2 p-1 cursor-pointer transition-colors"
-                aria-label="Toggle password visibility"
-              >
-                {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
-              </button>
-            </div>
-          </div>
-
-          {/* Security Gateway Key: hanya tampil bila NEXT_PUBLIC_ADMIN_GATEWAY_KEY diatur */}
-          {process.env.NEXT_PUBLIC_ADMIN_GATEWAY_KEY && (
-          <div>
-            <div className="flex items-center justify-between mb-1.5">
-              <label className="text-xs font-semibold text-slate-700">
-                Security Gateway Key
-              </label>
-              <span className="text-[10px] text-blue-700 font-mono font-bold bg-blue-50 px-2 py-0.5 rounded border border-blue-100">
-                Kode Instansi
-              </span>
-            </div>
-            <div className="relative">
-              <KeyRound className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
-              <input
-                type="password"
-                autoComplete="off"
-                required={Boolean(process.env.NEXT_PUBLIC_ADMIN_GATEWAY_KEY)}
-                value={gatewayKey}
-                onChange={(e) => setGatewayKey(e.target.value)}
-                placeholder="Kode instansi"
-                className="w-full bg-blue-50/40 border border-blue-200 rounded-xl pl-10 pr-4 py-2.5 text-xs font-mono text-blue-900 placeholder-slate-400 focus:bg-white focus:outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-100 transition"
-              />
-            </div>
-          </div>
-          )}
-
-          {showDemo && (
-            <button
-              type="button"
-              onClick={() => {
-                setEmail(DEMO_ACCOUNT.email);
-                setPassword(DEMO_ACCOUNT.password);
-                setError(null);
-              }}
-              className="w-full flex items-center justify-between gap-3 rounded-xl border border-dashed border-blue-300 bg-blue-50/60 px-4 py-2.5 text-left hover:bg-blue-100/70 transition cursor-pointer"
-            >
-              <span>
-                <span className="block text-[11px] font-bold text-blue-800">Akun Demo Admin (klik untuk mengisi)</span>
-                <span className="block text-[10px] font-mono text-slate-500">{DEMO_ACCOUNT.email}</span>
-              </span>
-              <span className="text-[10px] font-bold text-blue-700 bg-white border border-blue-200 rounded px-2 py-0.5">Isi otomatis</span>
-            </button>
-          )}
-
-          {/* Submit Button */}
-          <button
-            type="submit"
-            disabled={isPending}
-            className="w-full mt-2 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 active:scale-[0.99] text-white text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-2 shadow-lg shadow-blue-600/25 transition-all cursor-pointer disabled:opacity-50"
-          >
-            {isPending ? (
-              <span className="flex items-center gap-2">
-                <span className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
-                Memverifikasi...
-              </span>
-            ) : (
-              <>
-                <span>Masuk ke Dashboard</span>
-                <ArrowRight className="w-4 h-4" />
-              </>
-            )}
-          </button>
-        </form>
+        <a
+          href={`/api/auth/sso/login?redirect=${encodeURIComponent(redirectTarget)}`}
+          className="w-full py-3 rounded-xl bg-blue-600 hover:bg-blue-700 active:scale-[0.99] text-white text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-2 shadow-lg shadow-blue-600/25 transition-all"
+        >
+          <span>Masuk dengan Microsoft UPITRA</span>
+          <ArrowRight className="w-4 h-4" />
+        </a>
       </div>
 
       {/* Footer Info */}
@@ -227,9 +86,6 @@ function UGateLoginForm() {
     </div>
   );
 }
-
-// Sama dengan akun bawaan prisma/seed.ts. Ganti jika SEED_ADMIN_* diubah.
-const DEMO_ACCOUNT = { email: "admin@upitra.ac.id", password: "AdminSecurePass!2026" };
 
 export default function UGateLoginPage() {
   return (

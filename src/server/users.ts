@@ -2,6 +2,8 @@
 
 import { z } from "zod";
 import bcrypt from "bcryptjs";
+import { randomBytes } from "crypto";
+import { SSO_EMAIL_DOMAIN } from "@/lib/sso";
 import { prisma } from "@/lib/prisma";
 import { requirePermission } from "@/lib/auth";
 import { Role } from "@prisma/client";
@@ -10,7 +12,11 @@ import { recordAuditLog } from "@/server/audit";
 
 const userInputSchema = z.object({
   name: z.string().min(2, "Nama staf minimal 2 karakter").max(100),
-  email: z.string().email("Format email tidak valid").toLowerCase(),
+  email: z
+    .string()
+    .email("Format email tidak valid")
+    .toLowerCase()
+    .refine((e) => e.endsWith(SSO_EMAIL_DOMAIN), `Email harus berakhiran ${SSO_EMAIL_DOMAIN} (akun SSO Microsoft)`),
   role: z.enum(["SUPERADMIN", "STAFF_PMB", "CONTENT_WRITER"]),
   password: z.string().min(8, "Password minimal 8 karakter").optional().nullable().or(z.literal("")),
   isActive: z.boolean().default(true),
@@ -92,11 +98,6 @@ export async function saveUserAction(id: string | null, rawInput: UserInput) {
         isActive: data.isActive,
       };
 
-      if (data.password && data.password.trim().length >= 8) {
-        updateData.password = await bcrypt.hash(data.password, 12);
-        updateData.mustChangePassword = true;
-      }
-
       const updated = await prisma.user.update({
         where: { id },
         data: updateData,
@@ -113,18 +114,14 @@ export async function saveUserAction(id: string | null, rawInput: UserInput) {
 
       return { ok: true, message: `Akun staf "${updated.name}" berhasil diperbarui.` };
     } else {
-      // Pembuatan staf baru wajib ada password awal
-      if (!data.password || data.password.trim().length < 8) {
-        return { ok: false, message: "Password awal minimal 8 karakter wajib diisi untuk akun baru." };
-      }
-
       // Cek apakah email sudah terdaftar
       const emailExists = await prisma.user.findUnique({ where: { email: data.email } });
       if (emailExists) {
         return { ok: false, message: "Email sudah digunakan oleh staf lain." };
       }
 
-      const hashedPassword = await bcrypt.hash(data.password, 12);
+      // Login hanya via SSO; kolom password wajib sehingga diisi hash acak yang tak pernah dipakai.
+      const hashedPassword = await bcrypt.hash(randomBytes(32).toString("hex"), 12);
       const created = await prisma.user.create({
         data: {
           name: data.name,
@@ -132,7 +129,6 @@ export async function saveUserAction(id: string | null, rawInput: UserInput) {
           role: data.role,
           password: hashedPassword,
           isActive: data.isActive,
-          mustChangePassword: true,
         },
       });
 

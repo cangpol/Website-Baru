@@ -14,6 +14,7 @@ vi.mock("@/lib/prisma", () => ({
       findUnique: vi.fn(),
       count: vi.fn(),
       update: vi.fn(),
+      create: vi.fn(),
     },
   },
 }));
@@ -34,6 +35,7 @@ describe("User management safeguards", () => {
     vi.mocked(prisma.user.findUnique).mockReset();
     vi.mocked(prisma.user.count).mockReset();
     vi.mocked(prisma.user.update).mockReset();
+    vi.mocked(prisma.user.create).mockReset();
   });
 
   it("prevents disabling the last active superadmin", async () => {
@@ -54,5 +56,21 @@ describe("User management safeguards", () => {
 
     expect(result.ok).toBe(false);
     expect(prisma.user.update).not.toHaveBeenCalled();
+  });
+
+  const base = { name: "Staf Baru", role: Role.STAFF_PMB, isActive: true, password: "" };
+
+  it("creates SSO user without password", async () => {
+    vi.mocked(prisma.user.findUnique).mockResolvedValue(null);
+    vi.mocked(prisma.user.create).mockResolvedValue({ id: "u1", name: "Staf Baru", email: "staf@upitra.ac.id", role: Role.STAFF_PMB } as never);
+    const result = await saveUserAction(null, { ...base, email: "Staf@upitra.ac.id" });
+    expect(result.ok).toBe(true);
+    expect(vi.mocked(prisma.user.create).mock.calls[0][0].data.email).toBe("staf@upitra.ac.id");
+  });
+
+  it("rejects non-upitra email", async () => {
+    const result = await saveUserAction(null, { ...base, email: "x@gmail.com" });
+    expect(result.ok).toBe(false);
+    expect(prisma.user.create).not.toHaveBeenCalled();
   });
 });

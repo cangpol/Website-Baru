@@ -50,8 +50,6 @@ export default function AdminUsersPage() {
   const [formRole, setFormRole] = useState<AdminUserItem["role"]>("STAFF_PMB");
   const [formStatus, setFormStatus] = useState<AdminUserItem["status"]>("Aktif");
 
-  const [formPassword, setFormPassword] = useState("");
-
   // Load from Database
   const loadData = async () => {
     try {
@@ -88,7 +86,6 @@ export default function AdminUsersPage() {
     setFormEmail("");
     setFormRole("STAFF_PMB");
     setFormStatus("Aktif");
-    setFormPassword("");
     setModalOpen(true);
   };
 
@@ -98,7 +95,6 @@ export default function AdminUsersPage() {
     setFormEmail(user.email);
     setFormRole(user.role);
     setFormStatus(user.status);
-    setFormPassword("");
     setModalOpen(true);
   };
 
@@ -108,17 +104,13 @@ export default function AdminUsersPage() {
       swalToast("Nama dan email wajib diisi.", "error");
       return;
     }
-    if (!editingItem && formPassword.trim().length < 8) {
-      swalToast("Password awal minimal 8 karakter untuk akun baru.", "error");
-      return;
-    }
     setSaving(true);
     try {
       const res = await saveUserAction(editingItem?.id ?? null, {
         name: formName.trim(),
         email: formEmail.trim(),
         role: formRole as "SUPERADMIN" | "STAFF_PMB" | "CONTENT_WRITER",
-        password: formPassword.trim() || "",
+        password: "",
         isActive: formStatus === "Aktif",
       });
       if (!res.ok) {
@@ -417,18 +409,9 @@ export default function AdminUsersPage() {
                 />
               </div>
 
-              <div>
-                <label className="block text-xs font-medium text-slate-700 mb-1.5">
-                  {editingItem ? "Password Baru (kosongkan bila tidak diganti)" : "Password Awal * (min. 8 karakter)"}
-                </label>
-                <input
-                  type="password"
-                  autoComplete="new-password"
-                  value={formPassword}
-                  onChange={(e) => setFormPassword(e.target.value)}
-                  className="w-full bg-blue-50 border border-blue-100 px-3 py-2 rounded-lg text-sm text-slate-900 focus:outline-none focus:border-blue-400"
-                />
-              </div>
+              <p className="text-[11px] text-slate-500">
+                Login memakai SSO Microsoft UPITRA. Staf masuk dengan akun email di atas, tanpa password terpisah.
+              </p>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
