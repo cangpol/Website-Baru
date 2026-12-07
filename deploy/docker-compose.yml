@@ -183,6 +183,10 @@ services:
       ADMIN_SESSION_SECRET: ${WEBSITE_SESSION_SECRET:?set WEBSITE_SESSION_SECRET in .env}
       NEXTAUTH_SECRET: ${WEBSITE_SESSION_SECRET}
       NEXTAUTH_URL: https://${MAIN_DOMAIN:-new.upitra.ac.id}
+      AZURE_AD_CLIENT_ID: ${AZURE_AD_CLIENT_ID:-}
+      AZURE_AD_CLIENT_SECRET: ${AZURE_AD_CLIENT_SECRET:-}
+      AZURE_AD_TENANT_ID: ${AZURE_AD_TENANT_ID:-}
+      SSO_SUPERADMIN_EMAIL: ${SSO_SUPERADMIN_EMAIL:-kenedy.natanael@upitra.ac.id}
       STORAGE_DRIVER: local
     volumes:
       - website-uploads:/app/uploads
