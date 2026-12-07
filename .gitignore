@@ -25,6 +25,7 @@
 *.pem
 /scratch
 *.sql
+!prisma/migrations/**/*.sql
 postgres_data/
 /uploads
 .vscode/

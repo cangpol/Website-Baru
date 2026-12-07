@@ -41,6 +41,19 @@ dig +short pmb-new.upitra.ac.id
 If `dig` is missing: `sudo apt install -y dnsutils`. Moving the real names over
 is a separate step at the end: see **Going live** below.
 
+## Cara cepat (Ubuntu 24.04 LTS)
+
+Di VPS baru, satu perintah menyiapkan Docker, firewall, kode, dan `.env`:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/cangpol/Website-Baru/main/deploy/scripts/setup-vps.sh -o setup-vps.sh
+less setup-vps.sh      # baca dulu sebelum menjalankan
+sudo bash setup-vps.sh
+```
+
+Skrip berhenti sebelum `docker compose up` agar Anda mengisi `.env` (domain, SSO). Sesudahnya update otomatis lewat GitHub Actions atau `deploy/scripts/update.sh`.
+Langkah manual di bawah tetap berlaku bila Anda tidak memakai skrip.
+
 ## 1. Let your user run Docker (once)
 
 ```bash
@@ -145,6 +158,8 @@ Look for `certificate obtained successfully` for each domain. Then open
 
 ```bash
 docker compose run --rm website-migrate npx prisma db seed
+# (Login admin kini hanya SSO Microsoft; akun seed tidak bisa login. Super Admin
+#  dibuat otomatis saat SSO_SUPERADMIN_EMAIL login pertama kali.)
 ```
 
 Log in at `https://new.upitra.ac.id/admin/login` and change the password.

@@ -160,7 +160,7 @@ services:
       target: builder        # has the Prisma CLI; the slim runtime image does not
     image: upitra/website-tools:latest
     restart: "no"
-    command: ["npx", "prisma", "db", "push", "--skip-generate"]
+    command: ["sh", "prisma/migrate-deploy.sh"]
     environment:
       DATABASE_URL: postgresql://website:${WEBSITE_DB_PASSWORD}@postgres:5432/website?schema=public
       SEED_ADMIN_EMAIL: ${WEBSITE_SEED_ADMIN_EMAIL:-admin@upitra.ac.id}

@@ -7,6 +7,7 @@ postgres_data
 uploads
 scratch
 *.sql
+!prisma/migrations/**/*.sql
 .next
 npm-debug.log*
 yarn-debug.log*
