@@ -170,13 +170,14 @@ export default function ProfilPimpinanContent() {
                       </div>
                     </div>
 
-                    {/* Education */}
+                    {d.pendidikan && (
                     <div className="bg-slate-50 border border-slate-100 p-2.5 rounded-xl text-[11px] text-slate-700 flex items-start gap-2">
                       <GraduationCap className="w-4 h-4 text-blue-600 shrink-0 mt-0.5" />
                       <span className="leading-snug font-medium">{d.pendidikan}</span>
                     </div>
+                    )}
 
-                    {/* Kompetensi Utama */}
+                    {d.keahlian.length > 0 && (
                     <div className="space-y-1.5 pt-1 border-t border-slate-100">
                       <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500 block">
                         Bidang Kompetensi &amp; Keahlian:
@@ -190,6 +191,7 @@ export default function ProfilPimpinanContent() {
                         ))}
                       </div>
                     </div>
+                    )}
 
                     {/* Prodi List Tags */}
                     <div className="pt-2 border-t border-slate-100 space-y-1.5">

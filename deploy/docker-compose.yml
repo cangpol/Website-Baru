@@ -186,7 +186,7 @@ services:
       AZURE_AD_CLIENT_ID: ${AZURE_AD_CLIENT_ID:-}
       AZURE_AD_CLIENT_SECRET: ${AZURE_AD_CLIENT_SECRET:-}
       AZURE_AD_TENANT_ID: ${AZURE_AD_TENANT_ID:-}
-      SSO_SUPERADMIN_EMAIL: ${SSO_SUPERADMIN_EMAIL:-kenedy.natanael@upitra.ac.id}
+      SSO_SUPERADMIN_EMAIL: ${SSO_SUPERADMIN_EMAIL:-kenedy.natanael@upitra.ac.id,untung.mangkunegara@upitra.ac.id}
       STORAGE_DRIVER: local
     volumes:
       - website-uploads:/app/uploads

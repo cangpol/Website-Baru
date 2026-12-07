@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { emailFromClaims, safeAdminRedirect, pkceChallenge } from "./sso";
+import { emailFromClaims, safeAdminRedirect, pkceChallenge, superAdminEmails } from "./sso";
 
 const opts = { clientId: "cid", tenantId: "tid", nonce: "n1", now: 1000 };
 const ok = {
@@ -38,4 +38,12 @@ describe("safeAdminRedirect", () => {
 
 it("pkceChallenge deterministik", () => {
   expect(pkceChallenge("abc")).toBe("ungWv48Bz-pBQUDeXa4iI7ADYaOWF3qctBD_YfIAFa0");
+});
+
+it("superAdminEmails: bawaan memuat kedua akun, mendukung koma", () => {
+  delete process.env.SSO_SUPERADMIN_EMAIL;
+  expect(superAdminEmails()).toEqual(["kenedy.natanael@upitra.ac.id", "untung.mangkunegara@upitra.ac.id"]);
+  process.env.SSO_SUPERADMIN_EMAIL = " A@upitra.ac.id , b@upitra.ac.id ";
+  expect(superAdminEmails()).toEqual(["a@upitra.ac.id", "b@upitra.ac.id"]);
+  delete process.env.SSO_SUPERADMIN_EMAIL;
 });

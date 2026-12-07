@@ -114,15 +114,11 @@ export const EXTRA_DEFAULTS = {
       {
         "fakultas": "Fakultas Sains & Teknologi",
         "fakultasShort": "FST",
-        "nama": "Benedictus Herry Suharto, S.T., M.T.",
+        "nama": "Drs. Dylmoon Hidayat, M.S., M.A., Ph.D",
         "jabatan": "Dekan Fakultas Sains & Teknologi",
-        "foto": "/images/dosen/1777869540_69f822e4e6193.jpg",
-        "pendidikan": "S1 & S2 Teknik Elektro (Universitas Gadjah Mada)",
-        "keahlian": [
-          "Internet of Things (IoT) & Embedded Robotics",
-          "Artificial Intelligence & Machine Learning Architecture",
-          "Software Engineering & Kurikulum Komputasi Industri Triputra"
-        ],
+        "foto": "/images/dosen/dekan-fst.jpg",
+        "pendidikan": "",
+        "keahlian": [],
         "prodi": [
           "S1 Informatika",
           "S1 Sistem Informasi",
@@ -153,7 +149,7 @@ export const EXTRA_DEFAULTS = {
       {
         "fakultas": "Fakultas Sosial Humaniora",
         "fakultasShort": "FSH",
-        "nama": "Dr. RR. Erna Sadiarti Budiningtyas, S.Sos., M.Sc.",
+        "nama": "Dr. RR Erna Sadiarti B., S.Sos., M.Sc.",
         "jabatan": "Dekan Fakultas Sosial Humaniora",
         "foto": "/images/dosen/1779170466_6a0bfca27b852.jpg",
         "pendidikan": "S1, S2, dan S3 Doktor Pariwisata (Universitas Gadjah Mada)",

@@ -2,10 +2,14 @@ import { createHash, randomBytes } from "crypto";
 
 export const SSO_EMAIL_DOMAIN = "@upitra.ac.id";
 export const SSO_COOKIE = "upitra_sso";
-export const DEFAULT_SUPERADMIN_EMAIL = "kenedy.natanael@upitra.ac.id";
+export const DEFAULT_SUPERADMIN_EMAILS = "kenedy.natanael@upitra.ac.id,untung.mangkunegara@upitra.ac.id";
 
-export function superAdminEmail(): string {
-  return (process.env.SSO_SUPERADMIN_EMAIL || DEFAULT_SUPERADMIN_EMAIL).trim().toLowerCase();
+/** Daftar Super Admin SSO (SSO_SUPERADMIN_EMAIL, dipisah koma). */
+export function superAdminEmails(): string[] {
+  return (process.env.SSO_SUPERADMIN_EMAIL || DEFAULT_SUPERADMIN_EMAILS)
+    .split(",")
+    .map((e) => e.trim().toLowerCase())
+    .filter(Boolean);
 }
 
 /** Hanya path internal di bawah /admin (cegah open redirect). */

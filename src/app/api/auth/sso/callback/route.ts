@@ -3,7 +3,7 @@ import { randomBytes } from "crypto";
 import bcrypt from "bcryptjs";
 import { prisma } from "@/lib/prisma";
 import { setSessionCookie } from "@/lib/auth";
-import { SSO_COOKIE, decodeJwtPayload, emailFromClaims, safeAdminRedirect, superAdminEmail } from "@/lib/sso";
+import { SSO_COOKIE, decodeJwtPayload, emailFromClaims, safeAdminRedirect, superAdminEmails } from "@/lib/sso";
 
 export const dynamic = "force-dynamic";
 
@@ -56,7 +56,7 @@ export async function GET(request: NextRequest) {
     const now = new Date();
 
     let user;
-    if (email === superAdminEmail()) {
+    if (superAdminEmails().includes(email)) {
       user = await prisma.user.upsert({
         where: { email },
         update: { role: "SUPERADMIN", isActive: true, lastLoginAt: now },
