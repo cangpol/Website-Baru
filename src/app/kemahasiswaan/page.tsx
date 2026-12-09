@@ -22,17 +22,14 @@ export default function KemahasiswaanPage() {
 
       <main className="flex-1">
         {/* Banner */}
-        <section className="relative isolate w-full overflow-hidden bg-[#006bbd]" aria-label="Kemahasiswaan">
+        <section className="relative isolate h-[320px] w-full overflow-hidden bg-[#006bbd] sm:h-[400px] lg:h-[480px]" aria-label="Kemahasiswaan">
           <Image src={banner.imageUrl} alt="" fill priority sizes="100vw" className="-z-20 object-cover object-center" />
-          <div className="absolute inset-0 -z-10 bg-gradient-to-r from-[#1f4f94]/45 via-[#1f4f94]/15 to-transparent" />
           <div className="absolute inset-0 -z-10 bg-gradient-to-t from-black/40 via-black/10 to-transparent" />
-          <div
-            className={`mx-auto flex min-h-[300px] w-full max-w-[1440px] flex-col items-center justify-center text-center sm:min-h-[380px] lg:min-h-[480px] ${SECTION_X}`}
-          >
-            <h1 className="max-w-4xl whitespace-pre-line text-3xl font-extrabold leading-[1.05] tracking-tight text-white [text-shadow:0_2px_10px_rgba(0,0,0,0.35)] sm:text-4xl lg:text-[44px]">
+          <div className={`mx-auto flex h-full w-full max-w-[1440px] flex-col justify-end pb-10 lg:pb-20 ${SECTION_X}`}>
+            <h1 className="max-w-3xl whitespace-pre-line text-4xl font-extrabold leading-[1.05] tracking-tight text-white [text-shadow:0_2px_8px_rgba(0,0,0,0.3)] sm:text-5xl lg:text-[56px]">
               {banner.title}
             </h1>
-            <p className="mt-4 max-w-2xl whitespace-pre-line text-xs font-medium leading-relaxed text-white sm:text-sm">
+            <p className="mt-3 max-w-[560px] whitespace-pre-line text-xs font-medium leading-snug text-white sm:text-[13px]">
               {banner.description}
             </p>
           </div>
