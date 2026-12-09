@@ -74,7 +74,7 @@ export interface HomepageStats {
 }
 
 export const defaultHomepageStats: HomepageStats = {
-  title: "UPITRA Dalam Angka",
+  title: "UPITRA dalam Angka",
   subtitle: "Beberapa prestasi & capaian kami dalam 4 tahun terakhir.",
   studentCutoutImage: "/images/upitra-student-stats.webp",
   metrics: [
