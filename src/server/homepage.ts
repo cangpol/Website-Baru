@@ -59,24 +59,7 @@ const homepageWavesSchema = z.object({
     link: safeUrlSchema,
   })).max(12),
 });
-const homepageImmersionSchema = z.object({
-  titleLine1: z.string().trim().min(1).max(60),
-  titleLine2: z.string().trim().min(1).max(60),
-  badge: z.string().trim().min(1).max(120),
-  description: z.string().trim().max(1000),
-  conceptTitle: z.string().trim().min(1).max(80),
-  studentImage: imageUrlSchema,
-  concepts: z.array(z.object({
-    id: z.string().trim().min(1).max(80),
-    title: z.string().trim().min(1).max(120),
-    note: z.string().trim().max(80),
-  })).min(1).max(4),
-  pillars: z.array(z.object({
-    id: z.string().trim().min(1).max(80),
-    label: z.string().trim().min(1).max(60),
-    image: imageUrlSchema,
-  })).min(1).max(6),
-});
+const homepageImmersionSchema = z.object({ poster: z.union([imageUrlSchema, z.literal("")]) });
 const homepageStatsSchema = z.object({
   title: z.string().trim().min(1).max(150),
   subtitle: z.string().max(500),
@@ -299,13 +282,7 @@ export async function saveHomepageImmersionAction(rawData: unknown) {
     });
 
     const old = existing?.value ? homepageImmersionSchema.safeParse(existing.value).data : undefined;
-    if (old) {
-      const stillUsed = (url: string) =>
-        data.studentImage === url || data.pillars.some((pillar) => pillar.image === url);
-      for (const url of [old.studentImage, ...old.pillars.map((pillar) => pillar.image)]) {
-        if (!stillUsed(url)) await deleteUploadedFileIfUnused(url);
-      }
-    }
+    if (old?.poster && old.poster !== data.poster) await deleteUploadedFileIfUnused(old.poster);
 
     await recordAuditLog({
       userId: session.userId,

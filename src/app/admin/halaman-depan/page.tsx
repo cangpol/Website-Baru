@@ -457,198 +457,29 @@ export default function AdminHalamanDepanPage() {
     ),
     immersion: (
       <form onSubmit={handleSaveImmersion} className="space-y-6">
-                <div>
-                  <h2 className="text-base font-bold text-slate-900">Pengaturan Program Immersion (3+1)</h2>
-                  <p className="text-xs text-slate-500 mt-0.5">
-                    Section biru &quot;Program Immersion&quot; di antara Gelombang PMB dan Kabar &amp; Cerita Kampus.
-                  </p>
-                </div>
-      
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <div>
-                    <label className="block text-xs font-bold text-slate-700 mb-1">Judul Baris 1</label>
-                    <input
-                      type="text"
-                      value={immersion.titleLine1}
-                      onChange={(e) => setImmersion({ ...immersion, titleLine1: e.target.value })}
-                      className="w-full px-3.5 py-2 text-xs border border-slate-200 rounded-xl font-bold"
-                    />
-                  </div>
-                  <div>
-                    <label className="block text-xs font-bold text-slate-700 mb-1">Judul Baris 2 (cetak tebal)</label>
-                    <input
-                      type="text"
-                      value={immersion.titleLine2}
-                      onChange={(e) => setImmersion({ ...immersion, titleLine2: e.target.value })}
-                      className="w-full px-3.5 py-2 text-xs border border-slate-200 rounded-xl font-bold"
-                    />
-                  </div>
-                </div>
-      
-                <div>
-                  <label className="block text-xs font-bold text-slate-700 mb-1">Label Badge Kuning</label>
-                  <input
-                    type="text"
-                    value={immersion.badge}
-                    onChange={(e) => setImmersion({ ...immersion, badge: e.target.value })}
-                    className="w-full px-3.5 py-2 text-xs border border-slate-200 rounded-xl"
-                  />
-                </div>
-      
-                <div>
-                  <label className="block text-xs font-bold text-slate-700 mb-1">Deskripsi</label>
-                  <textarea
-                    rows={4}
-                    value={immersion.description}
-                    onChange={(e) => setImmersion({ ...immersion, description: e.target.value })}
-                    className="w-full px-3.5 py-2 text-xs border border-slate-200 rounded-xl"
-                  />
-                </div>
-      
-                <ImageUploadField
-                  label="Foto Mahasiswi Cutout"
-                  value={immersion.studentImage}
-                  onChange={(url: string) => setImmersion({ ...immersion, studentImage: url })}
-                  helperText="PNG transparan, rasio potret (contoh 1080x1350)."
-                />
-      
-                <div className="space-y-3 pt-2 border-t border-slate-100">
-                  <div>
-                    <label className="block text-xs font-bold text-slate-700 mb-1">Judul Konsep</label>
-                    <input
-                      type="text"
-                      value={immersion.conceptTitle}
-                      onChange={(e) => setImmersion({ ...immersion, conceptTitle: e.target.value })}
-                      className="w-full px-3.5 py-2 text-xs border border-slate-200 rounded-xl font-bold"
-                    />
-                  </div>
-                  <span className="text-xs font-bold uppercase tracking-wider text-slate-700">
-                    Kartu Konsep ({immersion.concepts.length}/4):
-                  </span>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                    {immersion.concepts.map((concept, index) => (
-                      <div key={concept.id || index} className="p-4 rounded-xl border border-slate-200 bg-slate-50/70 space-y-2">
-                        <div className="flex justify-end">
-                          <button
-                            type="button"
-                            disabled={immersion.concepts.length <= 1}
-                            onClick={async () => { if (await swalConfirmDelete()) setImmersion({
-                              ...immersion,
-                              concepts: immersion.concepts.filter((_, i) => i !== index),
-                            }); }}
-                            aria-label={`Hapus konsep ${concept.title}`}
-                            className="inline-flex items-center gap-1 rounded-lg px-2 py-1 text-[11px] font-semibold text-blue-700 hover:bg-blue-100 disabled:cursor-not-allowed disabled:opacity-40"
-                          >
-                            <Trash2 className="h-3 w-3" />
-                            Hapus
-                          </button>
-                        </div>
-                        <input
-                          type="text"
-                          value={concept.title}
-                          onChange={(e) => setImmersion({
-                            ...immersion,
-                            concepts: immersion.concepts.map((c, i) => (i === index ? { ...c, title: e.target.value } : c)),
-                          })}
-                          placeholder="Judul konsep"
-                          className="w-full px-3 py-1.5 text-xs border border-slate-200 rounded-lg font-semibold"
-                        />
-                        <input
-                          type="text"
-                          value={concept.note}
-                          onChange={(e) => setImmersion({
-                            ...immersion,
-                            concepts: immersion.concepts.map((c, i) => (i === index ? { ...c, note: e.target.value } : c)),
-                          })}
-                          placeholder="Keterangan, mis. (Semester 1–5)"
-                          className="w-full px-3 py-1.5 text-xs border border-slate-200 rounded-lg"
-                        />
-                      </div>
-                    ))}
-                  </div>
-                  {immersion.concepts.length < 4 && (
-                    <button
-                      type="button"
-                      onClick={() => setImmersion({
-                        ...immersion,
-                        concepts: [...immersion.concepts, { id: `concept-${Date.now()}`, title: "", note: "" }],
-                      })}
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-blue-200 bg-blue-50 text-blue-700 text-xs font-bold hover:bg-blue-100"
-                    >
-                      <Plus className="w-3.5 h-3.5" />
-                      Tambah Konsep
-                    </button>
-                  )}
-                </div>
-      
-                <div className="space-y-3 pt-2 border-t border-slate-100">
-                  <span className="text-xs font-bold uppercase tracking-wider text-slate-700">
-                    Kartu Pilar Foto ({immersion.pillars.length}/6):
-                  </span>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                    {immersion.pillars.map((pillar, index) => (
-                      <div key={pillar.id || index} className="p-4 rounded-xl border border-slate-200 bg-slate-50/70 space-y-3">
-                        <div className="flex items-center justify-between gap-2">
-                          <input
-                            type="text"
-                            value={pillar.label}
-                            onChange={(e) => setImmersion({
-                              ...immersion,
-                              pillars: immersion.pillars.map((p, i) => (i === index ? { ...p, label: e.target.value } : p)),
-                            })}
-                            placeholder="Label pilar"
-                            className="flex-1 px-3 py-1.5 text-xs border border-slate-200 rounded-lg font-semibold"
-                          />
-                          <button
-                            type="button"
-                            disabled={immersion.pillars.length <= 1}
-                            onClick={async () => { if (await swalConfirmDelete()) setImmersion({
-                              ...immersion,
-                              pillars: immersion.pillars.filter((_, i) => i !== index),
-                            }); }}
-                            aria-label={`Hapus pilar ${pillar.label}`}
-                            className="inline-flex items-center gap-1 rounded-lg px-2 py-1 text-[11px] font-semibold text-blue-700 hover:bg-blue-100 disabled:cursor-not-allowed disabled:opacity-40"
-                          >
-                            <Trash2 className="h-3 w-3" />
-                          </button>
-                        </div>
-                        <ImageUploadField
-                          label="Foto"
-                          value={pillar.image}
-                          onChange={(url: string) => setImmersion({
-                            ...immersion,
-                            pillars: immersion.pillars.map((p, i) => (i === index ? { ...p, image: url } : p)),
-                          })}
-                        />
-                      </div>
-                    ))}
-                  </div>
-                  {immersion.pillars.length < 6 && (
-                    <button
-                      type="button"
-                      onClick={() => setImmersion({
-                        ...immersion,
-                        pillars: [...immersion.pillars, { id: `pillar-${Date.now()}`, label: "", image: "/images/kegiatan.jpg" }],
-                      })}
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-blue-200 bg-blue-50 text-blue-700 text-xs font-bold hover:bg-blue-100"
-                    >
-                      <Plus className="w-3.5 h-3.5" />
-                      Tambah Pilar
-                    </button>
-                  )}
-                </div>
-      
-                <div className="pt-2">
-                  <button
-                    type="submit"
-                    disabled={isSavingImmersion}
-                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 disabled:bg-slate-400 text-white font-bold text-xs shadow-sm transition-all"
-                  >
-                    <Save className="w-4 h-4" />
-                    <span>{isSavingImmersion ? "Menyimpan..." : "Simpan Program Immersion"}</span>
-                  </button>
-                </div>
-              </form>
+        <div>
+          <h2 className="text-base font-bold text-slate-900">Poster Program Immersion (3+1)</h2>
+          <p className="text-xs text-slate-500 mt-0.5">
+            Satu poster tampil menggantikan section biru &quot;Program Immersion&quot; di antara Gelombang PMB dan Kabar &amp; Cerita Kampus.
+          </p>
+        </div>
+        <ImageUploadField
+          label="Poster"
+          value={immersion.poster}
+          onChange={(url: string) => setImmersion({ poster: url })}
+          helperText="Gambar lebar (contoh 1440x934). Kosongkan untuk menyembunyikan section."
+        />
+        <div className="pt-2">
+          <button
+            type="submit"
+            disabled={isSavingImmersion}
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 disabled:bg-slate-400 text-white font-bold text-xs shadow-sm transition-all"
+          >
+            <Save className="w-4 h-4" />
+            <span>{isSavingImmersion ? "Menyimpan..." : "Simpan Poster Immersion"}</span>
+          </button>
+        </div>
+      </form>
     ),
     stats: (
       <form onSubmit={handleSaveStats} className="space-y-6">
@@ -1125,7 +956,7 @@ export default function AdminHalamanDepanPage() {
     switch (id) {
       case "hero": return hero.title.split("\n")[0] || "Banner utama beranda";
       case "waves": return `${waves.waves.length} kartu gelombang pendaftaran`;
-      case "immersion": return `${immersion.concepts.length} konsep, ${immersion.pillars.length} pilar kegiatan`;
+      case "immersion": return immersion.poster ? "Poster terpasang" : "Belum ada poster";
       case "stats": return `${stats.metrics.length} metrik capaian`;
       case "instagram": return `${instagram.posts.length} postingan feed`;
       case "cta": return cta.ctaLabel || "Ajakan bergabung";

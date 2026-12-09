@@ -122,7 +122,7 @@ export default function AdminDashboardPage() {
   const sections = [
     { id: "hero", name: "Hero Banner", detail: hero.title.replace(/\n/g, " "), shown: visibility.hero },
     { id: "waves", name: "Gelombang PMB", detail: `${waves.waves.length} kartu gelombang`, shown: visibility.waves },
-    { id: "immersion", name: "Program Immersion", detail: immersion.badge, shown: visibility.immersion },
+    { id: "immersion", name: "Program Immersion", detail: immersion.poster ? "Poster terpasang" : "Belum ada poster", shown: visibility.immersion },
     { id: "instagram", name: "Kabar & Cerita Kampus", detail: `${instagram.posts.length} postingan`, shown: visibility.instagram },
     { id: "stats", name: stats.title, detail: `${stats.metrics.length} angka capaian`, shown: visibility.stats },
     { id: "cta", name: "Ajakan Bergabung", detail: cta.title.replace(/\n/g, " "), shown: visibility.cta },
@@ -206,24 +206,12 @@ export default function AdminDashboardPage() {
           )}
         </Panel>
 
-        <Panel title={`${immersion.titleLine1} ${immersion.titleLine2}`} subtitle={immersion.badge} action={edit("immersion")}>
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-            {immersion.pillars.map((p, i) => (
-              <figure key={p.id || i} className="min-w-0">
-                <Thumb src={p.image} className="aspect-[4/3] w-full" />
-                <figcaption className={`mt-1.5 truncate text-xs font-medium ${strong}`}>{p.label}</figcaption>
-              </figure>
-            ))}
-          </div>
-          <h3 className={`mt-4 text-xs font-semibold ${strong}`}>{immersion.conceptTitle}</h3>
-          <ul className="mt-2 grid gap-2 sm:grid-cols-2">
-            {immersion.concepts.map((c, i) => (
-              <li key={c.id || i} className="rounded-lg bg-[var(--adm-surface-2)] px-3 py-2">
-                <p className={`text-xs font-semibold ${strong}`}>{c.title}</p>
-                <p className={`text-xs ${muted}`}>{c.note}</p>
-              </li>
-            ))}
-          </ul>
+        <Panel title="Poster Program Immersion" subtitle={immersion.poster ? "Terpasang" : "Belum ada poster"} action={edit("immersion")}>
+          {immersion.poster ? (
+            <Thumb src={immersion.poster} className="aspect-[1440/934] w-full" />
+          ) : (
+            <Empty text="Belum ada poster di beranda." />
+          )}
         </Panel>
       </div>
 

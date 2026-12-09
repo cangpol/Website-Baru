@@ -126,10 +126,9 @@ describe("Homepage content", () => {
 });
 
 describe("homepage immersion defaults", () => {
-  it("includes immersion content and visibility by default", async () => {
+  it("includes immersion poster and visibility by default", async () => {
     const { defaultHomepageImmersion, defaultHomepageVisibility } = await import("@/lib/homepageData");
     expect(defaultHomepageVisibility.immersion).toBe(true);
-    expect(defaultHomepageImmersion.pillars.length).toBeGreaterThanOrEqual(4);
-    expect(defaultHomepageImmersion.concepts[0].note).toContain("Semester");
+    expect(defaultHomepageImmersion.poster).toBe("");
   });
 });
