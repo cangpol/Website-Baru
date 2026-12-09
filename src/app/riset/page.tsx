@@ -67,7 +67,7 @@ export default function RisetPortalPage() {
 
         {/* Tentang LPPM */}
         <section className={`${pad} py-10 lg:py-14`}>
-          <h2 className="text-2xl font-bold text-[#006bbd]">Tentang LPPM</h2>
+          <h2 className="text-2xl font-extrabold text-[#006bbd]">Tentang LPPM</h2>
           <p className="mt-3 text-xs leading-relaxed text-slate-700 sm:text-[13px]">
             {content.about}
           </p>
@@ -76,13 +76,13 @@ export default function RisetPortalPage() {
         {/* Performa Akademik */}
         <section className="bg-[#e6f0fb] py-10 lg:py-12">
           <div className={`${pad} text-center`}>
-            <h2 className="text-2xl font-bold text-[#006bbd]">Performa Akademik 2022-2026</h2>
+            <h2 className="text-2xl font-extrabold text-[#006bbd]">Performa Akademik 2022-2026</h2>
             <p className="mt-1 text-xs text-slate-600">Ringkasan capaian penelitian dan pengabdian sivitas akademika UPITRA.</p>
-            <div className="mt-8 grid grid-cols-2 gap-4 lg:grid-cols-4 lg:gap-6">
+            <div className="mt-8 flex flex-wrap justify-center gap-4 lg:gap-5">
               {content.stats.map((s) => (
-                <div key={s.label} className="rounded-xl bg-white px-4 py-6 shadow-sm">
-                  <div className="text-3xl font-extrabold text-[#006bbd] lg:text-4xl">{s.value}</div>
-                  <div className="mt-1 text-xs font-semibold text-slate-700">{s.label}</div>
+                <div key={s.label} className="flex h-[157px] w-[230px] max-w-full flex-col items-center justify-center rounded-xl bg-white px-4 shadow-sm">
+                  <div className="text-3xl font-extrabold text-[#222] lg:text-4xl">{s.value}</div>
+                  <div className="mt-1 text-xs font-bold text-[#006bbd]">{s.label}</div>
                 </div>
               ))}
             </div>
@@ -91,7 +91,7 @@ export default function RisetPortalPage() {
 
         {/* Penelitian Terbaru */}
         <section className={`${pad} py-10 lg:py-14`}>
-          <h2 className="text-2xl font-bold text-[#006bbd]">Penelitian Terbaru</h2>
+          <h2 className="text-2xl font-extrabold text-[#006bbd]">Penelitian Terbaru</h2>
           <div className="mt-6 grid grid-cols-2 gap-4 lg:grid-cols-4 lg:gap-6">
             {content.research.map((c, i) => (
               <article key={i} className="overflow-hidden rounded-lg border border-slate-200 bg-white">
@@ -115,7 +115,7 @@ export default function RisetPortalPage() {
         {/* Portal Riset & Publikasi Ilmiah */}
         <section className="bg-[#e6f0fb] py-10 lg:py-12">
           <div className={`${pad} text-center`}>
-            <h2 className="text-2xl font-bold text-[#006bbd]">Portal Riset &amp; Publikasi Ilmiah</h2>
+            <h2 className="text-2xl font-extrabold text-[#006bbd]">Portal Riset &amp; Publikasi Ilmiah</h2>
             <p className="mt-1 text-xs text-slate-600">Akses layanan penelitian dan publikasi ilmiah di lingkungan UPITRA.</p>
             <div className="mt-8 grid gap-6 text-left md:grid-cols-2">
               {portalCards.map((p) => (
