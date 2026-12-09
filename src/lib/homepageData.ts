@@ -155,7 +155,7 @@ export const defaultHomepageInstagram: HomepageInstagram = {
 };
 
 export interface HomepageImmersion {
-  /** Poster Program Immersion; kosong = section tidak ditampilkan. */
+  /** Poster Program Immersion; kosong = tampilan bawaan. */
   poster: string;
 }
 

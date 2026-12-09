@@ -122,7 +122,7 @@ export default function AdminDashboardPage() {
   const sections = [
     { id: "hero", name: "Hero Banner", detail: hero.title.replace(/\n/g, " "), shown: visibility.hero },
     { id: "waves", name: "Gelombang PMB", detail: `${waves.waves.length} kartu gelombang`, shown: visibility.waves },
-    { id: "immersion", name: "Program Immersion", detail: immersion.poster ? "Poster terpasang" : "Belum ada poster", shown: visibility.immersion },
+    { id: "immersion", name: "Program Immersion", detail: immersion.poster ? "Poster terpasang" : "Tampilan bawaan", shown: visibility.immersion },
     { id: "instagram", name: "Kabar & Cerita Kampus", detail: `${instagram.posts.length} postingan`, shown: visibility.instagram },
     { id: "stats", name: stats.title, detail: `${stats.metrics.length} angka capaian`, shown: visibility.stats },
     { id: "cta", name: "Ajakan Bergabung", detail: cta.title.replace(/\n/g, " "), shown: visibility.cta },
@@ -206,11 +206,11 @@ export default function AdminDashboardPage() {
           )}
         </Panel>
 
-        <Panel title="Poster Program Immersion" subtitle={immersion.poster ? "Terpasang" : "Belum ada poster"} action={edit("immersion")}>
+        <Panel title="Poster Program Immersion" subtitle={immersion.poster ? "Poster terpasang" : "Tampilan bawaan"} action={edit("immersion")}>
           {immersion.poster ? (
             <Thumb src={immersion.poster} className="aspect-[1440/934] w-full" />
           ) : (
-            <Empty text="Belum ada poster di beranda." />
+            <Empty text="Belum ada poster; beranda memakai tampilan bawaan." />
           )}
         </Panel>
       </div>

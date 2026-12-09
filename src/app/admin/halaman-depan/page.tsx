@@ -460,14 +460,14 @@ export default function AdminHalamanDepanPage() {
         <div>
           <h2 className="text-base font-bold text-slate-900">Poster Program Immersion (3+1)</h2>
           <p className="text-xs text-slate-500 mt-0.5">
-            Satu poster tampil menggantikan section biru &quot;Program Immersion&quot; di antara Gelombang PMB dan Kabar &amp; Cerita Kampus.
+            Unggah satu gambar penuh untuk menggantikan tampilan section biru &quot;Program Immersion&quot;. Tanpa poster, tampilan bawaan dipakai.
           </p>
         </div>
         <ImageUploadField
           label="Poster"
           value={immersion.poster}
           onChange={(url: string) => setImmersion({ poster: url })}
-          helperText="Gambar lebar (contoh 1440x934). Kosongkan untuk menyembunyikan section."
+          helperText="Gambar lebar (contoh 1440x934). Hapus poster untuk kembali ke tampilan bawaan."
         />
         <div className="pt-2">
           <button
@@ -956,7 +956,7 @@ export default function AdminHalamanDepanPage() {
     switch (id) {
       case "hero": return hero.title.split("\n")[0] || "Banner utama beranda";
       case "waves": return `${waves.waves.length} kartu gelombang pendaftaran`;
-      case "immersion": return immersion.poster ? "Poster terpasang" : "Belum ada poster";
+      case "immersion": return immersion.poster ? "Poster terpasang" : "Tampilan bawaan";
       case "stats": return `${stats.metrics.length} metrik capaian`;
       case "instagram": return `${instagram.posts.length} postingan feed`;
       case "cta": return cta.ctaLabel || "Ajakan bergabung";
