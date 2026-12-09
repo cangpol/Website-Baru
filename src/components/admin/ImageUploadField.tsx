@@ -26,6 +26,7 @@ export function ImageUploadField({
   required = false,
 }: ImageUploadFieldProps) {
   const [isUploading, setIsUploading] = useState(false);
+  const [progress, setProgress] = useState(0);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
@@ -52,20 +53,32 @@ export function ImageUploadField({
 
     try {
       setIsUploading(true);
+      setProgress(0);
       const formData = new FormData();
       formData.append("file", file);
       if (altText) {
         formData.append("altText", altText);
       }
 
-      const res = await fetch("/api/admin/upload", {
-        method: "POST",
-        body: formData,
+      // fetch tidak punya event progres unggah, jadi pakai XMLHttpRequest.
+      const { ok, result } = await new Promise<{ ok: boolean; result: { ok?: boolean; message?: string; data: { url: string; altText?: string } } }>((resolve, reject) => {
+        const xhr = new XMLHttpRequest();
+        xhr.open("POST", "/api/admin/upload");
+        xhr.upload.onprogress = (ev) => {
+          if (ev.lengthComputable) setProgress(Math.round((ev.loaded / ev.total) * 100));
+        };
+        xhr.onload = () => {
+          try {
+            resolve({ ok: xhr.status >= 200 && xhr.status < 300, result: JSON.parse(xhr.responseText) });
+          } catch {
+            reject(new Error("Respons server tidak valid."));
+          }
+        };
+        xhr.onerror = () => reject(new Error("Koneksi terputus saat mengunggah."));
+        xhr.send(formData);
       });
 
-      const result = await res.json();
-
-      if (!res.ok || !result.ok) {
+      if (!ok || !result.ok) {
         throw new Error(result.message || "Gagal mengunggah gambar.");
       }
 
@@ -167,6 +180,17 @@ export function ImageUploadField({
               </div>
             </div>
           )}
+        </div>
+      )}
+
+      {isUploading && (
+        <div role="progressbar" aria-valuenow={progress} aria-valuemin={0} aria-valuemax={100} className="space-y-1">
+          <div className="h-2 w-full overflow-hidden rounded-full bg-blue-100">
+            <div className="h-full rounded-full bg-blue-600 transition-[width] duration-200" style={{ width: `${progress}%` }} />
+          </div>
+          <p className="text-[11px] font-medium text-blue-600">
+            {progress < 100 ? `Mengunggah… ${progress}%` : "Memproses gambar…"}
+          </p>
         </div>
       )}
 
