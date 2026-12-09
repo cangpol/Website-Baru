@@ -51,7 +51,7 @@ less setup-vps.sh      # baca dulu sebelum menjalankan
 sudo bash setup-vps.sh
 ```
 
-Skrip berhenti sebelum `docker compose up` agar Anda mengisi `.env` (domain, SSO). Sesudahnya update otomatis lewat GitHub Actions atau `deploy/scripts/update.sh`.
+Skrip berhenti sebelum `docker compose up` agar Anda mengisi `.env` (domain, SSO). Sesudahnya update lewat GitHub Actions (tab Actions → CI/CD → Run workflow; push ke `main` hanya menjalankan tes, tidak deploy) atau `deploy/scripts/update.sh`.
 Langkah manual di bawah tetap berlaku bila Anda tidak memakai skrip.
 
 ## 1. Let your user run Docker (once)

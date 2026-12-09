@@ -4,6 +4,8 @@ on:
   pull_request:
   push:
     branches: [main]
+  # Deploy ke VPS hanya lewat tombol "Run workflow" (tab Actions), bukan setiap push.
+  workflow_dispatch:
 
 concurrency:
   group: ci-cd-${{ github.ref }}
@@ -26,7 +28,7 @@ jobs:
 
   deploy:
     needs: ci
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     environment: production
