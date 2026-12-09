@@ -123,7 +123,6 @@ export default function LayananIndexPage() {
         {/* Banner 1440x480 */}
         <section className="relative isolate h-[320px] w-full overflow-hidden bg-[#006bbd] sm:h-[400px] lg:h-[480px]" aria-label="Portal & Ekosistem Kampus">
           <Image src={banner.imageUrl} alt="" fill priority sizes="100vw" className="-z-20 object-cover object-center" />
-          <div className="absolute inset-0 -z-10 bg-gradient-to-r from-[#006bbd]/85 via-[#006bbd]/45 to-transparent" />
           <div className={`${pad} flex h-full flex-col justify-end pb-10 lg:pb-20`}>
             <h1 className="max-w-3xl whitespace-pre-line text-4xl font-extrabold leading-[1.05] tracking-tight text-white [text-shadow:0_2px_8px_rgba(0,0,0,0.3)] sm:text-5xl lg:text-[56px]">
               {banner.title}

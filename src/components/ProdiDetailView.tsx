@@ -66,7 +66,6 @@ export default function ProdiDetailView({ prodi, relatedProdi }: ProdiDetailView
             alt={prodi.name} 
             className="w-full h-full object-cover opacity-35 filter saturate-110 scale-100"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#04223f]/95 via-[#06396a]/85 to-[#006bbd]/70" />
           <div className="absolute inset-0 bg-gradient-to-t from-[#052a52] via-transparent to-transparent" />
         </div>
 

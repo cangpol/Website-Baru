@@ -37,8 +37,6 @@ export default async function ProfilPage({
             sizes="100vw"
             className="-z-20 object-cover object-center"
           />
-          <div className="absolute inset-0 -z-10 bg-gradient-to-r from-[#006bbd]/90 via-[#006bbd]/55 to-[#006bbd]/20" />
-          <div className="absolute inset-0 -z-10 bg-gradient-to-t from-[#006bbd]/40 to-transparent" />
 
           <div className="mx-auto flex min-h-[300px] w-full max-w-[1440px] flex-col justify-end px-4 pb-10 pt-24 sm:min-h-[380px] sm:px-12 lg:h-[480px] lg:min-h-[480px] lg:px-[120px] lg:pb-20">
             <h1 className="max-w-3xl text-4xl font-extrabold leading-[1.05] tracking-tight text-white [text-shadow:0_2px_8px_rgba(0,0,0,0.3)] sm:text-5xl lg:text-[56px]">

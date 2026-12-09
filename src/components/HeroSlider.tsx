@@ -39,15 +39,6 @@ export default function HeroSlider({ initialData }: { initialData?: HomepageHero
             sizes="100vw"
             className="pointer-events-none object-cover object-[58%_center]"
           />
-
-          <div 
-            className="absolute inset-0 pointer-events-none"
-            style={{
-              background: "linear-gradient(90deg, rgba(0, 107, 189, 0.96) 0%, rgba(0, 107, 189, 0.88) 22%, rgba(0, 107, 189, 0.52) 35%, rgba(0, 107, 189, 0.08) 43%, rgba(0, 107, 189, 0) 48%)"
-            }}
-          />
-
-          <div className="absolute inset-0 pointer-events-none sm:hidden bg-gradient-to-t from-[#006bbd]/90 via-[#006bbd]/55 to-transparent" />
         </div>
 
         <motion.div 
