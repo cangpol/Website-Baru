@@ -29,7 +29,7 @@ const columns: Col[][] = [
   [{ title: "Portal Kampus", links: [["Ekosistem Kampus", "/layanan"], ["Media Sosial", "https://instagram.com"]] }],
 ];
 
-const iconCls = "w-4 h-4";
+const iconCls = "w-5 h-5";
 const socials = [
   { label: "Instagram", href: "https://instagram.com", icon: (
     <svg viewBox="0 0 24 24" className={iconCls} fill="none" stroke="currentColor" strokeWidth="2.2"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" /></svg>
@@ -40,11 +40,11 @@ const socials = [
   ) },
   { label: "WhatsApp", href: "https://wa.me/628112907500", icon: <MessageCircle className={iconCls} /> },
   { label: "Facebook", href: "https://facebook.com", icon: (
-    <svg viewBox="0 0 24 24" className="w-5 h-5" fill="currentColor"><path d="M13.5 21v-7.5H16l.5-3h-3V8.7c0-.9.3-1.5 1.6-1.5h1.5V4.5c-.3 0-1.2-.1-2.2-.1-2.2 0-3.7 1.3-3.7 3.8v2.3H8v3h2.5V21h3Z" /></svg>
+    <svg viewBox="0 0 24 24" className="w-7 h-7" fill="currentColor"><path d="M13.5 21v-7.5H16l.5-3h-3V8.7c0-.9.3-1.5 1.6-1.5h1.5V4.5c-.3 0-1.2-.1-2.2-.1-2.2 0-3.7 1.3-3.7 3.8v2.3H8v3h2.5V21h3Z" /></svg>
   ) },
 ];
 
-const linkCls = "text-[11px] text-white hover:underline underline-offset-2";
+const linkCls = "text-[14px] font-medium text-white hover:underline underline-offset-2";
 
 export default function Footer() {
   // Kontak dan tautan sosial dapat diubah di /admin/konten-halaman (Pengaturan Situs).
@@ -57,21 +57,21 @@ export default function Footer() {
     WhatsApp: `https://wa.me/${site.whatsapp}`,
   };
   return (
-    <footer className="bg-[#006bbd] text-white font-sans">
-      <div className="max-w-[1440px] mx-auto px-[clamp(20px,8.8vw,120px)] pt-8 pb-5">
+    <footer className="bg-[#2f69b9] text-white font-sans">
+      <div className="max-w-[1440px] mx-auto px-[clamp(20px,8.8vw,120px)] pt-14 pb-10">
         {/* Logo + social */}
-        <div className="flex items-center justify-between gap-4 pb-5 border-b border-white/60">
-          <Link href="/" className="inline-flex items-center gap-3" aria-label="UPITRA Beranda">
+        <div className="flex items-center justify-between gap-4 pb-9 border-b border-[#7fb8e6]">
+          <Link href="/" className="inline-flex items-center gap-4" aria-label="UPITRA Beranda">
             {/* shortcut: logo is the colour version on a white tile; swap in a white-line logo asset if one exists */}
-            <span className="w-10 h-10 rounded-lg bg-white p-1 flex shrink-0">
+            <span className="w-[78px] h-[78px] rounded-xl bg-white p-1.5 flex shrink-0">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src="/images/logo-upitra.png" alt="Logo UPITRA" className="w-full h-full object-contain" />
             </span>
-            <span className="flex flex-col text-[10px] font-extrabold uppercase tracking-[0.18em] leading-[1.15]">
+            <span className="flex flex-col text-[17px] font-extrabold uppercase tracking-[0.2em] leading-[1.15]">
               <span>Universitas</span><span>Pignatelli</span><span>Triputra</span>
             </span>
           </Link>
-          <div className="flex items-center gap-2.5">
+          <div className="flex items-center gap-[18px]">
             {socials.map((s) => (
               <a
                 key={s.label}
@@ -79,7 +79,7 @@ export default function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={s.label}
-                className="w-[26px] h-[26px] sm:w-7 sm:h-7 rounded-full bg-white text-[#006bbd] flex items-center justify-center hover:scale-110 transition-transform"
+                className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white text-[#006bbd] flex items-center justify-center hover:scale-110 transition-transform"
               >
                 {s.icon}
               </a>
@@ -88,13 +88,13 @@ export default function Footer() {
         </div>
 
         {/* Link columns */}
-        <div className="grid grid-cols-2 md:grid-cols-5 gap-x-6 gap-y-6 pt-5">
+        <div className="grid grid-cols-2 md:grid-cols-5 gap-x-6 gap-y-6 pt-9">
           {columns.map((group, i) => (
-            <div key={i} className="space-y-4">
+            <div key={i} className="space-y-9">
               {group.map((col) => (
                 <div key={col.title}>
-                  <h4 className="text-[13px] font-bold mb-2.5">{col.title}</h4>
-                  <ul className="space-y-2.5">
+                  <h4 className="text-[19px] font-bold mb-5">{col.title}</h4>
+                  <ul className="space-y-[14px]">
                     {col.links.map(([label, href]) => (
                       <li key={label}>
                         <Link href={href} className={linkCls}>{label}</Link>
@@ -107,9 +107,9 @@ export default function Footer() {
           ))}
 
           <div>
-            <h4 className="text-[13px] font-bold mb-2.5">Alamat</h4>
-            <p className="text-[11px] leading-[1.4]">{site.address}</p>
-            <p className="text-[11px] leading-[1.4] mt-3">
+            <h4 className="text-[19px] font-bold mb-5">Alamat</h4>
+            <p className="text-[14px] leading-[1.4] font-medium">{site.address}</p>
+            <p className="text-[14px] leading-[1.4] font-medium mt-5">
               Fax: {site.fax}<br />
               Hotline: {site.hotline}<br />
               Email: <a href={`mailto:${site.email}`} className="hover:underline">{site.email}</a>
@@ -117,7 +117,7 @@ export default function Footer() {
           </div>
         </div>
 
-        <p className="mt-6 text-center text-[9px] italic">
+        <p className="mt-12 text-center text-[13px] italic">
           Copyright © {new Date().getFullYear()} UPITRA. All rights reserved. Powered by Marketing &amp; IT UPITRA. #raisokerjo
         </p>
       </div>
