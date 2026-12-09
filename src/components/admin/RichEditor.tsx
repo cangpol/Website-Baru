@@ -1,6 +1,7 @@
 "use client";
 
 import { swalToast } from "@/lib/swal";
+import { uploadFile } from "@/lib/uploadFile";
 import { useEditor, EditorContent } from "@tiptap/react";
 import StarterKit from "@tiptap/starter-kit";
 import { Image as TiptapImage } from "@tiptap/extension-image";
@@ -171,24 +172,16 @@ export default function RichEditor({
       formData.append("file", file);
       formData.append("altText", file.name);
 
-      const res = await fetch("/api/admin/upload", {
-        method: "POST",
-        body: formData,
-      });
-
-      const result = await res.json();
-      if (!res.ok || !result.ok) {
-        throw new Error(result.message || "Gagal mengunggah gambar ke server.");
-      }
+      const data = await uploadFile(formData);
 
       if (editor) {
         editor
           .chain()
           .focus()
           .setImage({
-            src: result.data.url,
-            alt: result.data.altText || file.name,
-            title: result.data.filename,
+            src: data.url,
+            alt: data.altText || file.name,
+            title: data.filename,
           })
           .run();
       }

@@ -1,6 +1,7 @@
 "use client";
 
 import { swalToast, swalConfirmDelete } from "@/lib/swal";
+import { uploadFile } from "@/lib/uploadFile";
 import { useState, useEffect, useTransition, useCallback } from "react";
 import Image from "next/image";
 import {
@@ -93,15 +94,7 @@ export default function AdminMediaPage() {
       formData.append("file", file);
       formData.append("altText", file.name);
 
-      const res = await fetch("/api/admin/upload", {
-        method: "POST",
-        body: formData,
-      });
-
-      const result = await res.json();
-      if (!res.ok || !result.ok) {
-        throw new Error(result.message || "Gagal mengunggah berkas.");
-      }
+      await uploadFile(formData);
 
       await loadMedia();
       swalToast("Berkas berhasil diunggah ke pustaka media.", "success");

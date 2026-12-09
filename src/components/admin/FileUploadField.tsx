@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useRef } from "react";
+import { uploadFile } from "@/lib/uploadFile";
 import { Upload, X, Loader2, FileText, AlertCircle, CheckCircle } from "lucide-react";
 
 interface FileUploadFieldProps {
@@ -54,18 +55,9 @@ export function FileUploadField({
       const formData = new FormData();
       formData.append("file", file);
 
-      const res = await fetch("/api/admin/upload", {
-        method: "POST",
-        body: formData,
-      });
+      const data = await uploadFile(formData);
 
-      const result = await res.json();
-
-      if (!res.ok || !result.ok) {
-        throw new Error(result.message || "Gagal mengunggah dokumen PDF.");
-      }
-
-      onChange(result.data.url);
+      onChange(data.url);
       if (onFileNameChange) {
         onFileNameChange(file.name);
       }

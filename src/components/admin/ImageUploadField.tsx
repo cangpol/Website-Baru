@@ -2,6 +2,7 @@
 
 import { useState, useRef } from "react";
 import Image from "next/image";
+import { uploadFile } from "@/lib/uploadFile";
 import { Upload, X, Loader2, AlertCircle } from "lucide-react";
 
 interface ImageUploadFieldProps {
@@ -60,31 +61,11 @@ export function ImageUploadField({
         formData.append("altText", altText);
       }
 
-      // fetch tidak punya event progres unggah, jadi pakai XMLHttpRequest.
-      const { ok, result } = await new Promise<{ ok: boolean; result: { ok?: boolean; message?: string; data: { url: string; altText?: string } } }>((resolve, reject) => {
-        const xhr = new XMLHttpRequest();
-        xhr.open("POST", "/api/admin/upload");
-        xhr.upload.onprogress = (ev) => {
-          if (ev.lengthComputable) setProgress(Math.round((ev.loaded / ev.total) * 100));
-        };
-        xhr.onload = () => {
-          try {
-            resolve({ ok: xhr.status >= 200 && xhr.status < 300, result: JSON.parse(xhr.responseText) });
-          } catch {
-            reject(new Error("Respons server tidak valid."));
-          }
-        };
-        xhr.onerror = () => reject(new Error("Koneksi terputus saat mengunggah."));
-        xhr.send(formData);
-      });
+      const data = await uploadFile(formData, setProgress);
 
-      if (!ok || !result.ok) {
-        throw new Error(result.message || "Gagal mengunggah gambar.");
-      }
-
-      onChange(result.data.url);
-      if (onAltTextChange && result.data.altText) {
-        onAltTextChange(result.data.altText);
+      onChange(data.url);
+      if (onAltTextChange && data.altText) {
+        onAltTextChange(data.altText);
       }
     } catch (err) {
       setErrorMessage(err instanceof Error ? err.message : "Terjadi kesalahan saat mengunggah gambar.");
