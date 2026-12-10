@@ -1954,6 +1954,7 @@ export const EXTRA_DEFAULTS = {
     "facebook": "https://facebook.com"
   },
   "profil-tentang": {
+    "beritaIntro": "Universitas bereputasi unggul, berorientasi global, dan bersemangat kebhinekaan demi Indonesia yang semakin bermartabat.",
     "judul": "Transformasi UPITRA",
     "paragraf": [
       "Universitas Pignatelli Triputra (UPITRA) adalah kampus dengan konsep \"Link and Match\" dengan dunia industri, merujuk pada hubungan yang erat antara pendidikan tinggi dan sektor industri untuk memastikan lulusan siap kerja dan relevan dengan kebutuhan pasar.",
@@ -3376,6 +3377,7 @@ export const EXTRA_SPECS: Record<string, FieldSpec[]> = {
     }
   ],
   "profil-tentang": [
+    { "key": "beritaIntro", "label": "Kalimat di bawah judul Berita Kampus (daftar beritanya diatur di menu Riset & Berita)", "type": "textarea" },
     {
       "key": "judul",
       "label": "Judul Bagian Atas",

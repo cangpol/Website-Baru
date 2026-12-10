@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { staticArticles, type NewsArticle } from "@/lib/newsData";
 import BeritaKampusClient from "@/components/BeritaKampusClient";
+import { usePageContent } from "@/lib/usePageContent";
 
 interface ApiArticle {
   id: string;
@@ -45,6 +46,7 @@ function toNewsArticle(a: ApiArticle): NewsArticle {
 // bila database belum berisi berita yang terbit.
 export default function ProfilBeritaContent() {
   const [articles, setArticles] = useState<NewsArticle[]>(staticArticles);
+  const { content } = usePageContent("profil-tentang") as { content: Record<string, unknown> };
 
   useEffect(() => {
     fetch("/api/articles?limit=50")
@@ -56,7 +58,11 @@ export default function ProfilBeritaContent() {
   }, []);
 
   return (
-    <div>
+    <div className="space-y-5">
+      <div className="space-y-2">
+        <h2 className="text-3xl font-extrabold text-[#2f69b9] sm:text-[34px]">Berita Kampus</h2>
+        <p className="whitespace-pre-line text-sm text-slate-900 sm:text-[15px]">{content.beritaIntro as string}</p>
+      </div>
       <BeritaKampusClient initialArticles={articles} />
     </div>
   );

@@ -15,7 +15,7 @@ const SECTIONS: {
   icon: typeof Info;
   href: string;
 }[] = [
-  { id: "tentang", title: "Tentang UPITRA", desc: "Transformasi, sejarah, dan teks video profil", key: "profil-tentang", icon: Info, href: "/profil" },
+  { id: "tentang", title: "Tentang UPITRA", desc: "Transformasi, sejarah, teks video profil, dan pengantar Berita Kampus", key: "profil-tentang", icon: Info, href: "/profil" },
   { id: "visi-misi", title: "Visi, Misi & Tujuan", desc: "Visi, daftar misi, tujuan, dan nilai Triputra", key: "visi-misi", icon: Target, href: "/profil?tab=visi-misi" },
   { id: "pimpinan", title: "Pimpinan Universitas", desc: "Rektorat, foto, jabatan, dan video sambutan", key: "pimpinan", icon: Users2, href: "/profil?tab=pimpinan" },
   { id: "prestasi", title: "Prestasi & Capaian", desc: "Capaian kelembagaan dan prestasi mahasiswa", key: "prestasi-capaian", icon: Award, href: "/profil/prestasi-dan-capaian" },
