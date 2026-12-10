@@ -188,6 +188,7 @@ export const EXTRA_DEFAULTS = {
     ]
   },
   "visi-misi": {
+    "visi": "Universitas bereputasi unggul, berorientasi global, dan bersemangat kebhinekaan demi Indonesia yang semakin bermartabat.",
     "misiList": [
       {
         "no": "01",
@@ -197,7 +198,7 @@ export const EXTRA_DEFAULTS = {
       {
         "no": "02",
         "title": "Atmosfer Riset Kreatif & Inovatif",
-        "desc": "Menciptakan atmosfer akademik yang menumbuhkan kreativitas dan semangat berinovasi melalui penelitian-penelitian yang berdampak transformatif bagi masyarakat luas."
+        "desc": "Menciptakan atmosfer akademik yang menumbuhkan kreativitas dan semangat berinovasi melalui penelitian-penelitian yang berdampak transformatif bagi masyarakat."
       },
       {
         "no": "03",
@@ -212,7 +213,7 @@ export const EXTRA_DEFAULTS = {
       {
         "no": "05",
         "title": "Kerjasama Strategis Industri & Pemerintahan",
-        "desc": "Mendorong terwujudnya kerjasama yang produktif dengan lembaga pendidikan, pemerintah, nonpemerintah, dan dunia usaha (Triputra Group & mitra) baik tingkat regional, nasional, maupun internasional."
+        "desc": "Mendorong terwujudnya kerjasama yang produktif dengan lembaga pendidikan, pemerintah, nonpemerintah, dan dunia usaha baik tingkat regional, nasional, maupun internasional."
       },
       {
         "no": "06",
@@ -222,12 +223,12 @@ export const EXTRA_DEFAULTS = {
     ],
     "tujuanList": [
       "Melibatkan diri dalam usaha mencerdaskan kehidupan bangsa, memupuk rasa kesatuan dan persatuan bangsa yang dilandasi nilai-nilai Pancasila, etika akademis, moral, iman, dan takwa kepada Tuhan Yang Maha Esa.",
-      "Melibatkan diri dalam usaha memperluas akses pendidikan tinggi bagi masyarakat yang kurang mampu melalui skema beasiswa berkeadilan (Beasiswa Triputra Peduli).",
-      "Menghasilkan lulusan yang berbudi pekerti luhur, memiliki kedalaman spiritual, unggul dalam IPTEK, profesional, berintegritas, bertanggung jawab, santun, rendah hati, dan berwawasan lingkungan.",
-      "Memberikan kontribusi yang berkualitas dalam pengembangan ilmu pengetahuan dan teknologi yang berdampak transformatif bagi kemajuan peradaban dan masyarakat.",
-      "Menerapkan ilmu pengetahuan dan teknologi bagi penyelesaian masalah-masalah nyata di lingkungan industri korporasi dan sosial kemasyarakatan.",
-      "Mengembangkan sistem jejaring kemitraan strategis dengan perguruan tinggi terkemuka, masyarakat, industri nasional, lembaga pendidikan, pemerintah, dan dunia usaha yang dilandasi etika akademik, manfaat timbal balik, dan keberlanjutan.",
-      "Menciptakan tata kelola kampus modern, berbasis teknologi informasi dan komunikasi mutakhir serta berwawasan lingkungan (green campus) yang mendukung proses tridharma perguruan tinggi prima."
+      "Melibatkan diri dalam usaha memperluas akses pendidikan tinggi bagi masyarakat yang kurang mampu.",
+      "Menghasilkan lulusan yang : Berbudi pekerti luhur, Memiliki kedalaman spiritual, Unggul dalam ilmu pengetahuan dan teknologi, Profesional dan beretika Berintegritas dan bertanggungjawab, Bersikap santun dan rendah hati, Berwawasan lingkungan.",
+      "Memberikan kontribusi yang berkualitas dalam pengembangan ilmu pengetahuan dan teknologi yang berdampak transformatif bagi masyarakat.",
+      "Menerapkan ilmu pengetahuan dan teknologi bagi penyelesaian masalah-masalah nyata di masyarakat.",
+      "Mengembangkan sistem jejaring dengan perguruan tinggi lain, masyarakat, industri, lembaga pendidikan, pemerintah, non pemerintah, dan dunia usaha baik tingkat regional, nasional, maupun internasional yang dilandasi etika akademik, manfaat, dan saling menguntungkan.",
+      "Menciptakan kampus modern, berbasis teknologi informasi dan komunikasi serta berwawasan lingkungan yang mendukung proses pendidikan."
     ],
     "triputraValues": [
       {
@@ -2136,6 +2137,11 @@ export const EXTRA_SPECS: Record<string, FieldSpec[]> = {
   ],
   "visi-misi": [
     {
+      "key": "visi",
+      "label": "Visi",
+      "type": "textarea"
+    },
+    {
       "key": "misiList",
       "label": "Daftar Misi",
       "type": "list",
@@ -2148,12 +2154,12 @@ export const EXTRA_SPECS: Record<string, FieldSpec[]> = {
         },
         {
           "key": "title",
-          "label": "Judul",
+          "label": "Judul (hanya halaman /visi-misi)",
           "type": "text"
         },
         {
           "key": "desc",
-          "label": "Deskripsi",
+          "label": "Isi Misi",
           "type": "textarea"
         }
       ]

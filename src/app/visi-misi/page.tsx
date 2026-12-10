@@ -69,7 +69,7 @@ export default async function VisiMisiPage() {
               </div>
 
               <blockquote className="text-xl sm:text-3xl font-extrabold tracking-tight leading-snug text-white">
-                &ldquo;Menjadi universitas berkarakter unggul, transformatif, dan berdaya saing global yang berlandaskan integritas, kepedulian sosial, serta keterhubungan erat dengan dunia industri.&rdquo;
+                &ldquo;{__c.visi as string}&rdquo;
               </blockquote>
 
               <p className="text-xs sm:text-sm text-sky-200 leading-relaxed max-w-4xl">
