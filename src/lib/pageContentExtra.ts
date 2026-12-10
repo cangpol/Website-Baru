@@ -70,6 +70,9 @@ export const EXTRA_PATHS: Record<string, string> = {
 
 export const EXTRA_DEFAULTS = {
   "pimpinan": {
+    "videoUrl": "https://youtu.be/rVDHh02bbA4",
+    "videoJudul": "Sambutan Pimpinan Universitas",
+    "videoDeskripsi": "Video ini menampilkan sambutan pimpinan Universitas Pignatelli Triputra.",
     "pimpinanIntro": "Universitas bereputasi unggul, berorientasi global, dan bersemangat kebhinekaan demi Indonesia yang semakin bermartabat.",
     "sambutanJudul": "Membangun Ekosistem Pendidikan yang Relevan dengan Industri & Berbudi Pekerti Luhur",
     "sambutanIsi": "Universitas Pignatelli Triputra hadir sebagai jawaban atas tantangan dunia nyata. Bersama ekosistem Triputra Group, kami berkomitmen menyajikan kurikulum transformatif yang membekali mahasiswa bukan hanya dengan kecakapan teknologi dan bisnis mutakhir, melainkan juga integritas moral, kerendahan hati, dan ketangguhan karakter.",
@@ -2029,6 +2032,9 @@ export const EXTRA_DEFAULTS = {
 
 export const EXTRA_SPECS: Record<string, FieldSpec[]> = {
   "pimpinan": [
+    { "key": "videoUrl", "label": "Tautan YouTube Video Sambutan (kosongkan untuk menyembunyikan)", "type": "text" },
+    { "key": "videoJudul", "label": "Judul Video Sambutan", "type": "text" },
+    { "key": "videoDeskripsi", "label": "Deskripsi Video Sambutan", "type": "textarea" },
     {
       "key": "pimpinanIntro",
       "label": "Kalimat di bawah judul Pimpinan Universitas",

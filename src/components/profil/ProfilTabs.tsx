@@ -47,6 +47,7 @@ export default function ProfilTabs({ initialTab = "tentang" }: { initialTab?: Pr
       </div>
 
       {activeTab === "tentang" && <ProfilVideoSection />}
+      {activeTab === "pimpinan" && <ProfilVideoSection page="pimpinan" />}
     </>
   );
 }

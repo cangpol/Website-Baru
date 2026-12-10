@@ -1,21 +1,6 @@
 "use client";
 
 import { usePageContent } from "@/lib/usePageContent";
-import Link from "next/link";
-import { 
-  Users, 
-  GraduationCap, 
-  Building2, 
-  Award, 
-  ShieldCheck, 
-  ArrowRight, 
-  CheckCircle2, 
-  BookOpen, 
-  HeartHandshake,
-  Briefcase
-} from "lucide-react";
-
-
 
 interface PimpinanItem {
   nama: string;
@@ -23,29 +8,10 @@ interface PimpinanItem {
   foto: string;
 }
 
-interface DekanItem {
-  fakultas: string;
-  fakultasShort: string;
-  nama: string;
-  jabatan: string;
-  foto: string;
-  pendidikan: string;
-  keahlian: string[];
-  prodi: string[];
-  fokus: string;
-  link: string;
-}
-
-
-
 export default function ProfilPimpinanContent() {
   const { content: __c } = usePageContent("pimpinan") as { content: Record<string, any> };
-  const arr = (v: unknown): string[] => (Array.isArray(v) ? v.filter((x): x is string => typeof x === "string" && x.trim() !== "") : []);
   const pimpinanList = ((__c.pimpinanList as PimpinanItem[]) ?? [])
     .filter((p) => p?.nama?.trim());
-  const dekanatList = ((__c.dekanatList as DekanItem[]) ?? [])
-    .filter((d) => d?.nama?.trim())
-    .map((d) => ({ ...d, keahlian: arr(d.keahlian), prodi: arr(d.prodi), link: d.link?.trim() || "/akademik" }));
   return (
     <div className="space-y-16">
 
@@ -70,116 +36,6 @@ export default function ProfilPimpinanContent() {
           </div>
         </section>
 
-        {/* DEKANAT 4 FAKULTAS */}
-        <section className="space-y-8">
-          <div className="max-w-2xl">
-            <span className="text-xs font-bold text-blue-700 uppercase tracking-wider">Pimpinan Fakultas</span>
-            <h2 className="text-2xl sm:text-3xl font-black text-[#0b2545] mt-1">
-              Dekanat 4 Fakultas Unggulan
-            </h2>
-            <p className="text-slate-600 text-sm mt-2">
-              Jajaran dekanat yang memimpin tata kelola keilmuan, penjaminan mutu kurikulum, riset terapan, dan kesiapan karir mahasiswa pada masing-masing fakultas:
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-7">
-            {dekanatList.map((d, idx) => (
-              <div 
-                key={idx}
-                className="bg-white rounded-3xl overflow-hidden border border-slate-200/90 shadow-sm hover:shadow-xl hover:border-blue-300 transition-all flex flex-col justify-between group"
-              >
-                <div>
-                  {/* Portrait Header */}
-                  <div className="relative h-60 bg-gradient-to-t from-[#06172e] via-[#0b2545] to-[#123e75] flex items-center justify-center p-4 overflow-hidden">
-                    <div className="absolute w-36 h-36 rounded-full bg-blue-500/20 blur-xl pointer-events-none" />
-
-                    <div className="relative w-32 h-32 rounded-full border-4 border-white/80 shadow-xl overflow-hidden bg-slate-900 ring-2 ring-blue-500/30 group-hover:scale-105 transition-transform duration-300">
-                      <img
-                        src={d.foto}
-                        alt={d.nama}
-                        className="w-full h-full object-cover object-top"
-                      />
-                    </div>
-
-                    <div className="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-blue-600 text-white font-mono font-bold text-[10px] shadow-sm uppercase tracking-wider">
-                      {d.fakultasShort}
-                    </div>
-                  </div>
-
-                  {/* Body Content */}
-                  <div className="p-5 sm:p-6 space-y-4">
-                    <div>
-                      <span className="text-[10px] font-bold text-blue-600 uppercase tracking-wider block">
-                        {d.jabatan}
-                      </span>
-                      <h3 className="text-base font-bold text-[#0b2545] leading-snug mt-1 group-hover:text-blue-700 transition-colors">
-                        {d.nama}
-                      </h3>
-                      <div className="text-[11px] font-medium text-slate-500 mt-1">
-                        {d.fakultas}
-                      </div>
-                    </div>
-
-                    {d.pendidikan && (
-                    <div className="bg-slate-50 border border-slate-100 p-2.5 rounded-xl text-[11px] text-slate-700 flex items-start gap-2">
-                      <GraduationCap className="w-4 h-4 text-blue-600 shrink-0 mt-0.5" />
-                      <span className="leading-snug font-medium">{d.pendidikan}</span>
-                    </div>
-                    )}
-
-                    {d.keahlian.length > 0 && (
-                    <div className="space-y-1.5 pt-1 border-t border-slate-100">
-                      <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500 block">
-                        Bidang Kompetensi &amp; Keahlian:
-                      </span>
-                      <div className="space-y-1.5">
-                        {d.keahlian.map((item, kIdx) => (
-                          <div key={kIdx} className="flex items-start gap-1.5 text-xs text-slate-700">
-                            <CheckCircle2 className="w-3.5 h-3.5 text-blue-600 shrink-0 mt-0.5" />
-                            <span className="leading-tight text-[11.5px]">{item}</span>
-                          </div>
-                        ))}
-                      </div>
-                    </div>
-                    )}
-
-                    {/* Prodi List Tags */}
-                    <div className="pt-2 border-t border-slate-100 space-y-1.5">
-                      <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">
-                        Menaungi Program Studi:
-                      </span>
-                      <div className="flex flex-wrap gap-1">
-                        {d.prodi.map((pName, pIdx) => (
-                          <span 
-                            key={pIdx} 
-                            className="text-[10px] font-semibold px-2 py-0.5 rounded-md bg-blue-50 text-blue-700 border border-blue-100"
-                          >
-                            {pName}
-                          </span>
-                        ))}
-                      </div>
-                    </div>
-
-                  </div>
-                </div>
-
-                {/* Bottom Footer Action */}
-                <div className="px-5 sm:px-6 pb-5 pt-2">
-                  <Link
-                    href={d.link}
-                    className="w-full inline-flex items-center justify-center gap-1.5 py-2.5 px-4 rounded-xl bg-slate-100 hover:bg-blue-600 text-[#0b2545] hover:text-white text-xs font-bold tracking-wide transition-all duration-200 group/btn"
-                  >
-                    <span>Kunjungi Laman {d.fakultasShort}</span>
-                    <ArrowRight className="w-3.5 h-3.5 group-hover/btn:translate-x-1 transition-transform" />
-                  </Link>
-                </div>
-
-              </div>
-            ))}
-          </div>
-        </section>
-
-      
     </div>
   );
 }

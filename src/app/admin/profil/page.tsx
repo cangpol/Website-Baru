@@ -17,7 +17,7 @@ const SECTIONS: {
 }[] = [
   { id: "tentang", title: "Tentang UPITRA", desc: "Transformasi, sejarah, dan teks video profil", key: "profil-tentang", icon: Info, href: "/profil" },
   { id: "visi-misi", title: "Visi, Misi & Tujuan", desc: "Visi, daftar misi, tujuan, dan nilai Triputra", key: "visi-misi", icon: Target, href: "/profil?tab=visi-misi" },
-  { id: "pimpinan", title: "Pimpinan Universitas", desc: "Rektorat, dekanat, foto, jabatan, dan kompetensi", key: "pimpinan", icon: Users2, href: "/profil?tab=pimpinan" },
+  { id: "pimpinan", title: "Pimpinan Universitas", desc: "Rektorat, foto, jabatan, dan video sambutan", key: "pimpinan", icon: Users2, href: "/profil?tab=pimpinan" },
   { id: "prestasi", title: "Prestasi & Capaian", desc: "Capaian kelembagaan dan prestasi mahasiswa", key: "prestasi-capaian", icon: Award, href: "/profil/prestasi-dan-capaian" },
   { id: "dna", title: "UPITRA DNA", desc: "Sinergi yayasan, makna lambang, dan nilai pokok", key: "profil-dna", icon: Dna, href: "/profil?tab=dna" },
 ];
