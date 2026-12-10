@@ -2,7 +2,7 @@
 // Editable via /admin/konten-halaman. Defaults are used until an admin saves a page.
 import type { FieldSpec } from "./pageContent";
 
-export const EXTRA_KEYS = ["pimpinan","visi-misi","prestasi-capaian","galeri-kegiatan","kalender-akademik","organisasi-mahasiswa","prestasi-mahasiswa","program-pengembangan","tugas-dan-fungsi","daftar-kerjasama","kegiatan-kerjasama","kelompok-mitra","career-center","e-learning","immersion-program","perpustakaan","tracer-study","pusat-penelitian","fakultas-feb","fakultas-fst","fakultas-fsh","fakultas-fkes","entrepreneurship","ebrochure","life-at-upitra","mitra-kerjasama","pengaturan-situs","profil-tentang","profil-dna"] as const;
+export const EXTRA_KEYS = ["pimpinan","visi-misi","prestasi-capaian","galeri-kegiatan","kalender-akademik","organisasi-mahasiswa","prestasi-mahasiswa","program-pengembangan","tugas-dan-fungsi","daftar-kerjasama","kegiatan-kerjasama","kelompok-mitra","career-center","e-learning","immersion-program","perpustakaan","tracer-study","pusat-penelitian","fakultas-feb","fakultas-fst","fakultas-fsh","fakultas-fkes","entrepreneurship","ebrochure","life-at-upitra","mitra-kerjasama","pengaturan-situs","profil-tentang","profil-dna","pengumuman"] as const;
 
 export const EXTRA_LABELS = {
   "pimpinan": "Pimpinan",
@@ -33,7 +33,8 @@ export const EXTRA_LABELS = {
   "mitra-kerjasama": "Daftar Mitra Kerjasama",
   "pengaturan-situs": "Pengaturan Situs (Footer & Kontak)",
   "profil-tentang": "Profil: Tentang UPITRA",
-  "profil-dna": "Profil: UPITRA DNA"
+  "profil-dna": "Profil: UPITRA DNA",
+  "pengumuman": "Profil: Pengumuman"
 } as const;
 
 export const EXTRA_PATHS: Record<string, string> = {
@@ -65,10 +66,67 @@ export const EXTRA_PATHS: Record<string, string> = {
   "mitra-kerjasama": "/mitra-kerjasama",
   "pengaturan-situs": "/",
   "profil-tentang": "/profil",
-  "profil-dna": "/profil?tab=dna"
+  "profil-dna": "/profil?tab=dna",
+  "pengumuman": "/profil?tab=pengumuman"
 };
 
 export const EXTRA_DEFAULTS = {
+  "pengumuman": {
+    "judul": "Pengumuman PMB 2026/2027",
+    "intro": "Universitas bereputasi unggul, berorientasi global, dan bersemangat kebhinekaan demi Indonesia yang semakin bermartabat.",
+    "posters": [
+      {
+        "image": "/images/pmb/wave-ready-early-hq.jpg",
+        "title": "Ready Early",
+        "subtitle": "Beasiswa 100% DPP & SKS",
+        "url": "https://pmb.upitra.ac.id"
+      },
+      {
+        "image": "/images/pmb/wave-ready-achievement-hq.jpg",
+        "title": "Ready Achievement",
+        "subtitle": "Beasiswa hingga 100% DPP & SKS",
+        "url": "https://pmb.upitra.ac.id"
+      },
+      {
+        "image": "/images/pmb/wave-ready-admission-hq.jpg",
+        "title": "Ready Admission",
+        "subtitle": "Beasiswa hingga 100% Uang DPP",
+        "url": "https://pmb.upitra.ac.id"
+      }
+    ],
+    "informasi": [
+      {
+        "title": "Panduan Registrasi Ulang & Pengisian Kartu Rencana Studi (KRS) Semester Genap TA 2026/2027",
+        "kategori": "Akademik",
+        "isi": "Seluruh mahasiswa aktif diwajibkan melakukan konsultasi dengan Dosen Pembimbing Akademik (DPA) dan menyelesaikan pengisian KRS melalui portal Sistem Informasi Akademik (SIAKAD) sebelum batas waktu yang ditentukan.\n\nNomor surat: 042/UPITRA/AKD/X/2026\nDiterbitkan: 24 Oktober 2026\nBatas waktu: 15 November 2026",
+        "url": ""
+      },
+      {
+        "title": "Pembukaan Seleksi Berkas Beasiswa Penuh Triputra Peduli 100% Tahap II",
+        "kategori": "Beasiswa",
+        "isi": "Peluang beasiswa bebas biaya SPP dan uang gedung 100% bagi mahasiswa berprestasi dan mahasiswa berlatar belakang ekonomi rentan. Pengumpulan dokumen dilakukan secara daring di portal beasiswa.\n\nNomor surat: 038/UPITRA/WR1/X/2026\nDiterbitkan: 20 Oktober 2026\nBatas waktu: 10 November 2026",
+        "url": ""
+      },
+      {
+        "title": "Sosialisasi & Pendaftaran Program Triputra Immersion & Internship Batch 5",
+        "kategori": "Kemahasiswaan",
+        "isi": "Program penempatan magang kerja terstruktur selama 6 bulan di unit bisnis Triputra Group (ASSA Logistik, Triputra Agro, Dharma Polimetal) bagi mahasiswa semester 5 ke atas.\n\nNomor surat: 035/UPITRA/KMH/X/2026\nDiterbitkan: 18 Oktober 2026\nBatas waktu: 05 November 2026",
+        "url": ""
+      },
+      {
+        "title": "Jadwal Pelaksanaan Ujian Tengah Semester (UTS) Gasal TA 2026/2027",
+        "kategori": "Akademik",
+        "isi": "Pelaksanaan UTS tatap muka dan berbasis CBT di laboratorium kampus Solo. Mahasiswa diwajibkan membawa Kartu Tanda Mahasiswa (KTM) dan berpakaian rapi sesuai etika akademik.\n\nNomor surat: 031/UPITRA/AKD/IX/2026\nDiterbitkan: 12 Oktober 2026\nBatas waktu: 30 Oktober 2026",
+        "url": ""
+      },
+      {
+        "title": "Akses E-Resources Jurnal Internasional ScienceDirect & IEEE Xplore Melalui Perpustakaan",
+        "kategori": "Layanan Kampus",
+        "isi": "Perpustakaan UPITRA telah membuka langganan repositori jurnal internasional bereputasi bagi seluruh dosen dan mahasiswa aktif. Login menggunakan akun email @upitra.ac.id.\n\nNomor surat: 027/UPITRA/PERPUS/IX/2026\nDiterbitkan: 05 Oktober 2026\nBatas waktu: Aktif Hingga Akhir Tahun",
+        "url": ""
+      }
+    ]
+  },
   "pimpinan": {
     "videoUrl": "https://youtu.be/rVDHh02bbA4",
     "videoJudul": "Sambutan Pimpinan Universitas",
@@ -2032,6 +2090,74 @@ export const EXTRA_DEFAULTS = {
 };
 
 export const EXTRA_SPECS: Record<string, FieldSpec[]> = {
+  "pengumuman": [
+    {
+      "key": "judul",
+      "label": "Judul Halaman",
+      "type": "text"
+    },
+    {
+      "key": "intro",
+      "label": "Kalimat di bawah judul",
+      "type": "textarea"
+    },
+    {
+      "key": "posters",
+      "label": "Poster Pengumuman",
+      "type": "list",
+      "itemLabel": "Poster",
+      "fields": [
+        {
+          "key": "title",
+          "label": "Judul",
+          "type": "text"
+        },
+        {
+          "key": "subtitle",
+          "label": "Keterangan (teks biru)",
+          "type": "text"
+        },
+        {
+          "key": "image",
+          "label": "Gambar Poster",
+          "type": "image"
+        },
+        {
+          "key": "url",
+          "label": "Tautan saat poster diklik (boleh kosong)",
+          "type": "text"
+        }
+      ]
+    },
+    {
+      "key": "informasi",
+      "label": "Informasi Kampus",
+      "type": "list",
+      "itemLabel": "Pengumuman",
+      "fields": [
+        {
+          "key": "title",
+          "label": "Judul",
+          "type": "text"
+        },
+        {
+          "key": "kategori",
+          "label": "Kategori (dipakai untuk filter)",
+          "type": "text"
+        },
+        {
+          "key": "isi",
+          "label": "Isi Pengumuman",
+          "type": "textarea"
+        },
+        {
+          "key": "url",
+          "label": "Tautan lampiran (boleh kosong)",
+          "type": "text"
+        }
+      ]
+    }
+  ],
   "pimpinan": [
     { "key": "videoUrl", "label": "Tautan YouTube Video Sambutan (kosongkan untuk menyembunyikan)", "type": "text" },
     { "key": "videoJudul", "label": "Judul Video Sambutan", "type": "text" },

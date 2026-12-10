@@ -2,7 +2,7 @@
 
 import { Suspense, useState } from "react";
 import { useSearchParams } from "next/navigation";
-import { Award, ChevronDown, Dna, ExternalLink, Info, Target, Users2 } from "lucide-react";
+import { Award, Bell, ChevronDown, Dna, ExternalLink, Info, Target, Users2 } from "lucide-react";
 import PageContentEditor from "@/components/admin/PageContentEditor";
 import type { PageContentKey } from "@/lib/pageContent";
 
@@ -19,6 +19,7 @@ const SECTIONS: {
   { id: "visi-misi", title: "Visi, Misi & Tujuan", desc: "Visi, daftar misi, tujuan, dan nilai Triputra", key: "visi-misi", icon: Target, href: "/profil?tab=visi-misi" },
   { id: "pimpinan", title: "Pimpinan Universitas", desc: "Rektorat, foto, jabatan, dan video sambutan", key: "pimpinan", icon: Users2, href: "/profil?tab=pimpinan" },
   { id: "prestasi", title: "Prestasi & Capaian", desc: "Capaian kelembagaan dan prestasi mahasiswa", key: "prestasi-capaian", icon: Award, href: "/profil/prestasi-dan-capaian" },
+  { id: "pengumuman", title: "Pengumuman", desc: "Poster PMB dan daftar informasi kampus", key: "pengumuman", icon: Bell, href: "/profil?tab=pengumuman" },
   { id: "dna", title: "UPITRA DNA", desc: "Sinergi yayasan, makna lambang, dan nilai pokok", key: "profil-dna", icon: Dna, href: "/profil?tab=dna" },
 ];
 
