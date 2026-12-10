@@ -16,6 +16,7 @@ const CARD = "overflow-hidden rounded-2xl bg-white shadow-[0_4px_14px_rgba(47,10
 export default function BeritaKampusClient({ initialArticles }: BeritaKampusClientProps) {
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState("");
+  const [showAll, setShowAll] = useState(false);
 
   const [featured, ...rest] = initialArticles;
   const categories = [...new Set(initialArticles.map((a) => a.categoryLabel))].sort();
@@ -63,7 +64,7 @@ export default function BeritaKampusClient({ initialArticles }: BeritaKampusClie
 
       {shown.length > 0 ? (
         <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {shown.map((a) => (
+          {(showAll ? shown : shown.slice(0, 6)).map((a) => (
             <Link key={a.id} href={`/riset/${a.slug}`} className={CARD}>
               <img src={a.coverImage} alt={a.title} loading="lazy" className="aspect-[16/11] w-full bg-slate-100 object-cover" />
               <div className="space-y-1 px-5 py-4">
@@ -75,6 +76,18 @@ export default function BeritaKampusClient({ initialArticles }: BeritaKampusClie
         </div>
       ) : (
         <p className="py-10 text-center text-sm text-slate-500">Tidak ada berita yang cocok.</p>
+      )}
+
+      {shown.length > 6 && (
+        <div className="pt-2 text-center">
+          <button
+            type="button"
+            onClick={() => setShowAll(!showAll)}
+            className="rounded-full border border-[#2f69b9] px-6 py-2.5 text-sm font-bold text-[#2f69b9] hover:bg-[#e6f0fb]"
+          >
+            {showAll ? "Tampilkan Lebih Sedikit" : `Lihat Semua Berita (${shown.length})`}
+          </button>
+        </div>
       )}
     </div>
   );
