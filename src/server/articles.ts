@@ -202,7 +202,8 @@ export async function getAllAdminArticles() {
   try {
     const articles = await prisma.article.findMany({
       where: { deletedAt: null },
-      orderBy: { createdAt: "desc" },
+      // Tanggal terbit (bisa backdate), bukan tanggal input; draf tanpa tanggal di atas.
+      orderBy: [{ publishedAt: "desc" }, { createdAt: "desc" }],
       include: {
         author: {
           select: { name: true, email: true },

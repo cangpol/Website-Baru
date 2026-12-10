@@ -34,7 +34,7 @@ export default async function HomepageNewsEvents() {
     const dbArticles = await prisma.article.findMany({
       where: { published: true },
       take: 3,
-      orderBy: { createdAt: "desc" },
+      orderBy: { publishedAt: "desc" },
     });
 
     if (dbArticles && dbArticles.length > 0) {
