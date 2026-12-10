@@ -70,12 +70,13 @@ export const EXTRA_PATHS: Record<string, string> = {
 
 export const EXTRA_DEFAULTS = {
   "pimpinan": {
+    "pimpinanIntro": "Universitas bereputasi unggul, berorientasi global, dan bersemangat kebhinekaan demi Indonesia yang semakin bermartabat.",
     "sambutanJudul": "Membangun Ekosistem Pendidikan yang Relevan dengan Industri & Berbudi Pekerti Luhur",
     "sambutanIsi": "Universitas Pignatelli Triputra hadir sebagai jawaban atas tantangan dunia nyata. Bersama ekosistem Triputra Group, kami berkomitmen menyajikan kurikulum transformatif yang membekali mahasiswa bukan hanya dengan kecakapan teknologi dan bisnis mutakhir, melainkan juga integritas moral, kerendahan hati, dan ketangguhan karakter.",
     "pimpinanList": [
       {
         "nama": "Neil Semuel Rupidara, S.E., M.Sc., Ph.D",
-        "jabatan": "Rektor Universitas Pignatelli Triputra",
+        "jabatan": "Rektor",
         "bidang": "Pimpinan Eksekutif Tertinggi",
         "foto": "/images/pimpinan/rektor-neil-rupidara.jpg",
         "deskripsi": "Memimpin arah strategis, penguatan kelembagaan, serta kolaborasi ekosistem pendidikan UPITRA dengan Triputra Group dan mitra industri nasional.",
@@ -87,7 +88,7 @@ export const EXTRA_DEFAULTS = {
       },
       {
         "nama": "Prof. Johana Endang Prawitasari, Ph.D",
-        "jabatan": "Wakil Rektor 1 (Akademik & Kemahasiswaan)",
+        "jabatan": "Wakil Rektor Bidang Akademik",
         "bidang": "Bidang Akademik, Riset & Ormawa",
         "foto": "/images/pimpinan/wr1-johana-prawitasari.jpg",
         "deskripsi": "Bertanggung jawab atas penjaminan mutu kurikulum transformatif, peningkatan prestasi mahasiswa, kegiatan organisasi kemahasiswaan, dan riset inovatif.",
@@ -99,7 +100,7 @@ export const EXTRA_DEFAULTS = {
       },
       {
         "nama": "Yohanes Bayu Samudro, S.Pd., M.Pd",
-        "jabatan": "Wakil Rektor 2 (Operasional, Keuangan & SDM)",
+        "jabatan": "Wakil Rektor Bidang Non-Akademik",
         "bidang": "Bidang Sumber Daya, Keuangan & IT",
         "foto": "/images/pimpinan/wr2-bayu-samudro.jpg",
         "deskripsi": "Mengelola efisiensi operasional kampus modern, keberlanjutan keuangan, pengembangan sarana prasarana berbasis digital, serta tata kelola SDM prima.",
@@ -2028,6 +2029,11 @@ export const EXTRA_DEFAULTS = {
 
 export const EXTRA_SPECS: Record<string, FieldSpec[]> = {
   "pimpinan": [
+    {
+      "key": "pimpinanIntro",
+      "label": "Kalimat di bawah judul Pimpinan Universitas",
+      "type": "textarea"
+    },
     {
       "key": "sambutanJudul",
       "label": "Judul Sambutan Rektor",

@@ -20,10 +20,7 @@ import {
 interface PimpinanItem {
   nama: string;
   jabatan: string;
-  bidang: string;
   foto: string;
-  deskripsi: string;
-  kredensial: string[];
 }
 
 interface DekanItem {
@@ -45,8 +42,7 @@ export default function ProfilPimpinanContent() {
   const { content: __c } = usePageContent("pimpinan") as { content: Record<string, any> };
   const arr = (v: unknown): string[] => (Array.isArray(v) ? v.filter((x): x is string => typeof x === "string" && x.trim() !== "") : []);
   const pimpinanList = ((__c.pimpinanList as PimpinanItem[]) ?? [])
-    .filter((p) => p?.nama?.trim())
-    .map((p) => ({ ...p, kredensial: arr(p.kredensial) }));
+    .filter((p) => p?.nama?.trim());
   const dekanatList = ((__c.dekanatList as DekanItem[]) ?? [])
     .filter((d) => d?.nama?.trim())
     .map((d) => ({ ...d, keahlian: arr(d.keahlian), prodi: arr(d.prodi), link: d.link?.trim() || "/akademik" }));
@@ -55,65 +51,19 @@ export default function ProfilPimpinanContent() {
 
         
         {/* REKTORAT */}
-        <section className="space-y-8">
-          <div className="max-w-2xl">
-            <span className="text-xs font-bold text-blue-700 uppercase tracking-wider">Eksekutif Universitas</span>
-            <h2 className="text-2xl sm:text-3xl font-black text-[#0b2545] mt-1">
-              Rektorat Universitas Pignatelli Triputra
-            </h2>
-            <p className="text-slate-600 text-sm mt-2">
-              Kepemimpinan yang menggabungkan keunggulan akademik global dengan pemahaman mendalam atas kebutuhan industri nasional.
-            </p>
+        <section className="space-y-5">
+          <div className="space-y-2">
+            <h2 className="text-3xl font-extrabold text-[#2f69b9] sm:text-[34px]">Pimpinan Universitas</h2>
+            <p className="whitespace-pre-line text-sm text-slate-900 sm:text-[15px]">{__c.pimpinanIntro as string}</p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div className="grid grid-cols-1 gap-5 sm:grid-cols-3">
             {pimpinanList.map((p, idx) => (
-              <div 
-                key={idx}
-                className="bg-white rounded-3xl overflow-hidden border border-slate-200/90 shadow-sm hover:shadow-xl hover:border-blue-300 transition-all flex flex-col group"
-              >
-                {/* Clean, Full Circular Executive Avatar Frame */}
-                <div className="relative h-72 bg-gradient-to-t from-[#06172e] via-[#0b2545] to-[#123e75] flex items-center justify-center p-6 overflow-hidden">
-                  {/* Subtle Glow */}
-                  <div className="absolute w-44 h-44 rounded-full bg-blue-500/20 blur-2xl pointer-events-none" />
-
-                  <div className="relative w-36 h-36 sm:w-40 sm:h-40 rounded-full border-4 border-white/80 shadow-2xl overflow-hidden bg-slate-900 ring-4 ring-blue-500/30 group-hover:scale-105 transition-transform duration-300">
-                    <img
-                      src={p.foto}
-                      alt={p.nama}
-                      className="w-full h-full object-cover object-top"
-                    />
-                  </div>
-
-                  <div className="absolute top-3.5 left-3.5 px-3 py-1 rounded-full bg-[#06172e]/90 text-[10px] font-bold text-sky-300 uppercase tracking-wider border border-blue-800/60 shadow-xs">
-                    {p.bidang}
-                  </div>
-                </div>
-
-                <div className="p-6 sm:p-7 flex-1 flex flex-col justify-between space-y-4">
-                  <div className="space-y-2">
-                    <h3 className="text-base sm:text-lg font-bold text-[#0b2545] leading-snug group-hover:text-blue-700 transition-colors">
-                      {p.nama}
-                    </h3>
-                    <div className="text-xs font-bold text-blue-700">
-                      {p.jabatan}
-                    </div>
-                    <p className="text-xs text-slate-600 leading-relaxed pt-1">
-                      {p.deskripsi}
-                    </p>
-                  </div>
-
-                  <div className="border-t border-slate-100 pt-3 space-y-2">
-                    <div className="text-[11px] font-bold text-slate-500 uppercase tracking-wider">
-                      Kompetensi &amp; Rekam Jejak:
-                    </div>
-                    {p.kredensial.map((kred, kIdx) => (
-                      <div key={kIdx} className="flex items-start gap-2 text-xs text-slate-700">
-                        <CheckCircle2 className="w-3.5 h-3.5 text-blue-600 shrink-0 mt-0.5" />
-                        <span className="leading-tight">{kred}</span>
-                      </div>
-                    ))}
-                  </div>
+              <div key={idx} className="overflow-hidden rounded-2xl bg-white shadow-[0_4px_14px_rgba(47,105,185,0.15)]">
+                <img src={p.foto} alt={p.nama} className="aspect-[7/6] w-full bg-slate-100 object-cover object-top" />
+                <div className="flex flex-col items-center gap-2 px-4 py-5 text-center">
+                  <h3 className="text-lg font-bold leading-snug text-[#222] lg:text-[22px]">{p.nama}</h3>
+                  <span className="rounded-full bg-[#e6f0fb] px-3 py-0.5 text-sm font-bold text-[#2f69b9]">{p.jabatan}</span>
                 </div>
               </div>
             ))}
