@@ -315,7 +315,8 @@ export default function PageContentEditor({
           getPageContent(pageKey),
         ]);
         nextBanner = { ...nextBanner, ...(b ?? {}) };
-        nextContent = { ...nextContent, ...(c ?? {}) };
+        // Isian lama yang sudah dihapus dari halaman dibuang, kalau tidak server menolak saat disimpan.
+        nextContent = { ...nextContent, ...Object.fromEntries(Object.entries(c ?? {}).filter(([k]) => k in nextContent)) };
       } catch {
         if (!cancelled) swalToast("Gagal memuat data tersimpan. Menampilkan isi bawaan.", "warning");
       }

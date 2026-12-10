@@ -31,7 +31,8 @@ export default function ProfilTabs({ initialTab = "tentang" }: { initialTab?: Pr
         <ProfilSubNav activeTab={activeTab} onTabChange={setActiveTab} />
       </div>
 
-      <div className="mx-auto w-full max-w-[1440px] px-4 pb-14 pt-4 sm:px-12 lg:px-[120px] lg:pb-20">
+      {/* Tab DNA berlatar selebar layar, jadi mengatur jarak tepinya sendiri. */}
+      <div className={activeTab === "dna" ? "w-full pt-4" : "mx-auto w-full max-w-[1440px] px-4 pb-14 pt-4 sm:px-12 lg:px-[120px] lg:pb-20"}>
         <AnimatePresence mode="wait">
           <motion.div
             key={activeTab}

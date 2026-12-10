@@ -2042,50 +2042,43 @@ export const EXTRA_DEFAULTS = {
     "videoDeskripsi": "Video ini menampilkan profil Universitas Pignatelli Triputra, peresmian gedung baru, fasilitas pembelajaran, kegiatan akademik, serta lingkungan kampus yang mendukung pengembangan mahasiswa menjadi profesional berdaya saing global."
   },
   "profil-dna": {
-    "badge": "Pilar Sinergi Strategis",
-    "judul": "Kolaborasi Yayasan Santo Ignatius Pignatelli & Triputra Group",
-    "deskripsi": "UPITRA memadukan pendidikan karakter berakar nilai-nilai Ignasian (hati yang berbelarasa) dengan kompetensi profesional berbasis kebutuhan industri (Triputra DNA), sehingga lulusannya memiliki integritas moral tinggi dan kesiapan berkarir global.",
-    "keunggulan": [
-      "Akreditasi Institusi BAIK SEKALI BAN-PT",
-      "Kampus Siap Kerja Ekosistem Triputra"
-    ],
-    "lambangJudul": "Makna Lambang UPITRA",
-    "lambangIsi": "Lambang UPITRA merepresentasikan perpaduan kompas kebijaksanaan, kobaran api semangat melayani, dan lingkaran kebersamaan Triputra. Simbol ini menegaskan tekad institusi menjadi mercusuar pendidikan tinggi berkarakter unggul di Indonesia.",
-    "info": [
+    "heading": "UPITRA DNA",
+    "intro": "Triputra DNA merupakan Guiding Values bagi Insan Triputra untuk mewujudnyatakan reason of being Triputra Group yakni “Ada karena Indonesia, oleh Indonesia, dan untuk Indonesia”.\n\nSebagai Guiding Values, maka Triputra DNA dinyatakan sebagai pemersatu dari keberagaman di Triputra Group, sehingga apapun jabatannya; di mana pun perusahaannya; dan sampai kapan pun Insan Triputra akan memiliki keseragaman values. Hal ini juga akan memudahkan kesamaan bahasa dan pemahaman yang pada akhirnya akan mendorong efektivitas sosialisasi dan internalisasi dalam lingkup Triputra Group.",
+    "pilar": [
       {
-        "label": "Badan Penyelenggara",
-        "nilai": "Yayasan St. Ignatius Pignatelli"
+        "judul": "Integritas, Etika",
+        "inggris": "Integrity and Ethics",
+        "tagline": "Menjalani hidup secara transparan dan jujur. To live a life in honesty and transparency.",
+        "deskripsi": "Nilai ini dilambangkan dengan persegi berwarna hijau. Bentuk persegi melambangkan ketegasan dan keteguhan tanpa kompromi yang diharapkan dimiliki oleh semua warga UPITRA. Hijau memberi makna hidup dan tumbuh—menjadi harapan agar value ini terus ada dan tumbuh lestari dalam kehidupan UPITRA.",
+        "image": "/images/dna/integritas.jpg"
       },
       {
-        "label": "Mitra Pendukung Industri",
-        "nilai": "Triputra Group"
+        "judul": "Keunggulan",
+        "inggris": "Excellence",
+        "tagline": "Menghasilkan karya yang lebih dari yang diharapkan dalam situasi apapun.",
+        "deskripsi": "Value Excellence dilambangkan dengan gambar bintang yang merepresentasikan pencapaian yang luar biasa, tinggi, dan membanggakan, seperti idiom dalam bahasa Latin Per Aspera ad Astra (menghadapi tantangan menuju bintang). Warna keemasan memberi makna jaya dan agung. Lambang berupa bintang berwarna emas bermakna dorongan yang tak kenal lelah dan tak lekang oleh zaman untuk selalu berupaya mencapai prestasi yang hebat dan membanggakan bangsa, bukan egonya.",
+        "image": "/images/dna/keunggulan.jpg"
       },
       {
-        "label": "Wilayah Pembinaan",
-        "nilai": "LLDIKTI Wilayah VI Jateng"
+        "judul": "Kewelasasihan",
+        "inggris": "Compassion",
+        "tagline": "Menempatkan kemanusiaan dan tujuan yang lebih mulia di atas kepentingan pribadi.",
+        "deskripsi": "Gambar hati mewakili makna tulus, sungguh-sungguh, dan murni. Digabung dengan warna merah yang bermakna hangat dan hidup, gambar hati diharapkan menjadi landasan bertindak bagi warga UPITRA dalam menghidupkan dan mewujudnyatakan compassion dalam hidup kesehariannya.",
+        "image": "/images/dna/kewelasasihan.jpg"
+      },
+      {
+        "judul": "Kerendahan Hati",
+        "inggris": "Humility",
+        "tagline": "Kerendahan hati, membuka diri, dan terus memperbaiki diri.",
+        "deskripsi": "Bentuk lingkaran mewakili kondisi yang sempurna, utuh, dan tuntas. Warna hitam mewakili karakter yang solid dan kokoh. Gabungan antara bentuk lingkaran berwarna hitam menjadi lambing value humility. Warga UPITRA didorong untuk terus-menerus berusaha mengalahkan ego dengan tuntas dan sempurna. Hal tersebut menjadi syarat agar value humility dinyatakan dalam hidup warga UPITRA.",
+        "image": "/images/dna/kerendahan.jpg"
       }
     ],
-    "falsafahBadge": "Falsafah Pendidikan",
-    "falsafahJudul": "4 Nilai Pokok Triputra DNA & Semangat Ignasian",
-    "falsafahDeskripsi": "Setiap mahasiswa UPITRA dibina untuk memiliki fondasi karakter kokoh yang diakui dan dicari oleh dunia industri modern:",
-    "nilai": [
-      {
-        "judul": "Integrity & Ethics",
-        "deskripsi": "Menjunjung kejujuran, komitmen moral, ketulusan, serta integritas etika profesional dalam setiap tindakan dan pengambilan keputusan."
-      },
-      {
-        "judul": "Excellence",
-        "deskripsi": "Senantiasa mengejar standar kualitas tertinggi, berorientasi pada hasil prima, dan pantang menyerah dalam menghadapi tantangan zaman."
-      },
-      {
-        "judul": "Compassion (Belarasa)",
-        "deskripsi": "Memiliki kepedulian tulus terhadap sesama dan lingkungan sosial, menghidupi semangat solider bagi yang rentan dan membutuhkan."
-      },
-      {
-        "judul": "Humility & Service",
-        "deskripsi": "Kerendahan hati untuk terus belajar, menghargai keberagaman, dan mendedikasikan keahlian keilmuan untuk melayani kemajuan bangsa."
-      }
-    ]
+    "ctaJudul": "Which UPITRA DNA Are You?",
+    "ctaTeks": "Yuk, kita coba cek UPITRA DNA mana yang paling ‘kamu’ banget!",
+    "ctaTombol": "Cek Disini",
+    "url": "https://pmb.upitra.ac.id",
+    "sideImage": "/images/dna/ajakan.jpg"
   }
 };
 
@@ -3570,71 +3563,18 @@ export const EXTRA_SPECS: Record<string, FieldSpec[]> = {
   ],
   "profil-dna": [
     {
-      "key": "badge",
-      "label": "Label Kecil",
+      "key": "heading",
+      "label": "Judul Halaman",
       "type": "text"
     },
     {
-      "key": "judul",
-      "label": "Judul",
-      "type": "text"
-    },
-    {
-      "key": "deskripsi",
-      "label": "Deskripsi",
+      "key": "intro",
+      "label": "Teks Pengantar",
       "type": "textarea"
     },
     {
-      "key": "keunggulan",
-      "label": "Poin Keunggulan (satu per baris)",
-      "type": "lines"
-    },
-    {
-      "key": "lambangJudul",
-      "label": "Judul Makna Lambang",
-      "type": "text"
-    },
-    {
-      "key": "lambangIsi",
-      "label": "Isi Makna Lambang",
-      "type": "textarea"
-    },
-    {
-      "key": "info",
-      "label": "Info Kelembagaan",
-      "type": "list",
-      "itemLabel": "Info",
-      "fields": [
-        {
-          "key": "label",
-          "label": "Label",
-          "type": "text"
-        },
-        {
-          "key": "nilai",
-          "label": "Nilai",
-          "type": "text"
-        }
-      ]
-    },
-    {
-      "key": "falsafahBadge",
-      "label": "Label Falsafah",
-      "type": "text"
-    },
-    {
-      "key": "falsafahJudul",
-      "label": "Judul Falsafah",
-      "type": "text"
-    },
-    {
-      "key": "falsafahDeskripsi",
-      "label": "Deskripsi Falsafah",
-      "type": "textarea"
-    },
-    {
-      "key": "nilai",
-      "label": "Nilai Pokok",
+      "key": "pilar",
+      "label": "Nilai DNA (urutan lambang: persegi, bintang, hati, lingkaran)",
       "type": "list",
       "itemLabel": "Nilai",
       "fields": [
@@ -3644,11 +3584,51 @@ export const EXTRA_SPECS: Record<string, FieldSpec[]> = {
           "type": "text"
         },
         {
-          "key": "deskripsi",
-          "label": "Deskripsi",
+          "key": "inggris",
+          "label": "Nama Inggris (miring)",
+          "type": "text"
+        },
+        {
+          "key": "tagline",
+          "label": "Kalimat Tebal",
           "type": "textarea"
+        },
+        {
+          "key": "deskripsi",
+          "label": "Penjelasan",
+          "type": "textarea"
+        },
+        {
+          "key": "image",
+          "label": "Foto Orang (ikut urutan nilai: potret, boleh sekaligus lambang besar di belakangnya)",
+          "type": "image"
         }
       ]
+    },
+    {
+      "key": "ctaJudul",
+      "label": "Judul Ajakan",
+      "type": "text"
+    },
+    {
+      "key": "ctaTeks",
+      "label": "Teks Ajakan",
+      "type": "textarea"
+    },
+    {
+      "key": "ctaTombol",
+      "label": "Tulisan Tombol",
+      "type": "text"
+    },
+    {
+      "key": "url",
+      "label": "Tautan Tombol (kosongkan untuk menyembunyikan tombol)",
+      "type": "text"
+    },
+    {
+      "key": "sideImage",
+      "label": "Foto Banner Ajakan (latar biru #0d72c0 atau PNG tanpa latar)",
+      "type": "image"
     }
   ]
 };

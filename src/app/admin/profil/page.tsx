@@ -20,7 +20,7 @@ const SECTIONS: {
   { id: "pimpinan", title: "Pimpinan Universitas", desc: "Rektorat, foto, jabatan, dan video sambutan", key: "pimpinan", icon: Users2, href: "/profil?tab=pimpinan" },
   { id: "prestasi", title: "Prestasi & Capaian", desc: "Capaian kelembagaan dan prestasi mahasiswa", key: "prestasi-capaian", icon: Award, href: "/profil/prestasi-dan-capaian" },
   { id: "pengumuman", title: "Pengumuman", desc: "Poster PMB dan daftar informasi kampus", key: "pengumuman", icon: Bell, href: "/profil?tab=pengumuman" },
-  { id: "dna", title: "UPITRA DNA", desc: "Sinergi yayasan, makna lambang, dan nilai pokok", key: "profil-dna", icon: Dna, href: "/profil?tab=dna" },
+  { id: "dna", title: "UPITRA DNA", desc: "Pengantar, empat nilai DNA beserta foto, dan banner ajakan", key: "profil-dna", icon: Dna, href: "/profil?tab=dna" },
 ];
 
 function ProfilManager() {
