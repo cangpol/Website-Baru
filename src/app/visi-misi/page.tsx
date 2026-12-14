@@ -19,6 +19,7 @@ import {
   CheckCircle2,
   BookOpen
 } from "lucide-react";
+import { BANNER_SUBTITLE, BANNER_TITLE } from "@/lib/bannerText";
 
 export const metadata: Metadata = {
   title: "Visi, Misi & 7 Tujuan Strategis - Universitas Pignatelli Triputra (UPITRA)",
@@ -47,11 +48,11 @@ export default async function VisiMisiPage() {
               Arah Strategis & Fondasi Kelembagaan UPITRA
             </div>
 
-            <h1 className="text-3xl sm:text-5xl font-black tracking-tight text-white leading-tight">
+            <h1 className={`${BANNER_TITLE} text-white`}>
               Visi, Misi & 7 Tujuan Strategis UPITRA
             </h1>
 
-            <p className="text-sm sm:text-base text-slate-300 max-w-3xl leading-relaxed">
+            <p className={`${BANNER_SUBTITLE} text-slate-300 max-w-2xl`}>
               Komitmen luhur Universitas Pignatelli Triputra Surakarta dalam menyelenggarakan pendidikan tinggi transformatif, riset berdampak nyata, dan penanaman karakter integritas Triputra DNA.
             </p>
           </div>

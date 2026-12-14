@@ -2,7 +2,7 @@
 // Editable via /admin/konten-halaman. Defaults are used until an admin saves a page.
 import type { FieldSpec } from "./pageContent";
 
-export const EXTRA_KEYS = ["pimpinan","visi-misi","prestasi-capaian","galeri-kegiatan","kalender-akademik","organisasi-mahasiswa","prestasi-mahasiswa","program-pengembangan","tugas-dan-fungsi","daftar-kerjasama","kegiatan-kerjasama","kelompok-mitra","career-center","e-learning","immersion-program","perpustakaan","tracer-study","pusat-penelitian","fakultas-feb","fakultas-fst","fakultas-fsh","fakultas-fkes","entrepreneurship","ebrochure","life-at-upitra","mitra-kerjasama","pengaturan-situs","profil-tentang","profil-dna","pengumuman"] as const;
+export const EXTRA_KEYS = ["pimpinan","visi-misi","prestasi-capaian","galeri-kegiatan","kalender-akademik","organisasi-mahasiswa","prestasi-mahasiswa","program-pengembangan","tugas-dan-fungsi","daftar-kerjasama","kegiatan-kerjasama","kelompok-mitra","career-center","e-learning","immersion-program","perpustakaan","tracer-study","pusat-penelitian","fakultas-feb","fakultas-fst","fakultas-fsh","fakultas-fkes","entrepreneurship","ebrochure","life-at-upitra","mitra-kerjasama","pengaturan-situs","profil-tentang","profil-dna","pengumuman","profil-banner"] as const;
 
 export const EXTRA_LABELS = {
   "pimpinan": "Pimpinan",
@@ -34,7 +34,8 @@ export const EXTRA_LABELS = {
   "pengaturan-situs": "Pengaturan Situs (Footer & Kontak)",
   "profil-tentang": "Profil: Tentang UPITRA",
   "profil-dna": "Profil: UPITRA DNA",
-  "pengumuman": "Profil: Pengumuman"
+  "pengumuman": "Profil: Pengumuman",
+  "profil-banner": "Profil: Foto Banner"
 } as const;
 
 export const EXTRA_PATHS: Record<string, string> = {
@@ -67,10 +68,14 @@ export const EXTRA_PATHS: Record<string, string> = {
   "pengaturan-situs": "/",
   "profil-tentang": "/profil",
   "profil-dna": "/profil?tab=dna",
-  "pengumuman": "/profil?tab=pengumuman"
+  "pengumuman": "/profil?tab=pengumuman",
+  "profil-banner": "/profil"
 };
 
 export const EXTRA_DEFAULTS = {
+  "profil-banner": {
+    "image": "/images/gedung-upitra.jpg"
+  },
   "pengumuman": {
     "judul": "Pengumuman PMB 2026/2027",
     "intro": "Universitas bereputasi unggul, berorientasi global, dan bersemangat kebhinekaan demi Indonesia yang semakin bermartabat.",
@@ -2083,6 +2088,13 @@ export const EXTRA_DEFAULTS = {
 };
 
 export const EXTRA_SPECS: Record<string, FieldSpec[]> = {
+  "profil-banner": [
+    {
+      "key": "image",
+      "label": "Foto Banner (disarankan 1440 × 480 px)",
+      "type": "image"
+    }
+  ],
   "pengumuman": [
     {
       "key": "judul",

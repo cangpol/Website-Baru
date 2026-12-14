@@ -6,6 +6,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import FloatingWhatsApp from "@/components/FloatingWhatsApp";
 import { usePageContent } from "@/lib/usePageContent";
+import { BANNER_SUBTITLE, BANNER_TITLE } from "@/lib/bannerText";
 
 const SECTION_X = "px-5 sm:px-12 lg:px-[120px]";
 const H2 = "text-2xl font-bold tracking-tight text-[#006bbd] sm:text-[28px]";
@@ -26,10 +27,10 @@ export default function KemahasiswaanPage() {
           <Image src={banner.imageUrl} alt="" fill priority sizes="100vw" className="-z-20 object-cover object-center" />
           <div className="absolute inset-0 -z-10 bg-gradient-to-t from-black/40 via-black/10 to-transparent" />
           <div className={`mx-auto flex h-full w-full max-w-[1440px] flex-col justify-end pb-10 lg:pb-20 ${SECTION_X}`}>
-            <h1 className="max-w-3xl whitespace-pre-line text-4xl font-extrabold leading-[1.05] tracking-tight text-white [text-shadow:0_2px_8px_rgba(0,0,0,0.3)] sm:text-5xl lg:text-[56px]">
+            <h1 className={`${BANNER_TITLE} max-w-3xl whitespace-pre-line text-white [text-shadow:0_2px_8px_rgba(0,0,0,0.3)]`}>
               {banner.title}
             </h1>
-            <p className="mt-3 max-w-[560px] whitespace-pre-line text-xs font-medium leading-snug text-white sm:text-[13px]">
+            <p className={`${BANNER_SUBTITLE} mt-3 max-w-2xl whitespace-pre-line text-white`}>
               {banner.description}
             </p>
           </div>

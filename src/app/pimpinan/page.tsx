@@ -15,6 +15,7 @@ import {
   BookOpen, 
   HeartHandshake
 } from "lucide-react";
+import { BANNER_SUBTITLE, BANNER_TITLE } from "@/lib/bannerText";
 
 export const metadata: Metadata = {
   title: "Pimpinan Universitas & Rektorat - Universitas Pignatelli Triputra (UPITRA)",
@@ -72,11 +73,11 @@ export default async function PimpinanPage() {
               Tata Kelola &amp; Kepemimpinan Universitas
             </div>
 
-            <h1 className="text-3xl sm:text-5xl font-black tracking-tight text-white leading-tight">
+            <h1 className={`${BANNER_TITLE} text-white`}>
               Pimpinan Universitas (Rektorat &amp; Dekanat)
             </h1>
 
-            <p className="text-sm sm:text-base text-slate-300 max-w-3xl leading-relaxed">
+            <p className={`${BANNER_SUBTITLE} text-slate-300 max-w-2xl`}>
               Jajaran akademisi dan praktisi terkemuka yang memimpin arah transformasi strategis Universitas Pignatelli Triputra Surakarta menuju keunggulan berkarakter dan berdaya saing industri global.
             </p>
           </div>

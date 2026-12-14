@@ -20,6 +20,7 @@ import {
   Music,
   Compass
 } from "lucide-react";
+import { BANNER_SUBTITLE, BANNER_TITLE } from "@/lib/bannerText";
 
 export const metadata: Metadata = {
   title: "Life at UPITRA - Dinamika Kehidupan Kampus & Mahasiswa di Surakarta",
@@ -49,11 +50,11 @@ export default async function LifeAtUpitraPage() {
               CAMPUS EXPERIENCE & STUDENT LIFE
             </div>
 
-            <h1 className="text-3xl sm:text-5xl font-black tracking-tight text-white leading-tight">
+            <h1 className={`${BANNER_TITLE} text-white`}>
               Life at UPITRA: Kehidupan Kampus & Mahasiswa
             </h1>
 
-            <p className="text-sm sm:text-base text-slate-300 max-w-3xl leading-relaxed">
+            <p className={`${BANNER_SUBTITLE} text-slate-300 max-w-2xl`}>
               Temukan pengalaman berkuliah yang menginspirasi di kota Surakarta yang asri dan berbudaya luhur, didukung fasilitas kampus digital, komunitas mahasiswa dinamis, dan budaya integritas Triputra DNA.
             </p>
 

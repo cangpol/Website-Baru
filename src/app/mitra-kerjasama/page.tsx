@@ -16,6 +16,7 @@ import {
   ShieldCheck,
   ExternalLink
 } from "lucide-react";
+import { BANNER_SUBTITLE, BANNER_TITLE } from "@/lib/bannerText";
 
 interface PartnerData {
   nama: string;
@@ -111,11 +112,11 @@ export default function MitraKerjasamaPage() {
               Jejaring Kemitraan & Kolaborasi Industri
             </div>
 
-            <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight">
+            <h1 className={BANNER_TITLE}>
               Mitra Kerjasama UPITRA
             </h1>
 
-            <p className="text-xs sm:text-sm text-slate-200 max-w-3xl leading-relaxed">
+            <p className={`${BANNER_SUBTITLE} text-slate-200 max-w-2xl`}>
               Universitas Pignatelli Triputra menjalin kolaborasi strategis dengan <strong>Triputra Group</strong>, korporasi swasta & BUMN, rumah sakit jejaring klinis, dinas pemerintahan, serta perguruan tinggi untuk mempercepat serapan kerja dan magang bersertifikat bagi setiap mahasiswa.
             </p>
           </div>

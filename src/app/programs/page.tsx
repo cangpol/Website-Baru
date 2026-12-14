@@ -3,6 +3,7 @@ import Footer from "@/components/Footer";
 import ProgramFinder, { type ProgramItem } from "@/components/ProgramFinder";
 import { prisma } from "@/lib/prisma";
 import { GraduationCap } from "lucide-react";
+import { BANNER_SUBTITLE, BANNER_TITLE } from "@/lib/bannerText";
 
 export default async function ProgramsPage() {
   let programs: ProgramItem[] = [];
@@ -29,10 +30,10 @@ export default async function ProgramsPage() {
               <GraduationCap className="w-4 h-4 text-sky-400" />
               Pendidikan Sarjana (S1) & Diploma (D3) Terakreditasi
             </div>
-            <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight">
+            <h1 className={BANNER_TITLE}>
               Fakultas & Program Studi UPITRA
             </h1>
-            <p className="text-sm text-slate-200 max-w-2xl mx-auto leading-relaxed">
+            <p className={`${BANNER_SUBTITLE} text-slate-200 max-w-2xl mx-auto`}>
               Temukan program studi impian Anda di <strong>Universitas Pignatelli Triputra (UPITRA)</strong> Surakarta. Tersedia pada <strong>Fakultas Sains & Teknologi</strong>, <strong>Fakultas Ekonomi & Bisnis</strong>, <strong>Fakultas Sosial Humaniora</strong>, dan <strong>Fakultas Kesehatan</strong>.
             </p>
           </div>

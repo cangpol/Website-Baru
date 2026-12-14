@@ -13,6 +13,7 @@ import {
   CheckCircle2,
   Briefcase
 } from "lucide-react";
+import { BANNER_SUBTITLE, BANNER_TITLE } from "@/lib/bannerText";
 
 export default async function EntrepreneurshipPage() {
   const __c = await getPageContentMerged("entrepreneurship");
@@ -30,10 +31,10 @@ export default async function EntrepreneurshipPage() {
               <Rocket className="w-4 h-4 text-sky-400" />
               Center for Innovation & Career Development
             </div>
-            <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight">
+            <h1 className={BANNER_TITLE}>
               Pusat Inovasi & Kewirausahaan UPITRA
             </h1>
-            <p className="text-sm text-slate-200 max-w-2xl mx-auto leading-relaxed">
+            <p className={`${BANNER_SUBTITLE} text-slate-200 max-w-2xl mx-auto`}>
               Di <strong>Universitas Pignatelli Triputra (UPITRA)</strong>, mahasiswa dipersiapkan tidak hanya menguasai teori, melainkan mampu menciptakan nilai tambah ekonomi dan sosial yang nyata.
             </p>
           </div>

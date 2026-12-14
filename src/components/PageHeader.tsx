@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ChevronRight, Home } from "lucide-react";
+import { BANNER_SUBTITLE, BANNER_TITLE } from "@/lib/bannerText";
 
 interface BreadcrumbItem {
   label: string;
@@ -64,7 +65,7 @@ export default function PageHeader({
         </nav>
 
         {/* Badge & Title */}
-        <div className="max-w-3xl space-y-3">
+        <div className="space-y-3">
           {badge && (
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-950/80 border border-blue-800/60 text-sky-300 text-xs font-bold uppercase tracking-wider shadow-xs">
               <span className="w-2 h-2 rounded-full bg-sky-400" />
@@ -72,11 +73,11 @@ export default function PageHeader({
             </div>
           )}
 
-          <h1 className="text-2xl sm:text-4xl lg:text-5xl font-black text-white tracking-tight leading-tight">
+          <h1 className={`${BANNER_TITLE} text-white`}>
             {title}
           </h1>
 
-          <p className="text-sm sm:text-base text-slate-300 leading-relaxed pt-1">
+          <p className={`${BANNER_SUBTITLE} max-w-2xl text-slate-300 pt-1`}>
             {description}
           </p>
         </div>

@@ -18,6 +18,7 @@ import {
   ArrowRight,
   ShieldCheck
 } from "lucide-react";
+import { BANNER_SUBTITLE, BANNER_TITLE } from "@/lib/bannerText";
 
 interface BrochureItem {
   id: string;
@@ -74,11 +75,11 @@ export default function EBrochurePage() {
               Prospectus & Kurikulum Akademik Resmi 2026/2027
             </div>
 
-            <h1 className="text-3xl sm:text-5xl font-black tracking-tight leading-tight">
+            <h1 className={BANNER_TITLE}>
               E-Brosur Universitas Pignatelli Triputra
             </h1>
 
-            <p className="text-sm text-slate-200 max-w-3xl leading-relaxed">
+            <p className={`${BANNER_SUBTITLE} text-slate-200 max-w-2xl`}>
               Unduh panduan resmi program studi <strong>Universitas Pignatelli Triputra (UPITRA)</strong> Surakarta. Temukan rincian mata kuliah, profil kompetensi lulusan, jalur beasiswa prestasi Triputra Peduli, serta estimasi biaya studi yang transparan.
             </p>
 

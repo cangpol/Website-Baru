@@ -26,6 +26,7 @@ import {
   Sparkles,
   School
 } from "lucide-react";
+import { BANNER_SUBTITLE, BANNER_TITLE } from "@/lib/bannerText";
 
 interface ProdiDetailViewProps {
   prodi: ProdiData;
@@ -118,13 +119,13 @@ export default function ProdiDetailView({ prodi, relatedProdi }: ProdiDetailView
             transition={{ duration: 0.6, delay: 0.2 }}
             className="max-w-4xl space-y-3"
           >
-            <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight text-white leading-tight">
+            <h1 className={`${BANNER_TITLE} text-white`}>
               {prodi.name}
             </h1>
             <p className="text-base sm:text-xl font-semibold text-sky-300 italic">
               {prodi.englishName}
             </p>
-            <p className="text-sm sm:text-base text-slate-200 max-w-3xl leading-relaxed">
+            <p className={`${BANNER_SUBTITLE} text-slate-200 max-w-2xl`}>
               {prodi.tagline}
             </p>
           </motion.div>

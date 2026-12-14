@@ -2,7 +2,7 @@
 
 import { Suspense, useState } from "react";
 import { useSearchParams } from "next/navigation";
-import { Award, Bell, ChevronDown, Dna, ExternalLink, Info, Target, Users2 } from "lucide-react";
+import { Award, Bell, ChevronDown, Dna, ExternalLink, ImageIcon, Info, Target, Users2 } from "lucide-react";
 import PageContentEditor from "@/components/admin/PageContentEditor";
 import type { PageContentKey } from "@/lib/pageContent";
 
@@ -15,6 +15,7 @@ const SECTIONS: {
   icon: typeof Info;
   href: string;
 }[] = [
+  { id: "banner", title: "Foto Banner", desc: "Foto besar di bagian atas halaman Profil", key: "profil-banner", icon: ImageIcon, href: "/profil" },
   { id: "tentang", title: "Tentang UPITRA", desc: "Transformasi, sejarah, teks video profil, dan pengantar Berita Kampus", key: "profil-tentang", icon: Info, href: "/profil" },
   { id: "visi-misi", title: "Visi, Misi & Tujuan", desc: "Visi, daftar misi, tujuan, dan nilai Triputra", key: "visi-misi", icon: Target, href: "/profil?tab=visi-misi" },
   { id: "pimpinan", title: "Pimpinan Universitas", desc: "Rektorat, foto, jabatan, dan video sambutan", key: "pimpinan", icon: Users2, href: "/profil?tab=pimpinan" },

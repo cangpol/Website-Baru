@@ -12,6 +12,7 @@ import {
   Gift,
   ArrowRight
 } from "lucide-react";
+import { BANNER_SUBTITLE, BANNER_TITLE } from "@/lib/bannerText";
 
 interface ProgramOption {
   id: string;
@@ -62,10 +63,10 @@ export default async function PmbPage() {
               <Sparkles className="w-4 h-4 text-sky-400" />
               Penerimaan Mahasiswa Baru UPITRA 2026 / 2027
             </div>
-            <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight">
+            <h1 className={BANNER_TITLE}>
               Portal Pendaftaran Resmi PMB UPITRA
             </h1>
-            <p className="text-sm text-slate-200 max-w-2xl mx-auto leading-relaxed">
+            <p className={`${BANNER_SUBTITLE} text-slate-200 max-w-2xl mx-auto`}>
               Daftar sekarang secara online di <strong>Universitas Pignatelli Triputra (UPITRA)</strong> Surakarta. Raih beasiswa prestasi dan masa depan karir cemerlang.
             </p>
             <div className="pt-2">
