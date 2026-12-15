@@ -4,7 +4,7 @@
 #   ./scripts/add-database.sh lms
 #
 # Prints a random password; put it in .env for the new app.
-# Run from the deploy folder while the stack is up.
+# Run while the shared stack (infra.yml) is up.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
@@ -16,7 +16,7 @@ fi
 
 password=$(openssl rand -hex 24)
 
-docker compose exec -T postgres psql -v ON_ERROR_STOP=1 -U postgres -d postgres \
+docker compose -f infra.yml exec -T postgres psql -v ON_ERROR_STOP=1 -U postgres -d postgres \
   -v name="$name" -v pass="$password" <<'SQL'
 CREATE ROLE :"name" LOGIN PASSWORD :'pass';
 CREATE DATABASE :"name" OWNER :"name";
