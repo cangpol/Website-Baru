@@ -1,6 +1,6 @@
 # Caddy gets and renews HTTPS certificates by itself (Let's Encrypt).
 # This only works once the DNS A records point at this server.
-# Host names come from .env (MAIN_DOMAIN, WWW_DOMAIN, PMB_DOMAIN) through infra.yml.
+# Host names come from .env (MAIN_DOMAIN, WWW_DOMAIN, PMB_DOMAIN, SARPRAS_DOMAIN) through infra.yml.
 # Apps run in their own Compose projects; Caddy reaches them by service name on
 # the shared network upitra_web. An app that is down gives a 502 for its site only.
 # After editing this file: docker compose -f infra.yml restart caddy
@@ -63,6 +63,25 @@
 
 	handle {
 		reverse_proxy pmb-web:80
+	}
+}
+
+# ---------------------------------------------------------------------------
+# SI-Sarpras (cangpol/SI-Sarpras, stack upitra-sarpras in /opt/upitra/SI-Sarpras/deploy)
+# ---------------------------------------------------------------------------
+{$SARPRAS_DOMAIN} {
+	import security
+	encode zstd gzip
+
+	# Maintenance photos are uploaded from phones (app limit 5 MB).
+	request_body {
+		max_size 10MB
+	}
+
+	reverse_proxy sarpras-web:3000 {
+		# The app sends HSTS with includeSubDomains; keep it to this host only
+		# (other *.upitra.ac.id hosts on the old server may be HTTP-only).
+		header_down Strict-Transport-Security "max-age=31536000"
 	}
 }
 
