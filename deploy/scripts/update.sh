@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# Tarik kode terbaru dari GitHub lalu bangun ulang & jalankan ulang container website.
+# Tarik kode terbaru dari GitHub lalu bangun ulang & jalankan ulang stack website saja
+# (project upitra-website). PMB, Caddy, dan PostgreSQL tidak disentuh.
 # Dipanggil oleh GitHub Actions (.github/workflows/ci-cd.yml) atau manual di VPS.
 set -euo pipefail
 

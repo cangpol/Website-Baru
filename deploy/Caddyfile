@@ -1,6 +1,9 @@
 # Caddy gets and renews HTTPS certificates by itself (Let's Encrypt).
 # This only works once the DNS A records point at this server.
-# Host names come from .env (MAIN_DOMAIN, WWW_DOMAIN, PMB_DOMAIN) through docker-compose.yml.
+# Host names come from .env (MAIN_DOMAIN, WWW_DOMAIN, PMB_DOMAIN) through infra.yml.
+# Apps run in their own Compose projects; Caddy reaches them by service name on
+# the shared network upitra_web. An app that is down gives a 502 for its site only.
+# After editing this file: docker compose -f infra.yml restart caddy
 
 {
 	email {$ACME_EMAIL}
@@ -65,8 +68,9 @@
 
 # ---------------------------------------------------------------------------
 # Adding another site later (for example the LMS):
-#   1. add its service to docker-compose.yml on the "web" network
-#   2. add a block like this, then: docker compose restart caddy
+#   1. give it its own compose project that joins the external network upitra_web
+#      (and upitra_db if it needs PostgreSQL; scripts/add-database.sh makes the DB)
+#   2. add a block like this, then: docker compose -f infra.yml restart caddy
 #
 # lms.{$MAIN_DOMAIN} {
 # 	import security

@@ -12,6 +12,19 @@ One server runs every UPITRA site in Docker:
 Until the cutover the sites run on the test names `new.upitra.ac.id` and
 `pmb-new.upitra.ac.id` (set in `.env`).
 
+The server runs **three separate Docker Compose projects**, so each site can be
+updated, restarted or stopped without touching the other:
+
+| Project | Compose file | Services |
+|---|---|---|
+| `upitra` (shared) | `Website-Baru/deploy/infra.yml` | `caddy`, `postgres` |
+| `upitra-website` | `Website-Baru/deploy/docker-compose.yml` | `website`, `website-migrate` |
+| `upitra-pmb` | `PMB/deploy/docker-compose.yml` | `pmb-api`, `pmb-web` |
+
+They share two Docker networks made by the shared stack: `upitra_web` (Caddy to
+the apps) and `upitra_db` (apps to PostgreSQL). Start the shared stack first.
+If an app stack is stopped, only its own site answers 502.
+
 Only Caddy is reachable from the internet. PostgreSQL has no open port; each app
 has its own database and login and cannot read the others.
 
@@ -121,9 +134,22 @@ Open the file and edit it (save with `Ctrl+O`, `Enter`, exit with `Ctrl+X`):
 nano .env
 ```
 
-At minimum set: `ACME_EMAIL`, the three database passwords, `PMB_SESSION_SECRET`,
-`WEBSITE_SESSION_SECRET`, `WEBSITE_SEED_ADMIN_PASSWORD`. SMTP and Midtrans can be
-filled in later (then run `docker compose up -d` again).
+At minimum set: `ACME_EMAIL`, the three database passwords,
+`WEBSITE_SESSION_SECRET`, `WEBSITE_SEED_ADMIN_PASSWORD`.
+
+PMB has its own settings file:
+
+```bash
+cd /opt/upitra/PMB/deploy
+cp .env.example .env
+chmod 600 .env
+nano .env
+```
+
+Set `PMB_DB_PASSWORD` to the **same value** as in `Website-Baru/deploy/.env`,
+`PMB_SESSION_SECRET` to a new `openssl rand -hex 32`, and `PMB_DOMAIN` to the same
+name as in `Website-Baru/deploy/.env`. SMTP, Midtrans and Microsoft SSO can be
+filled in later (then run `docker compose up -d` again in that folder).
 
 > The database passwords are used only the first time the database is created.
 > Keep a copy of `.env` somewhere safe (a password manager), never in Git.
@@ -131,20 +157,31 @@ filled in later (then run `docker compose up -d` again).
 ## 4. Build and start
 
 ```bash
+# 1. Shared stack: Caddy + PostgreSQL (creates the shared networks)
 cd /opt/upitra/Website-Baru/deploy
-docker compose build        # first time takes 5 to 10 minutes (Rust compile)
+docker compose -f infra.yml up -d
+
+# 2. Main website
+docker compose build
 docker compose up -d
-docker compose ps
+
+# 3. PMB (first build takes 5 to 10 minutes: Rust compile)
+cd /opt/upitra/PMB/deploy
+docker compose build
+docker compose up -d
+
+docker ps --format 'table {{.Names}}\t{{.Status}}'
 ```
 
-After a minute every service should be `Up`, with `(healthy)` on `postgres`,
+After a minute every container should be `Up`, with `(healthy)` on `postgres`,
 `pmb-api` and `website`. `website-migrate` shows `Exited (0)`: that is normal,
 it only sets up the website tables and stops.
 
 Watch Caddy get the certificates:
 
 ```bash
-docker compose logs -f caddy      # Ctrl+C to stop watching
+cd /opt/upitra/Website-Baru/deploy
+docker compose -f infra.yml logs -f caddy      # Ctrl+C to stop watching
 ```
 
 Look for `certificate obtained successfully` for each domain. Then open
@@ -168,6 +205,7 @@ Log in at `https://new.upitra.ac.id/admin/login` and change the password.
 (use the real name, email and phone number):
 
 ```bash
+cd /opt/upitra/PMB/deploy
 docker compose exec pmb-api /app/buat-superadmin --email admin@upitra.ac.id --nama "Nama Lengkap" --no-hp 081234567890
 ```
 
@@ -208,24 +246,29 @@ another machine). A backup only on the VPS is lost with the VPS.
 **Restore** a database (example: PMB, replace the file name):
 
 ```bash
-docker compose stop pmb-api pmb-web
-docker compose exec -T postgres dropdb -U postgres pmb
-docker compose exec -T postgres createdb -U postgres -O pmb pmb
-docker compose exec -T postgres pg_restore -U postgres -d pmb --no-owner --role=pmb < /opt/upitra/backups/db/pmb_YYYYMMDD-HHMMSS.dump
-docker compose start pmb-api pmb-web
+cd /opt/upitra/PMB/deploy && docker compose stop
+cd /opt/upitra/Website-Baru/deploy
+docker compose -f infra.yml exec -T postgres dropdb -U postgres pmb
+docker compose -f infra.yml exec -T postgres createdb -U postgres -O pmb pmb
+docker compose -f infra.yml exec -T postgres pg_restore -U postgres -d pmb --no-owner --role=pmb < /opt/upitra/backups/db/pmb_YYYYMMDD-HHMMSS.dump
+cd /opt/upitra/PMB/deploy && docker compose start
 ```
 
 ## 7. Updating a site after new code is pushed
 
+Each site updates on its own; the other site keeps running.
+
 ```bash
-cd /opt/upitra/PMB && git pull                  # if PMB changed
-cd /opt/upitra/Website-Baru && git pull         # if the website changed
-cd /opt/upitra/Website-Baru/deploy
-./scripts/backup.sh                             # safety copy first
-docker compose up -d --build
+/opt/upitra/Website-Baru/deploy/scripts/backup.sh   # safety copy first
+/opt/upitra/Website-Baru/deploy/scripts/update.sh   # main website only
+/opt/upitra/PMB/deploy/update.sh                    # PMB only
 ```
 
-Only the containers whose code changed are rebuilt and restarted. PMB users are
+Caddy or PostgreSQL settings changed (`Caddyfile`, `infra.yml`):
+`cd /opt/upitra/Website-Baru/deploy && git pull && docker compose -f infra.yml up -d`
+(after a Caddyfile-only change also `docker compose -f infra.yml restart caddy`).
+
+PMB users are
 logged out when `pmb-api` restarts (sessions are kept in memory), so update
 PMB outside busy hours.
 
@@ -233,11 +276,53 @@ PMB outside busy hours.
 
 1. Clone its repo into `/opt/upitra/`.
 2. Create its database: `./scripts/add-database.sh lms` (prints the connection string).
-3. Add a service for it in `docker-compose.yml` on the `web` network (and `db`
-   if it uses the database). Do not add `ports:`; Caddy reaches it inside Docker.
+3. Give it its own compose file (copy `PMB/deploy/docker-compose.yml` as a
+   model): its own `name:`, joined to the external networks `upitra_web` and,
+   if it uses the database, `upitra_db`. Do not add `ports:`; Caddy reaches it
+   inside Docker by service name, so pick a name no other stack uses.
 4. Add a `lms.{$MAIN_DOMAIN} { ... }` block to `Caddyfile` (an example is at the bottom).
 5. Add a DNS A record for `lms` pointing at the VPS.
-6. `docker compose up -d --build` and `docker compose restart caddy`.
+6. `docker compose up -d --build` in its folder, then
+   `docker compose -f infra.yml restart caddy` here.
+
+## Moving from the old single stack (once, Dec 2026)
+
+Before this change everything ran as one project from this folder. These
+commands switch the running server to the three stacks. Data stays where it is:
+the database, certificates and uploaded files keep their Docker volumes, and
+PostgreSQL and Caddy keep running. The sites are down for about a minute.
+
+```bash
+# 0. Safety copy (uses the old layout, so run it before pulling)
+cd /opt/upitra/Website-Baru/deploy && ./scripts/backup.sh
+
+# 1. New code
+cd /opt/upitra/Website-Baru && git pull --ff-only origin main
+cd /opt/upitra/PMB && git pull --ff-only origin main
+
+# 2. PMB gets its own .env, copied from the existing one
+cd /opt/upitra/PMB/deploy
+grep -E '^(PMB_|MS_|SMTP_|WAJIB_|NETSUITE_)' /opt/upitra/Website-Baru/deploy/.env > .env
+chmod 600 .env
+
+# 3. Build the images while the old containers still serve the sites
+docker compose build
+cd /opt/upitra/Website-Baru/deploy && docker compose build
+
+# 4. Switch over (downtime starts here)
+docker rm -f upitra-website-1 upitra-website-migrate-1 upitra-pmb-api-1 upitra-pmb-web-1
+docker compose -f infra.yml up -d --remove-orphans
+docker compose up -d
+cd /opt/upitra/PMB/deploy && docker compose up -d
+
+# 5. Check, then remove the old PMB-only network
+docker ps --format 'table {{.Names}}\t{{.Status}}'
+docker network rm upitra_pmb
+```
+
+Step 4 may say "No such container" for one that was never started; that is fine.
+The first `up` of each app stack warns that its uploads volume "was created for
+project upitra": expected, it is the same volume with the files in it.
 
 ## Going live (cutover) and rolling back
 
@@ -274,8 +359,13 @@ nano .env
 #   MAIN_DOMAIN=upitra.ac.id
 #   WWW_DOMAIN=www.upitra.ac.id
 #   PMB_DOMAIN=pmb.upitra.ac.id
-docker compose up -d
-docker compose logs -f caddy      # wait for "certificate obtained successfully"
+docker compose -f infra.yml up -d     # Caddy picks up the new names
+docker compose up -d                  # website (NEXTAUTH_URL)
+docker compose -f infra.yml logs -f caddy   # wait for "certificate obtained successfully"
+
+cd /opt/upitra/PMB/deploy
+nano .env                             # PMB_DOMAIN=pmb.upitra.ac.id (and MS_REDIRECT_URI)
+docker compose up -d                  # PMB (CORS_ORIGIN)
 ```
 
 **6. Check** `https://upitra.ac.id`, `https://www.upitra.ac.id` (should jump to
@@ -291,30 +381,36 @@ to change; anything saved on the new sites in the meantime stays in its database
 
 ## Useful commands
 
-All from `/opt/upitra/Website-Baru/deploy`:
+In `/opt/upitra/Website-Baru/deploy`, plain `docker compose` means the website
+stack and `docker compose -f infra.yml` the shared stack. PMB commands run in
+`/opt/upitra/PMB/deploy`.
 
 | What | Command |
 |---|---|
-| Status of everything | `docker compose ps` |
-| Logs of one service | `docker compose logs --tail 100 pmb-api` |
-| Follow logs live | `docker compose logs -f website` |
-| Restart one service | `docker compose restart website` |
-| Stop everything | `docker compose down` (data is kept) |
-| Open a database shell | `docker compose exec postgres psql -U postgres -d pmb` |
+| Status of everything | `docker ps --format 'table {{.Names}}\t{{.Status}}'` |
+| Website logs | `docker compose logs --tail 100 website` |
+| PMB logs (in `PMB/deploy`) | `docker compose logs --tail 100 pmb-api` |
+| Caddy logs | `docker compose -f infra.yml logs -f caddy` |
+| Restart the website | `docker compose restart website` |
+| Stop only the website / only PMB | `docker compose stop` in its folder (data is kept) |
+| Open a database shell | `docker compose -f infra.yml exec postgres psql -U postgres -d pmb` |
 | Disk usage | `df -h` and `docker system df` |
 | Free disk from old builds | `docker image prune -f` |
 
-Never run `docker compose down -v`: the `-v` deletes the database and uploaded files.
+Never run `docker compose down -v` in any of the three folders: the `-v` deletes
+the database or uploaded files.
 
 ## Troubleshooting
 
 - **Browser says the certificate is invalid / site not reachable:** check DNS
-  (step 0), then `docker compose logs caddy`. Let's Encrypt limits retries, so fix
-  DNS first and then `docker compose restart caddy`.
-- **`pmb-api` keeps restarting:** `docker compose logs pmb-api`. A line with
-  `KONFIGURASI PRODUKSI TIDAK AMAN` names the setting in `.env` to fix.
+  (step 0), then `docker compose -f infra.yml logs caddy`. Let's Encrypt limits
+  retries, so fix DNS first and then `docker compose -f infra.yml restart caddy`.
+- **`network upitra_web declared as external, but could not be found`:** start the
+  shared stack first: `docker compose -f infra.yml up -d`.
+- **`pmb-api` keeps restarting:** `docker compose logs pmb-api` in `PMB/deploy`. A line
+  with `KONFIGURASI PRODUKSI TIDAK AMAN` names the setting in `PMB/deploy/.env` to fix.
 - **`website` is unhealthy:** `docker compose logs website website-migrate`; usually
   a wrong `WEBSITE_DB_PASSWORD` or a secret shorter than 32 characters.
 - **Changed a database password in `.env` after the first start:** it does not
   change inside PostgreSQL. Change it there too:
-  `docker compose exec postgres psql -U postgres -c "ALTER ROLE pmb PASSWORD 'new-password'"`.
+  `docker compose -f infra.yml exec postgres psql -U postgres -c "ALTER ROLE pmb PASSWORD 'new-password'"`.

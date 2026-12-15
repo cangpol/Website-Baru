@@ -1,0 +1,87 @@
+# ==============================================================================
+# UPITRA VPS: shared infrastructure stack (Caddy + PostgreSQL).
+#
+# The server runs three separate Compose projects that only share Docker networks:
+#
+#   upitra          this file      caddy (ports 80/443), postgres
+#   upitra-website  docker-compose.yml (this folder)   website, website-migrate
+#   upitra-pmb      /opt/upitra/PMB/deploy/docker-compose.yml   pmb-api, pmb-web
+#
+# Start this one first: it creates the shared networks the app stacks join.
+#   docker compose -f infra.yml up -d
+#
+# Each app stack can be built, restarted or stopped without touching the others.
+# Caddy finds apps by service name on the "upitra_web" network; when an app is
+# down its site answers 502 and the other sites keep working.
+#
+# The project name stays "upitra" (the old single stack) so the existing
+# postgres-data and caddy-data volumes and both networks keep their names.
+# ==============================================================================
+
+name: upitra
+
+x-logging: &logging
+  driver: json-file
+  options:
+    max-size: "20m"
+    max-file: "5"
+
+networks:
+  # Docker name: upitra_web. Caddy + every app it proxies to; gives apps internet.
+  web:
+  # Docker name: upitra_db. internal = no internet, no host access.
+  db:
+    internal: true
+
+volumes:
+  caddy-data:        # TLS certificates (keep it!)
+  caddy-config:
+  postgres-data:
+
+services:
+  # ---------------------------------------------------------------------------
+  # Reverse proxy with automatic HTTPS (Let's Encrypt)
+  # ---------------------------------------------------------------------------
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"   # HTTP/3
+    environment:
+      ACME_EMAIL: ${ACME_EMAIL:?set ACME_EMAIL in .env}
+      MAIN_DOMAIN: ${MAIN_DOMAIN:-new.upitra.ac.id}
+      WWW_DOMAIN: ${WWW_DOMAIN:-}
+      PMB_DOMAIN: ${PMB_DOMAIN:-pmb-new.upitra.ac.id}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+    networks: [web]
+    logging: *logging
+
+  # ---------------------------------------------------------------------------
+  # PostgreSQL 16: one server, one database + user per app
+  # ---------------------------------------------------------------------------
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    shm_size: 256mb
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+      # Read only on the very first start, by postgres-init/01-create-app-databases.sh
+      PMB_DB_PASSWORD: ${PMB_DB_PASSWORD:?set PMB_DB_PASSWORD in .env}
+      WEBSITE_DB_PASSWORD: ${WEBSITE_DB_PASSWORD:?set WEBSITE_DB_PASSWORD in .env}
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+      - ./postgres-init:/docker-entrypoint-initdb.d:ro
+    networks: [db]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+    logging: *logging

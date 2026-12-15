@@ -61,7 +61,9 @@ cat <<EOM
 
 Selesai. Langkah berikutnya (sebagai $DEPLOY_USER; login ulang dulu agar grup docker aktif):
   1. nano $ENVF    -> isi ACME_EMAIL, AZURE_AD_* (SSO), cek MAIN_DOMAIN
-  2. cd $BASE/Website-Baru/deploy && docker compose build && docker compose up -d
+  2. cd $BASE/Website-Baru/deploy && docker compose -f infra.yml up -d   (Caddy + PostgreSQL)
+     lalu: docker compose build && docker compose up -d                   (website)
+     PMB: lihat /opt/upitra/PMB/deploy/README.md (stack terpisah)
   3. docker compose ps   (website harus healthy), lalu buka https://<MAIN_DOMAIN>/u-gate
 Update berikutnya: deploy/scripts/update.sh (atau otomatis lewat GitHub Actions).
 EOM
