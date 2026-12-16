@@ -7,6 +7,7 @@
 #   upitra-website  docker-compose.yml (this folder)   website, website-migrate
 #   upitra-pmb      /opt/upitra/PMB/deploy/docker-compose.yml   pmb-api, pmb-web
 #   upitra-sarpras  /opt/upitra/SI-Sarpras/deploy/docker-compose.yml   sarpras-web, sarpras-db (own MySQL)
+#   upitra-helpdesk /opt/upitra/IT-Service-Solution/deploy/docker-compose.yml   helpdesk-api, helpdesk-web, helpdesk-db (own PostgreSQL)
 #
 # Start this one first: it creates the shared networks the app stacks join.
 #   docker compose -f infra.yml up -d
@@ -56,6 +57,7 @@ services:
       WWW_DOMAIN: ${WWW_DOMAIN:-}
       PMB_DOMAIN: ${PMB_DOMAIN:-pmb-new.upitra.ac.id}
       SARPRAS_DOMAIN: ${SARPRAS_DOMAIN:-sarpras.upitra.ac.id}
+      HELPDESK_DOMAIN: ${HELPDESK_DOMAIN:-panix.upitra.ac.id}
     volumes:
       - ./Caddyfile:/etc/caddy/Caddyfile:ro
       - caddy-data:/data
