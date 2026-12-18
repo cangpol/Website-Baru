@@ -32,7 +32,7 @@ export default function BeritaKampusClient({ initialArticles }: BeritaKampusClie
     <div className="space-y-4">
       {featured && (
         <Link href={`/riset/${featured.slug}`} className={`${CARD} grid grid-cols-1 md:grid-cols-2`}>
-          <div className="relative h-full max-h-[320px] min-h-[240px] w-full">
+          <div className="relative min-h-[240px] w-full md:min-h-[320px]">
             <Image src={featured.coverImage} alt={featured.title} fill sizes="(max-width: 768px) 100vw, 600px" unoptimized={!featured.coverImage.startsWith("/")} className="object-cover" />
           </div>
           <div className="flex flex-col items-start justify-center gap-2 p-6">
