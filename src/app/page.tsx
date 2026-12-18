@@ -9,9 +9,15 @@ import CtaReadyFamily from "@/components/CtaReadyFamily";
 import FloatingWhatsApp from "@/components/FloatingWhatsApp";
 import Footer from "@/components/Footer";
 import { getHomepageContent } from "@/server/homepage";
+import { getPublishedArticles } from "@/server/articles";
+import { getPageContentMerged } from "@/server/page-content";
 
 export default async function HomePage() {
-  const content = await getHomepageContent();
+  const [content, articles, tentang] = await Promise.all([
+    getHomepageContent(),
+    getPublishedArticles(50),
+    getPageContentMerged("profil-tentang"),
+  ]);
 
   return (
     <div className="min-h-screen flex flex-col bg-white text-slate-800 relative selection:bg-[#006bbd] selection:text-white font-sans">
@@ -35,7 +41,7 @@ export default async function HomePage() {
         {content.visibility.stats && <UpitraDalamAngka initialData={content.stats} />}
 
         {/* Berita Kampus (dikelola di Admin > Riset & Berita) */}
-        <HomepageBeritaKampus />
+        <HomepageBeritaKampus articles={articles} intro={String(tentang.beritaIntro ?? "")} />
 
         {/* 6. Siap Jadi Keluarga UPITRA? (CTA Banner Bersama UPITRA) */}
         {content.visibility.cta && <CtaReadyFamily initialData={content.cta} />}
