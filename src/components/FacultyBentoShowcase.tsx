@@ -92,7 +92,7 @@ export default function FacultyBentoShowcase() {
           </div>
 
           <Link
-            href="/programs"
+            href="/akademik"
             className="inline-flex items-center gap-2 text-xs font-bold text-blue-600 hover:text-blue-800 transition-colors shrink-0 group"
           >
             <span>Lihat Direktori Seluruh Program</span>
@@ -147,7 +147,7 @@ export default function FacultyBentoShowcase() {
                     {fac.programs.map((prog) => (
                       <Link
                         key={prog.slug}
-                        href={`/${prog.slug}`}
+                        href="/akademik"
                         className="p-2.5 rounded-xl bg-slate-50 hover:bg-blue-50 border border-slate-100 hover:border-blue-200 transition-all flex items-center justify-between group/link"
                       >
                         <div className="min-w-0 pr-1">

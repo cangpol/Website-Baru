@@ -65,6 +65,23 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
+      // Halaman fakultas dan prodi sudah dihapus: fakultas ke situsnya sendiri, sisanya ke Akademik.
+      { source: "/feb", destination: "https://feb.upitra.ac.id", permanent: false },
+      { source: "/fsh", destination: "https://fsh.upitra.ac.id", permanent: false },
+      { source: "/fst", destination: "https://fst.upitra.ac.id", permanent: false },
+      { source: "/fkes", destination: "https://fik.upitra.ac.id", permanent: false },
+      { source: "/fh", destination: "https://fik.upitra.ac.id", permanent: false },
+      { source: "/programs", destination: "/akademik", permanent: false },
+      { source: "/informatika", destination: "/akademik", permanent: false },
+      { source: "/sistem-informasi", destination: "/akademik", permanent: false },
+      { source: "/rekayasa-perangkat-lunak", destination: "/akademik", permanent: false },
+      { source: "/manajemen", destination: "/akademik", permanent: false },
+      { source: "/akuntansi", destination: "/akademik", permanent: false },
+      { source: "/pariwisata", destination: "/akademik", permanent: false },
+      { source: "/bahasa-inggris", destination: "/akademik", permanent: false },
+      { source: "/kesehatan-dan-keselamatan-kerja", destination: "/akademik", permanent: false },
+      { source: "/fisioterapi", destination: "/akademik", permanent: false },
+      { source: "/keperawatan", destination: "/akademik", permanent: false },
       // Menu Profil kini berjalan di dalam /profil (tab), halaman lama dialihkan.
       { source: "/profil/tentang-upitra", destination: "/profil", permanent: true },
       { source: "/profil/visi-misi-tujuan", destination: "/profil?tab=visi-misi", permanent: true },

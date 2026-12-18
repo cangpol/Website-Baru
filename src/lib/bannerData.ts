@@ -45,7 +45,7 @@ export const defaultBanners: PromoBanner[] = [
     title: "Pilihan Program Studi Berbasis Teknologi & Karakter Luhur",
     subtitle: "Fakultas Sains & Teknologi, Ekonomi & Bisnis, Sosial Humaniora, dan Kesehatan dengan kurikulum Outcome-Based Education.",
     image: "/images/banners/hero-fakultas.jpg",
-    link: "/programs",
+    link: "/akademik",
     ctaText: "Eksplorasi Program Studi",
     secondaryCtaText: "Unduh E-Brosur",
     secondaryCtaLink: "/ebrochure",

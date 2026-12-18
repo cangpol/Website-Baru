@@ -117,23 +117,3 @@ describe("savePageContentAction", () => {
     for (const [key, rule] of Object.entries(ADMIN_PAGE_RULES)) expect(denialReason("STAFF_PMB", rule.module, {}), key).toBeNull();
   });
 });
-
-describe("data prodi di halaman publik", () => {
-  const record = (slug: string, version: number) => ({ slug, version, name: "Nama dari database" });
-  const read = async () => (await import("@/server/programs")).getPublicProgramOverride(["manajemen", "manajemen-bisnis"]);
-
-  it("tidak menimpa halaman dengan data awal beralamat alias", async () => {
-    state.program = record("manajemen-bisnis", 1);
-    expect(await read()).toBeNull();
-  });
-
-  it("memakai data alias setelah admin menyimpannya", async () => {
-    state.program = record("manajemen-bisnis", 2);
-    expect((await read())?.name).toBe("Nama dari database");
-  });
-
-  it("tetap memakai data yang alamatnya sama dengan halaman", async () => {
-    state.program = record("manajemen", 1);
-    expect((await read())?.name).toBe("Nama dari database");
-  });
-});

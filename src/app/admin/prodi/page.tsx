@@ -367,7 +367,7 @@ export default function AdminProdiCrudPage() {
                   <td className="py-3.5 px-4 text-right">
                     <div className="flex items-center justify-end gap-1.5">
                       <a
-                        href={`/${item.slug}`}
+                        href="/akademik"
                         target="_blank"
                         rel="noopener noreferrer"
                         title="Lihat halaman publik"

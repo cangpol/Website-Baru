@@ -19,7 +19,7 @@ const columns: Col[][] = [
     ],
   }],
   [
-    { title: "Akademik", links: [["Fakultas", "/akademik"], ["Program Studi", "/programs"]] },
+    { title: "Akademik", links: [["Fakultas dan Program Studi", "/akademik"]] },
     { title: "Riset", links: [["Pusat Penelitian", "/riset/pusat-penelitian-dan-publikasi"], ["Publikasi Jurnal Ilmiah", "/riset/pusat-penelitian-dan-publikasi"]] },
   ],
   [

@@ -114,7 +114,7 @@ const defaultFakultasOverview = [
     id: "fst",
     code: "FST",
     name: "Fakultas Sains & Teknologi",
-    slug: "/fst",
+    slug: "https://fst.upitra.ac.id",
     cover: "/images/ar-vr.jpg",
     prodiTags: ["Informatika", "Sistem Informasi", "Rekayasa Perangkat Lunak"],
     desc: "Membekali mahasiswa dengan keahlian kecerdasan buatan, rekayasa perangkat lunak skala industri, analitika data, dan komputasi modern.",
@@ -123,7 +123,7 @@ const defaultFakultasOverview = [
     id: "feb",
     code: "FEB",
     name: "Fakultas Ekonomi & Bisnis",
-    slug: "/feb",
+    slug: "https://feb.upitra.ac.id",
     cover: "/images/feb-full.jpg",
     prodiTags: ["Manajemen", "Akuntansi", "Bisnis Digital"],
     desc: "Mencetak profesional bisnis, akuntan korporasi, dan entrepreneur tangguh berkarakter Triputra DNA yang adaptif di era transformasi ekonomi digital.",
@@ -132,16 +132,16 @@ const defaultFakultasOverview = [
     id: "fsh",
     code: "FSH",
     name: "Fakultas Sosial Humaniora",
-    slug: "/fsh",
+    slug: "https://fsh.upitra.ac.id",
     cover: "/images/pariwisata/par-1.jpg",
     prodiTags: ["Pariwisata", "Bahasa Inggris"],
     desc: "Mengembangkan kepemimpinan humanis, kompetensi komunikasi internasional, dan keahlian manajemen hospitaliti & pariwisata berkelanjutan.",
   },
   {
     id: "fkes",
-    code: "FKes",
-    name: "Fakultas Kesehatan",
-    slug: "/fkes",
+    code: "FIK",
+    name: "Fakultas Ilmu Kesehatan",
+    slug: "https://fik.upitra.ac.id",
     cover: "/images/kuliah-1.jpeg",
     prodiTags: ["Keselamatan & Kesehatan Kerja", "Fisioterapi", "Keperawatan"],
     desc: "Menghasilkan tenaga kesehatan profesional, ahli keselamatan kerja industri (K3), dan fisioterapis kompeten dengan dedikasi kemanusiaan tinggi.",
@@ -1125,7 +1125,7 @@ export default function AdminAkademikCalendarPage() {
                     target="_blank"
                     className="text-xs text-blue-600 hover:text-blue-700 font-bold inline-flex items-center gap-1"
                   >
-                    <span>Kunjungi Rute Publik</span>
+                    <span>Kunjungi Situs Fakultas</span>
                     <ExternalLink className="w-3.5 h-3.5" />
                   </Link>
 

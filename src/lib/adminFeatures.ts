@@ -46,7 +46,7 @@ export const ADMIN_FEATURES: AdminFeature[] = [
   {
     id: "fakultas-prodi",
     label: "Fakultas & Program Studi",
-    description: "Data fakultas, program studi, dan halaman tiap fakultas.",
+    description: "Data fakultas dan program studi, serta alamat situs tiap fakultas.",
     modules: ["programs"],
     menuIds: ["prodi", "halaman-fakultas"],
   },
@@ -96,10 +96,7 @@ export const ADMIN_PAGE_RULES: Record<string, { module: string; fields?: string[
   "kegiatan-kerjasama": { module: "galeriKerjasama" },
   riset: { module: "penelitian", fields: ["research"] },
   "profil-tentang": { module: "videoProfil", fields: ["videoUrl", "videoJudul", "videoDeskripsi"] },
-  "fakultas-feb": { module: "programs" },
-  "fakultas-fst": { module: "programs" },
-  "fakultas-fsh": { module: "programs" },
-  "fakultas-fkes": { module: "programs" },
+  "fakultas-tautan": { module: "programs" },
 };
 
 /** Modul semu untuk bagian yang tidak tercantum di atas; tidak dimiliki fitur mana pun. */

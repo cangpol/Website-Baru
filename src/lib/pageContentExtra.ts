@@ -2,7 +2,7 @@
 // Editable via /admin/konten-halaman. Defaults are used until an admin saves a page.
 import type { FieldSpec } from "./pageContent";
 
-export const EXTRA_KEYS = ["pimpinan","visi-misi","prestasi-capaian","galeri-kegiatan","kalender-akademik","organisasi-mahasiswa","prestasi-mahasiswa","program-pengembangan","tugas-dan-fungsi","daftar-kerjasama","kegiatan-kerjasama","kelompok-mitra","career-center","e-learning","immersion-program","perpustakaan","tracer-study","pusat-penelitian","fakultas-feb","fakultas-fst","fakultas-fsh","fakultas-fkes","entrepreneurship","ebrochure","life-at-upitra","mitra-kerjasama","pengaturan-situs","profil-tentang","profil-dna","pengumuman","profil-banner"] as const;
+export const EXTRA_KEYS = ["pimpinan","visi-misi","prestasi-capaian","galeri-kegiatan","kalender-akademik","organisasi-mahasiswa","prestasi-mahasiswa","program-pengembangan","tugas-dan-fungsi","daftar-kerjasama","kegiatan-kerjasama","kelompok-mitra","career-center","e-learning","immersion-program","perpustakaan","tracer-study","pusat-penelitian","entrepreneurship","ebrochure","life-at-upitra","mitra-kerjasama","pengaturan-situs","profil-tentang","profil-dna","pengumuman","profil-banner","fakultas-tautan"] as const;
 
 export const EXTRA_LABELS = {
   "pimpinan": "Pimpinan",
@@ -23,10 +23,6 @@ export const EXTRA_LABELS = {
   "perpustakaan": "Perpustakaan",
   "tracer-study": "Tracer Study",
   "pusat-penelitian": "Pusat Penelitian & Publikasi",
-  "fakultas-feb": "Fakultas Ekonomi & Bisnis",
-  "fakultas-fst": "Fakultas Sains & Teknologi",
-  "fakultas-fsh": "Fakultas Sosial Humaniora",
-  "fakultas-fkes": "Fakultas Kesehatan",
   "entrepreneurship": "Entrepreneurship",
   "ebrochure": "E-Brosur",
   "life-at-upitra": "Life at UPITRA",
@@ -35,7 +31,8 @@ export const EXTRA_LABELS = {
   "profil-tentang": "Profil: Tentang UPITRA",
   "profil-dna": "Profil: UPITRA DNA",
   "pengumuman": "Profil: Pengumuman",
-  "profil-banner": "Profil: Foto Banner"
+  "profil-banner": "Profil: Foto Banner",
+  "fakultas-tautan": "Akademik: Alamat Situs Fakultas"
 } as const;
 
 export const EXTRA_PATHS: Record<string, string> = {
@@ -57,10 +54,6 @@ export const EXTRA_PATHS: Record<string, string> = {
   "perpustakaan": "/layanan/perpustakaan",
   "tracer-study": "/layanan/tracer-study",
   "pusat-penelitian": "/riset/pusat-penelitian-dan-publikasi",
-  "fakultas-feb": "/feb",
-  "fakultas-fst": "/fst",
-  "fakultas-fsh": "/fsh",
-  "fakultas-fkes": "/fkes",
   "entrepreneurship": "/entrepreneurship",
   "ebrochure": "/ebrochure",
   "life-at-upitra": "/life-at-upitra",
@@ -69,10 +62,17 @@ export const EXTRA_PATHS: Record<string, string> = {
   "profil-tentang": "/profil",
   "profil-dna": "/profil?tab=dna",
   "pengumuman": "/profil?tab=pengumuman",
-  "profil-banner": "/profil"
+  "profil-banner": "/profil",
+  "fakultas-tautan": "/akademik"
 };
 
 export const EXTRA_DEFAULTS = {
+  "fakultas-tautan": {
+    "febUrl": "https://feb.upitra.ac.id",
+    "fshUrl": "https://fsh.upitra.ac.id",
+    "fstUrl": "https://fst.upitra.ac.id",
+    "fikUrl": "https://fik.upitra.ac.id"
+  },
   "profil-banner": {
     "image": "/images/gedung-upitra.jpg"
   },
@@ -1202,236 +1202,6 @@ export const EXTRA_DEFAULTS = {
       }
     ]
   },
-  "fakultas-feb": {
-    "image": "/images/akademik/fakultas-feb.jpg",
-    "prodiListFEB": [
-      {
-        "name": "S1 Manajemen",
-        "slug": "manajemen",
-        "degree": "Sarjana Manajemen (S.M.)",
-        "akreditasi": "BAIK SEKALI",
-        "desc": "Mempelajari manajemen operasional rantai pasok (Supply Chain Management), manajemen sumber daya manusia korporasi, strategi pemasaran digital, dan kepemimpinan bisnis adaptif.",
-        "prospek": [
-          "Corporate Management Trainee",
-          "Supply Chain Analyst",
-          "Human Capital Specialist",
-          "Business Development Manager"
-        ]
-      },
-      {
-        "name": "S1 Akuntansi",
-        "slug": "akuntansi",
-        "degree": "Sarjana Akuntansi (S.Ak.)",
-        "akreditasi": "BAIK SEKALI",
-        "desc": "Fokus pada akuntansi forensik, audit internal korporasi, perpajakan digital, dan analisis sistem informasi akuntansi berbasis ERP (SAP) berstandar IFRS/PSAK.",
-        "prospek": [
-          "Financial Auditor",
-          "Corporate Tax Consultant",
-          "Management Accountant",
-          "Financial Analyst"
-        ]
-      }
-    ],
-    "labFEB": [
-      {
-        "name": "Laboratorium Pasar Modal & Galeri Investasi BEI",
-        "desc": "Simulasi perdagangan efek real-time, analisis fundamental dan teknikal saham, serta edukasi pasar modal terintegrasi."
-      },
-      {
-        "name": "Tax Center UPITRA & Lab Perpajakan",
-        "desc": "Pusat pelatihan perpajakan Brevet A & B, aplikasi e-SPT, konsultasi pajak, dan riset kepatuhan wajib pajak."
-      },
-      {
-        "name": "Business Incubator & Entrepreneurship Hub",
-        "desc": "Wadah inkubasi bisnis rintisan mahasiswa dengan bimbingan mentor eksekutif bisnis dari Triputra Group."
-      }
-    ]
-  },
-  "fakultas-fst": {
-    "image": "/images/akademik/fakultas-fst.jpg",
-    "prodiListFST": [
-      {
-        "name": "S1 Informatika",
-        "slug": "informatika",
-        "degree": "Sarjana Komputer (S.Kom.)",
-        "akreditasi": "BAIK SEKALI",
-        "desc": "Fokus pada kecerdasan buatan (Artificial Intelligence), data science, machine learning, cyber security, dan komputasi awan berstandar industri modern.",
-        "prospek": [
-          "AI Engineer",
-          "Data Scientist",
-          "Cybersecurity Specialist",
-          "Fullstack Developer"
-        ]
-      },
-      {
-        "name": "S1 Sistem Informasi",
-        "slug": "sistem-informasi",
-        "degree": "Sarjana Komputer (S.Kom.)",
-        "akreditasi": "BAIK SEKALI",
-        "desc": "Mengintegrasikan teknologi informasi dengan strategi bisnis korporasi, implementasi ERP (SAP), UI/UX product design, dan tata kelola TI enterprise.",
-        "prospek": [
-          "IT Business Analyst",
-          "ERP Consultant",
-          "Product Manager",
-          "Database Administrator"
-        ]
-      },
-      {
-        "name": "S1 Rekayasa Perangkat Lunak",
-        "slug": "rekayasa-perangkat-lunak",
-        "degree": "Sarjana Komputer (S.Kom.)",
-        "akreditasi": "BAIK",
-        "desc": "Mendalami metodologi rekayasa software berskala enterprise, arsitektur microservices, mobile app development (Flutter/React Native), dan DevOps automation.",
-        "prospek": [
-          "Software Architect",
-          "DevOps Engineer",
-          "Mobile App Specialist",
-          "Quality Assurance Lead"
-        ]
-      }
-    ],
-    "labFST": [
-      {
-        "name": "Laboratorium Artificial Intelligence & Big Data",
-        "desc": "Dilengkapi workstation komputasi GPU tinggi untuk riset deep learning, computer vision, dan natural language processing."
-      },
-      {
-        "name": "Laboratorium Rekayasa Perangkat Lunak & Cloud",
-        "desc": "Infrastruktur server lokal dan cloud sandboxing untuk simulasi deployment skala enterprise, CI/CD, dan fullstack development."
-      },
-      {
-        "name": "Laboratorium Jaringan & Keamanan Siber",
-        "desc": "Fasilitas pelatihan penetration testing, konfigurasi router/switch enterprise, firewall, dan keamanan infrastruktur data."
-      }
-    ]
-  },
-  "fakultas-fsh": {
-    "image": "/images/akademik/fakultas-fsh.jpg",
-    "prodiListFSH": [
-      {
-        "name": "S1 Pariwisata",
-        "slug": "pariwisata",
-        "degree": "Sarjana Pariwisata (S.Par.)",
-        "akreditasi": "BAIK",
-        "desc": "Mempelajari manajemen destinasi pariwisata berkelanjutan, industri perhotelan (*hospitality management*), MICE (Meeting, Incentive, Convention, Exhibition), dan ecotourism.",
-        "prospek": [
-          "Hotel & Resort Manager",
-          "Tourism Destination Planner",
-          "MICE Event Director",
-          "Travel & Tour Consultant"
-        ]
-      },
-      {
-        "name": "S1 Bahasa Inggris",
-        "slug": "bahasa-inggris",
-        "degree": "Sarjana Sastra (S.S.)",
-        "akreditasi": "BAIK SEKALI",
-        "desc": "Menitikberatkan pada komunikasi bisnis global (*English for Professional Communication*), penerjemahan profesional (*Translation & Interpreting*), dan penulisan konten media digital internasional.",
-        "prospek": [
-          "Corporate Communications Specialist",
-          "Professional Translator / Interpreter",
-          "Content Strategist",
-          "Diplomatic & Public Relations Officer"
-        ]
-      },
-      {
-        "name": "S1 Hukum",
-        "slug": "hukum",
-        "degree": "Sarjana Hukum (S.H.)",
-        "akreditasi": "COMING SOON",
-        "desc": "Program studi ini akan segera dibuka.",
-        "prospek": []
-      },
-      {
-        "name": "S1 Ilmu Komunikasi",
-        "slug": "ilmu-komunikasi",
-        "degree": "Sarjana Ilmu Komunikasi (S.I.Kom.)",
-        "akreditasi": "COMING SOON",
-        "desc": "Program studi ini akan segera dibuka.",
-        "prospek": []
-      }
-    ],
-    "labFSH": [
-      {
-        "name": "Tourism & Hospitality Lab (Mini Hotel & Mockup Suite)",
-        "desc": "Fasilitas praktikum tata hidang (F&B Service), front office hotel bintang lima, housekeeping, dan tata kelola operasional hospitality."
-      },
-      {
-        "name": "Multimedia Language & Simultaneous Interpreting Lab",
-        "desc": "Laboratorium bahasa berbasis software canggih untuk pelatihan penerjemahan lisan simultan, tes TOEFL/IELTS, dan public speaking."
-      },
-      {
-        "name": "International Cultural & Creative Content Studio",
-        "desc": "Studio kreatif pembuatan konten media pariwisata digital, podcast komunikasi internasional, dan simulasi negosiasi bisnis multibudaya."
-      }
-    ]
-  },
-  "fakultas-fkes": {
-    "image": "/images/akademik/fakultas-fkes.jpg",
-    "prodiListFKes": [
-      {
-        "name": "S1 Keselamatan & Kesehatan Kerja (K3)",
-        "slug": "kesehatan-dan-keselamatan-kerja",
-        "degree": "Sarjana Keselamatan & Kesehatan Kerja (S.K3)",
-        "akreditasi": "BAIK SEKALI",
-        "desc": "Mempelajari manajemen risiko bahaya industri (*Hazard Identification & Risk Assessment*), higiene industri, ergonomi kerja, pencegahan kecelakaan kerja, dan audit SMK3/ISO 45001 di sektor manufaktur dan perkebunan.",
-        "prospek": [
-          "HSE Specialist / K3 Officer",
-          "Safety Auditor",
-          "Industrial Hygiene Consultant",
-          "Ergonomist Industri"
-        ]
-      },
-      {
-        "name": "S1 Fisioterapi",
-        "slug": "fisioterapi",
-        "degree": "Sarjana Fisioterapi (S.Ft)",
-        "akreditasi": "BAIK SEKALI",
-        "desc": "Fokus pada pemulihan dan rehabilitasi gerak fungsi tubuh manusia, penanganan cedera olahraga (*sports physiotherapy*), fisioterapi muskuloskeletal, neuromuskular, dan pediatri.",
-        "prospek": [
-          "Sports Physiotherapist",
-          "Clinical Physiotherapist RS",
-          "Rehabilitation Specialist",
-          "Wellness & Ergonomic Consultant"
-        ]
-      },
-      {
-        "name": "D3 Keperawatan",
-        "slug": "keperawatan",
-        "degree": "Ahli Madya Keperawatan (A.Md.Kep)",
-        "akreditasi": "BAIK SEKALI",
-        "desc": "Pendidikan vokasional intensif asuhan keperawatan profesional, gawat darurat (Basic Trauma Cardiac Life Support), keperawatan medikal bedah, dan etika keperawatan berhati belarasa.",
-        "prospek": [
-          "Perawat Rumah Sakit / Klinik",
-          "Industrial Occupational Health Nurse",
-          "Emergency Response Nurse",
-          "Perawat Home Care Mandiri"
-        ]
-      },
-      {
-        "name": "S1 Psikologi",
-        "slug": "psikologi",
-        "degree": "Sarjana Psikologi (S.Psi.)",
-        "akreditasi": "COMING SOON",
-        "desc": "Program studi ini akan segera dibuka.",
-        "prospek": []
-      }
-    ],
-    "labFKes": [
-      {
-        "name": "Laboratorium K3 & Higiene Industri",
-        "desc": "Dilengkapi instrumen pengukuran kebisingan (Sound Level Meter), pencahayaan (Lux Meter), debu/gas berbahaya (Dust Sampler), dan simulasi tanggap darurat APAR."
-      },
-      {
-        "name": "Klinik Praktikum Fisioterapi & Elektroterapi",
-        "desc": "Fasilitas modalitas terapi modern: Ultrasound therapy, TENS, gym rehabilitasi muskuloskeletal, dan peralatan analisis postur tubuh."
-      },
-      {
-        "name": "Mini Hospital & Laboratorium Keperawatan Medikal",
-        "desc": "Simulasi bangsal rawat inap terpadu, manikin resusitasi jantung paru (CPR), laboratorium keperawatan anak & maternitas, serta ruang tindakan steril."
-      }
-    ]
-  },
   "entrepreneurship": {
     "alumniStartups": [
       {
@@ -2092,6 +1862,28 @@ export const EXTRA_DEFAULTS = {
 };
 
 export const EXTRA_SPECS: Record<string, FieldSpec[]> = {
+  "fakultas-tautan": [
+    {
+      "key": "febUrl",
+      "label": "Alamat situs Fakultas Ekonomi & Bisnis",
+      "type": "text"
+    },
+    {
+      "key": "fshUrl",
+      "label": "Alamat situs Fakultas Sosial Humaniora",
+      "type": "text"
+    },
+    {
+      "key": "fstUrl",
+      "label": "Alamat situs Fakultas Sains & Teknologi",
+      "type": "text"
+    },
+    {
+      "key": "fikUrl",
+      "label": "Alamat situs Fakultas Ilmu Kesehatan",
+      "type": "text"
+    }
+  ],
   "profil-banner": [
     {
       "key": "image",
@@ -3043,258 +2835,6 @@ export const EXTRA_SPECS: Record<string, FieldSpec[]> = {
           "key": "lingkup",
           "label": "Lingkup",
           "type": "text"
-        }
-      ]
-    }
-  ],
-  "fakultas-feb": [
-    {
-      "key": "image",
-      "label": "Foto Banner (disarankan 1440 × 480 px)",
-      "type": "image"
-    },
-    {
-      "key": "prodiListFEB",
-      "label": "Program Studi FEB",
-      "type": "list",
-      "itemLabel": "Program Studi",
-      "fields": [
-        {
-          "key": "name",
-          "label": "Nama",
-          "type": "text"
-        },
-        {
-          "key": "slug",
-          "label": "Alamat Halaman Prodi (huruf kecil, contoh: manajemen)",
-          "type": "text"
-        },
-        {
-          "key": "degree",
-          "label": "Gelar Lulusan",
-          "type": "text"
-        },
-        {
-          "key": "akreditasi",
-          "label": "Akreditasi",
-          "type": "text"
-        },
-        {
-          "key": "desc",
-          "label": "Deskripsi",
-          "type": "textarea"
-        },
-        {
-          "key": "prospek",
-          "label": "Prospek (satu per baris)",
-          "type": "lines"
-        }
-      ]
-    },
-    {
-      "key": "labFEB",
-      "label": "Laboratorium FEB",
-      "type": "list",
-      "itemLabel": "Laboratorium",
-      "fields": [
-        {
-          "key": "name",
-          "label": "Nama",
-          "type": "text"
-        },
-        {
-          "key": "desc",
-          "label": "Deskripsi",
-          "type": "textarea"
-        }
-      ]
-    }
-  ],
-  "fakultas-fst": [
-    {
-      "key": "image",
-      "label": "Foto Banner (disarankan 1440 × 480 px)",
-      "type": "image"
-    },
-    {
-      "key": "prodiListFST",
-      "label": "Program Studi FST",
-      "type": "list",
-      "itemLabel": "Program Studi",
-      "fields": [
-        {
-          "key": "name",
-          "label": "Nama",
-          "type": "text"
-        },
-        {
-          "key": "slug",
-          "label": "Alamat Halaman Prodi (huruf kecil, contoh: manajemen)",
-          "type": "text"
-        },
-        {
-          "key": "degree",
-          "label": "Gelar Lulusan",
-          "type": "text"
-        },
-        {
-          "key": "akreditasi",
-          "label": "Akreditasi",
-          "type": "text"
-        },
-        {
-          "key": "desc",
-          "label": "Deskripsi",
-          "type": "textarea"
-        },
-        {
-          "key": "prospek",
-          "label": "Prospek (satu per baris)",
-          "type": "lines"
-        }
-      ]
-    },
-    {
-      "key": "labFST",
-      "label": "Laboratorium FST",
-      "type": "list",
-      "itemLabel": "Laboratorium",
-      "fields": [
-        {
-          "key": "name",
-          "label": "Nama",
-          "type": "text"
-        },
-        {
-          "key": "desc",
-          "label": "Deskripsi",
-          "type": "textarea"
-        }
-      ]
-    }
-  ],
-  "fakultas-fsh": [
-    {
-      "key": "image",
-      "label": "Foto Banner (disarankan 1440 × 480 px)",
-      "type": "image"
-    },
-    {
-      "key": "prodiListFSH",
-      "label": "Program Studi FSH",
-      "type": "list",
-      "itemLabel": "Program Studi",
-      "fields": [
-        {
-          "key": "name",
-          "label": "Nama",
-          "type": "text"
-        },
-        {
-          "key": "slug",
-          "label": "Alamat Halaman Prodi (huruf kecil, contoh: manajemen)",
-          "type": "text"
-        },
-        {
-          "key": "degree",
-          "label": "Gelar Lulusan",
-          "type": "text"
-        },
-        {
-          "key": "akreditasi",
-          "label": "Akreditasi",
-          "type": "text"
-        },
-        {
-          "key": "desc",
-          "label": "Deskripsi",
-          "type": "textarea"
-        },
-        {
-          "key": "prospek",
-          "label": "Prospek (satu per baris)",
-          "type": "lines"
-        }
-      ]
-    },
-    {
-      "key": "labFSH",
-      "label": "Laboratorium FSH",
-      "type": "list",
-      "itemLabel": "Laboratorium",
-      "fields": [
-        {
-          "key": "name",
-          "label": "Nama",
-          "type": "text"
-        },
-        {
-          "key": "desc",
-          "label": "Deskripsi",
-          "type": "textarea"
-        }
-      ]
-    }
-  ],
-  "fakultas-fkes": [
-    {
-      "key": "image",
-      "label": "Foto Banner (disarankan 1440 × 480 px)",
-      "type": "image"
-    },
-    {
-      "key": "prodiListFKes",
-      "label": "Program Studi FKes",
-      "type": "list",
-      "itemLabel": "Program Studi",
-      "fields": [
-        {
-          "key": "name",
-          "label": "Nama",
-          "type": "text"
-        },
-        {
-          "key": "slug",
-          "label": "Alamat Halaman Prodi (huruf kecil, contoh: manajemen)",
-          "type": "text"
-        },
-        {
-          "key": "degree",
-          "label": "Gelar Lulusan",
-          "type": "text"
-        },
-        {
-          "key": "akreditasi",
-          "label": "Akreditasi",
-          "type": "text"
-        },
-        {
-          "key": "desc",
-          "label": "Deskripsi",
-          "type": "textarea"
-        },
-        {
-          "key": "prospek",
-          "label": "Prospek (satu per baris)",
-          "type": "lines"
-        }
-      ]
-    },
-    {
-      "key": "labFKes",
-      "label": "Laboratorium FKes",
-      "type": "list",
-      "itemLabel": "Laboratorium",
-      "fields": [
-        {
-          "key": "name",
-          "label": "Nama",
-          "type": "text"
-        },
-        {
-          "key": "desc",
-          "label": "Deskripsi",
-          "type": "textarea"
         }
       ]
     }

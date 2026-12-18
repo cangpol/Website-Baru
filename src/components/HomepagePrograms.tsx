@@ -300,10 +300,10 @@ export default async function HomepagePrograms() {
                     {/* Bottom Action */}
                     <div className="px-6 pb-6 pt-2">
                       <Link
-                        href={`/${program.slug}`}
+                        href="/akademik"
                         className="w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-slate-100 hover:bg-[#006bbd] text-slate-800 hover:text-white font-bold text-xs sm:text-sm transition-all duration-200"
                       >
-                        <span>Lihat Detail Program</span>
+                        <span>Lihat di Halaman Akademik</span>
                         <ArrowRight className="w-4 h-4" />
                       </Link>
                     </div>

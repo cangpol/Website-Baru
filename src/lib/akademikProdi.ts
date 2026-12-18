@@ -12,8 +12,8 @@ export const COMING_SOON = "Coming Soon";
 
 export interface ProdiCard {
   key: string;
-  /** null: belum dibuka, kartu tidak bisa diklik. */
-  href: string | null;
+  /** Belum dibuka: kartu diberi tanda Coming Soon. */
+  soon: boolean;
   title: string;
   image: string;
   tags: string[];
@@ -31,8 +31,7 @@ export function buildProdiCards(programs: DbProgram[], images: Record<string, st
     .sort((a, b) => rank(a.s) - rank(b.s))
     .map(({ p, s }) => ({
       key: p.slug,
-      // Prodi tanpa halaman rancangan khusus memakai halaman sederhana berisi data admin.
-      href: p.accreditation === COMING_SOON ? null : `/${s?.slug ?? p.slug}`,
+      soon: p.accreditation === COMING_SOON,
       title: levelName(p),
       image: p.coverImage || (s && images[s.slug]) || "/images/ar-vr.jpg",
       tags: s ? s.careerPaths.slice(0, 4).map((c) => shortRole(c.role)) : [],

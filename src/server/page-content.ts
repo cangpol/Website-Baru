@@ -9,7 +9,7 @@ import { PAGE_CONTENT_KEYS, PAGE_PATHS, CONTENT_DEFAULTS, type PageContentKey } 
 import { ADMIN_PAGE_RULES, SUPERADMIN_ONLY_MODULE, SUPERADMIN_ROLE } from "@/lib/adminFeatures";
 import { youtubeId } from "@/lib/youtube";
 
-const URL_KEYS = new Set(["image", "logo", "url", "sideImage"]);
+const URL_KEYS = new Set(["image", "logo", "url", "sideImage", "febUrl", "fshUrl", "fstUrl", "fikUrl"]);
 
 function isSafeUrl(value: string) {
   if (value === "") return true;

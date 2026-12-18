@@ -276,31 +276,6 @@ export async function softDeleteProgramAction(id: string) {
   }
 }
 
-// Data program dari database untuk menimpa isi halaman prodi publik (sinkron dengan /admin/prodi).
-// Hanya kolom yang terisi yang dikembalikan; sisanya memakai konten bawaan halaman.
-export async function getPublicProgramOverride(slugs: string[]) {
-  try {
-    // Alamat di database bisa berupa alias halaman publik (contoh: manajemen-bisnis untuk /manajemen).
-    const p = await prisma.program.findFirst({ where: { slug: { in: slugs }, deletedAt: null } });
-    if (!p) return null;
-    // Data beralamat alias yang belum pernah disimpan admin (versi 1) adalah data awal;
-    // halaman publik tetap memakai teks bawaannya sampai admin benar-benar mengubahnya.
-    if (p.slug !== slugs[0] && p.version <= 1) return null;
-    const text = (v: string | null | undefined) => (v && v.trim() ? v.trim() : undefined);
-    return {
-      name: text(p.name),
-      degreeTitle: text(p.degreeTitle),
-      accreditation: text(p.accreditation),
-      campusLocation: text(p.campusLocation),
-      heroImage: text(p.coverImage),
-      tagline: text(p.shortDesc),
-      overview: text(p.fullDesc)?.split(String.fromCharCode(10)).map((x) => x.trim()).filter(Boolean),
-    };
-  } catch {
-    return null;
-  }
-}
-
 const facultyInputSchema = z.object({
   name: z.string().trim().min(3, "Nama fakultas minimal 3 karakter.").max(150),
   description: z.string().trim().max(2000, "Deskripsi maksimal 2.000 karakter."),

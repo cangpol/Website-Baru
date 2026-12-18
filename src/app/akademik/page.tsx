@@ -2,7 +2,6 @@
 
 import { useEffect, useMemo, useState } from "react";
 import Image from "next/image";
-import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import FloatingWhatsApp from "@/components/FloatingWhatsApp";
@@ -10,6 +9,7 @@ import AkademikCalendar from "@/components/AkademikCalendar";
 import { prodiList } from "@/lib/prodiData";
 import { buildProdiCards, levelName, type DbProgram } from "@/lib/akademikProdi";
 import { BANNER_SUBTITLE, BANNER_TITLE } from "@/lib/bannerText";
+import { usePageContent } from "@/lib/usePageContent";
 
 interface AkademikBanner {
   title: string;
@@ -28,7 +28,6 @@ interface FakultasItem {
   id: string;
   code: string;
   name: string;
-  slug: string;
   cover: string;
   prodiTags: string[];
   desc: string;
@@ -40,7 +39,6 @@ const fakultasData: FakultasItem[] = [
     id: "feb",
     code: "FEB",
     name: "Fakultas Ekonomi dan Bisnis",
-    slug: "/feb",
     cover: "/images/akademik/fakultas-feb.jpg",
     prodiTags: ["S1 Manajemen", "S1 Akuntansi"],
     desc: "Mencetak profesional bisnis, akuntan korporasi, dan entrepreneur tangguh berkarakter Triputra DNA yang adaptif di era transformasi ekonomi digital.",
@@ -49,7 +47,6 @@ const fakultasData: FakultasItem[] = [
     id: "fsh",
     code: "FSH",
     name: "Fakultas Sosial dan Humaniora",
-    slug: "/fsh",
     cover: "/images/akademik/fakultas-fsh.jpg",
     prodiTags: ["S1 Pariwisata", "S1 Bahasa Inggris"],
     desc: "Mengembangkan kepemimpinan humanis, kompetensi komunikasi internasional, dan keahlian manajemen hospitaliti & pariwisata berkelanjutan.",
@@ -58,16 +55,14 @@ const fakultasData: FakultasItem[] = [
     id: "fst",
     code: "FST",
     name: "Fakultas Sains dan Teknologi",
-    slug: "/fst",
     cover: "/images/akademik/fakultas-fst.jpg",
     prodiTags: ["S1 Informatika", "S1 Sistem Informasi", "S1 Rekayasa Perangkat Lunak"],
     desc: "Membekali mahasiswa dengan keahlian kecerdasan buatan, rekayasa perangkat lunak skala industri, analitika data, dan komputasi modern.",
   },
   {
     id: "fkes",
-    code: "FKes",
-    name: "Fakultas Kesehatan",
-    slug: "/fkes",
+    code: "FIK",
+    name: "Fakultas Ilmu Kesehatan",
     cover: "/images/akademik/fakultas-fkes.jpg",
     prodiTags: [
       "S1 Fisioterapi",
@@ -112,16 +107,11 @@ const fallbackPrograms: DbProgram[] = prodiOrder
   .filter((p): p is NonNullable<typeof p> => Boolean(p))
   .map((p) => ({ name: p.name.replace(/^(S1|D3) /, ""), slug: p.slug, degreeLevel: p.name.startsWith("D3") ? "DIPLOMA" : "BACHELOR", coverImage: null }));
 
-function Card({ href, className, children }: { href: string | null; className: string; children: React.ReactNode }) {
-  return href ? (
-    <Link href={href} className={`${className} transition-transform hover:-translate-y-1`}>{children}</Link>
-  ) : (
-    <div className={className}>{children}</div>
-  );
-}
-
 export default function AkademikOverviewPage() {
   const [banner, setBanner] = useState<AkademikBanner>(defaultBanner);
+  // Alamat situs tiap fakultas diatur di admin (Fakultas > Alamat Situs Fakultas).
+  const { content: links } = usePageContent("fakultas-tautan");
+  const siteOf = (id: string) => ({ feb: links.febUrl, fsh: links.fshUrl, fst: links.fstUrl, fkes: links.fikUrl })[id as "feb"] || "#";
   const [faculties, setFaculties] = useState<FakultasItem[]>(fakultasData);
 
   const [dbPrograms, setDbPrograms] = useState<DbProgram[]>(fallbackPrograms);
@@ -148,8 +138,8 @@ export default function AkademikOverviewPage() {
           setDbPrograms(json.data.flatMap((d: { programs?: DbProgram[] }) => d.programs ?? []));
           setFaculties((prev) =>
             prev.map((f) => {
-              // Fakultas Kesehatan berkode FH di database.
-              const dbCode = f.code === "FKes" ? "FH" : f.code;
+              // Fakultas Ilmu Kesehatan berkode FH di database.
+              const dbCode = f.code === "FIK" ? "FH" : f.code;
               const match = json.data.find((d: { code?: string }) => d.code?.toUpperCase() === dbCode.toUpperCase());
               if (!match) return f;
               return {
@@ -234,9 +224,14 @@ export default function AkademikOverviewPage() {
                     </div>
                     <p className="text-[11px] leading-relaxed text-slate-600 sm:text-xs">{f.desc}</p>
                     <div className="mt-auto flex justify-end pt-1">
-                      <Link href={f.slug} className="text-[11px] font-bold text-[#006bbd] hover:underline">
+                      <a
+                        href={siteOf(f.id)}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-[11px] font-bold text-[#006bbd] hover:underline"
+                      >
                         Selengkapnya ›
-                      </Link>
+                      </a>
                     </div>
                   </div>
                 </article>
@@ -257,9 +252,8 @@ export default function AkademikOverviewPage() {
 
             <div className="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
               {programs.map((p) => (
-                <Card
+                <div
                   key={p.key}
-                  href={p.href}
                   className="group flex flex-col overflow-hidden rounded-xl bg-white shadow-[0_3px_10px_rgba(0,107,189,0.18)] ring-1 ring-blue-50"
                 >
                   <div className="relative aspect-[16/10] w-full overflow-hidden bg-slate-100">
@@ -274,10 +268,10 @@ export default function AkademikOverviewPage() {
                   <div className="flex flex-1 flex-col gap-2.5 p-4">
                     <h3 className="text-lg font-extrabold leading-tight text-slate-900">
                       {p.title}
-                      {!p.href && (
+                      {p.soon && (
                         <span className="mt-1 block w-fit rounded-full bg-amber-100 px-2.5 py-0.5 text-[11px] font-bold text-amber-800">Coming Soon</span>
                       )}
-                      {p.href === "/keperawatan" && (
+                      {p.key === "keperawatan" && (
                         <span className="block text-sm font-bold italic text-slate-700">(Managed by TEN)</span>
                       )}
                     </h3>
@@ -292,7 +286,7 @@ export default function AkademikOverviewPage() {
                       ))}
                     </div>
                   </div>
-                </Card>
+                </div>
               ))}
             </div>
           </div>

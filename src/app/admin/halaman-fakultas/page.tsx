@@ -86,13 +86,8 @@ export default function AdminHalamanFakultasPage() {
   return (
     <ContentArea
       title="Fakultas"
-      intro="Kelola data fakultas dan isi halaman tiap fakultas."
-      sections={[
-        { key: "fakultas-feb", title: "Halaman Fakultas Ekonomi & Bisnis", desc: "Isi halaman /feb" },
-        { key: "fakultas-fsh", title: "Halaman Fakultas Sosial Humaniora", desc: "Isi halaman /fsh" },
-        { key: "fakultas-fst", title: "Halaman Fakultas Sains & Teknologi", desc: "Isi halaman /fst" },
-        { key: "fakultas-fkes", title: "Halaman Fakultas Kesehatan", desc: "Isi halaman /fkes" },
-      ]}
+      intro="Kelola data fakultas yang tampil di halaman Akademik dan alamat situs tiap fakultas."
+      sections={[{ key: "fakultas-tautan", title: "Alamat Situs Fakultas", desc: "Tujuan saat kartu fakultas di halaman Akademik diklik" }]}
     >
       <FacultyData />
     </ContentArea>

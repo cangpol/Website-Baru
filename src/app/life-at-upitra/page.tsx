@@ -219,7 +219,7 @@ export default async function LifeAtUpitraPage() {
                 Daftar Mahasiswa Baru
               </a>
               <Link 
-                href="/programs"
+                href="/akademik"
                 className="px-6 py-3.5 rounded-full bg-blue-900/60 hover:bg-blue-900/80 border border-white/20 text-white font-bold text-xs backdrop-blur-sm transition-all"
               >
                 Lihat 10 Program Studi
