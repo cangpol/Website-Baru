@@ -8,7 +8,7 @@ import FloatingWhatsApp from "@/components/FloatingWhatsApp";
 import AkademikCalendar from "@/components/AkademikCalendar";
 import { prodiList } from "@/lib/prodiData";
 import { buildProdiCards, levelName, type DbProgram } from "@/lib/akademikProdi";
-import { BANNER_SUBTITLE, BANNER_TITLE } from "@/lib/bannerText";
+import { BANNER_SUBTITLE, BANNER_TITLE, BANNER_SHADE } from "@/lib/bannerText";
 import { usePageContent } from "@/lib/usePageContent";
 import { usePagePreload } from "@/lib/pagePreload";
 
@@ -189,7 +189,7 @@ export default function AkademikOverviewPage() {
           />
           {/* Foto sudah memiliki tint biru di sisi kiri; overlay tipis hanya menjaga keterbacaan teks */}
           <div className="absolute inset-0 -z-10 bg-gradient-to-r from-[#1f4f94]/30 via-[#1f4f94]/10 to-transparent" />
-          <div className="absolute inset-0 -z-10 bg-gradient-to-t from-black/35 via-black/10 to-transparent" />
+          <div className={BANNER_SHADE} />
 
           <div className="mx-auto flex min-h-[320px] w-full max-w-[1440px] flex-col justify-end px-4 pb-10 pt-24 sm:min-h-[400px] sm:px-12 lg:min-h-[485px] lg:px-[120px] lg:pb-20">
             <h1 className={`${BANNER_TITLE} max-w-4xl whitespace-pre-line text-white [text-shadow:0_2px_10px_rgba(0,0,0,0.35)]`}>

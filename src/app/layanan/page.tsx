@@ -8,7 +8,7 @@ import Image from "next/image";
 import { MessageCircle, ExternalLink } from "lucide-react";
 import { usePageContent } from "@/lib/usePageContent";
 import LayananExtras from "@/components/LayananExtras";
-import { BANNER_SUBTITLE, BANNER_TITLE } from "@/lib/bannerText";
+import { BANNER_SUBTITLE, BANNER_TITLE, BANNER_SHADE } from "@/lib/bannerText";
 
 // ── SVG brand icons ──
 function InstagramIcon({ className = "w-5 h-5" }: { className?: string }) {
@@ -124,6 +124,7 @@ export default function LayananIndexPage() {
         {/* Banner 1440x480 */}
         <section className="relative isolate h-[320px] w-full overflow-hidden bg-[#006bbd] sm:h-[400px] lg:h-[480px]" aria-label="Portal & Ekosistem Kampus">
           <Image src={banner.imageUrl} alt="" fill priority sizes="100vw" className="-z-20 object-cover object-center" />
+          <div className={BANNER_SHADE} />
           <div className={`${pad} flex h-full flex-col justify-end pb-10 lg:pb-20`}>
             <h1 className={`${BANNER_TITLE} max-w-3xl whitespace-pre-line text-white [text-shadow:0_2px_8px_rgba(0,0,0,0.3)]`}>
               {banner.title}

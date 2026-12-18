@@ -7,7 +7,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
 import { usePageContent } from "@/lib/usePageContent";
-import { BANNER_SUBTITLE, BANNER_TITLE } from "@/lib/bannerText";
+import { BANNER_SUBTITLE, BANNER_TITLE, BANNER_SHADE } from "@/lib/bannerText";
 
 const pad = "mx-auto w-full max-w-[1440px] px-4 sm:px-12 lg:px-[120px]";
 
@@ -22,6 +22,7 @@ export default function KerjasamaIndexPage() {
         {/* Banner 1440x480 */}
         <section className="relative isolate h-[320px] w-full overflow-hidden bg-[#006bbd] sm:h-[400px] lg:h-[480px]" aria-label="Kerjasama">
           <Image src={banner.imageUrl} alt="" fill priority sizes="100vw" className="-z-20 object-cover object-center" />
+          <div className={BANNER_SHADE} />
           <div className={`${pad} flex h-full flex-col justify-end pb-10 lg:pb-20`}>
             <h1 className={`${BANNER_TITLE} max-w-3xl whitespace-pre-line text-white [text-shadow:0_2px_8px_rgba(0,0,0,0.3)]`}>
               {banner.title}

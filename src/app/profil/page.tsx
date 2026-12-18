@@ -8,7 +8,7 @@ import ProfilTabs from "@/components/profil/ProfilTabs";
 import { isProfilTabKey } from "@/lib/profilTabs";
 import { getPageContentMerged } from "@/server/page-content";
 import PagePreload from "@/server/page-preload";
-import { BANNER_SUBTITLE, BANNER_TITLE } from "@/lib/bannerText";
+import { BANNER_SUBTITLE, BANNER_TITLE, BANNER_SHADE } from "@/lib/bannerText";
 
 export const metadata: Metadata = {
   title: "Profil Kampus UPITRA - Universitas Pignatelli Triputra",
@@ -45,6 +45,8 @@ export default async function ProfilPage({
             sizes="100vw"
             className="-z-20 object-cover object-center"
           />
+
+          <div className={BANNER_SHADE} />
 
           <div className="mx-auto flex min-h-[300px] w-full max-w-[1440px] flex-col justify-end px-4 pb-10 pt-24 sm:min-h-[380px] sm:px-12 lg:h-[480px] lg:min-h-[480px] lg:px-[120px] lg:pb-20">
             <h1 className={`${BANNER_TITLE} max-w-3xl text-white [text-shadow:0_2px_8px_rgba(0,0,0,0.3)]`}>
