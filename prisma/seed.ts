@@ -153,10 +153,10 @@ async function main() {
       ],
     },
     {
-      name: "Fakultas Kesehatan",
+      name: "Fakultas Ilmu Kesehatan",
       code: "FH",
       slug: "health",
-      description: "Fakultas Kesehatan UPITRA berfokus pada pendidikan tenaga kesehatan profesional, keselamatan kerja korporat, fisioterapi klinis, dan keperawatan vokasi dengan dukungan jejaring rumah sakit dan layanan kesehatan Triputra Group.",
+      description: "Fakultas Ilmu Kesehatan UPITRA berfokus pada pendidikan tenaga kesehatan profesional, keselamatan kerja korporat, fisioterapi klinis, dan keperawatan vokasi dengan dukungan jejaring rumah sakit dan layanan kesehatan Triputra Group.",
       programs: [
         { name: "Psikologi", slug: "psikologi", degreeLevel: DegreeLevel.BACHELOR, degreeTitle: "S.Psi.", accreditation: "Coming Soon", campusLocation: "Surakarta", shortDesc: null, fullDesc: null, careerProspect: null, tuitionFeeEst: null, featured: false, coverImage: null },
         {

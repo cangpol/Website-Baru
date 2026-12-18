@@ -58,7 +58,7 @@ const faculties: FacultyItem[] = [
   },
   {
     id: "fkes",
-    name: "Fakultas Kesehatan",
+    name: "Fakultas Ilmu Kesehatan",
     code: "FKes",
     degreeLevel: "Sarjana (S1) & Diploma (D3)",
     desc: "Mempersiapkan tenaga kesehatan profesional, ahli keselamatan industri (K3), fisioterapis, dan perawat berstandar rumah sakit nasional.",

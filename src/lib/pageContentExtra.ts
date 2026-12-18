@@ -231,10 +231,10 @@ export const EXTRA_DEFAULTS = {
         "link": "/fsh"
       },
       {
-        "fakultas": "Fakultas Kesehatan",
+        "fakultas": "Fakultas Ilmu Kesehatan",
         "fakultasShort": "FKes",
         "nama": "Dr. Budi Santoso, S.K.M., M.Kes.",
-        "jabatan": "Dekan Fakultas Kesehatan",
+        "jabatan": "Dekan Fakultas Ilmu Kesehatan",
         "foto": "/images/dosen/1778135697_69fc329171b37.jpg",
         "pendidikan": "S1 Kesehatan Masyarakat, S2 Kesehatan Kerja (K3), S3 Ilmu Kesehatan Masyarakat",
         "keahlian": [
@@ -333,7 +333,7 @@ export const EXTRA_DEFAULTS = {
       {
         "kegiatan": "Lomba Inovasi K3 & Ergonomi Industri Manufaktur 2026",
         "raihan": "Juara 1 Kategori Riset Terapan",
-        "tim": "Mahasiswa S1 K3 (Fakultas Kesehatan)",
+        "tim": "Mahasiswa S1 K3 (Fakultas Ilmu Kesehatan)",
         "penyelenggara": "Dewan Keselamatan dan Kesehatan Kerja Nasional (DK3N)",
         "deskripsi": "Rancang bangun aplikasi mobile audit risiko ergonomis berbasis Computer Vision untuk pekerja manufaktur komponen otomotif."
       },
@@ -859,7 +859,7 @@ export const EXTRA_DEFAULTS = {
       {
         "kategori": "Rumah Sakit & Lembaga Layanan Kesehatan",
         "badge": "Klinik & Rumah Sakit",
-        "desc": "Fasilitas praktik klinik mahasiswa Fakultas Kesehatan (K3, Fisioterapi, Keperawatan) dan riset kesehatan kerja.",
+        "desc": "Fasilitas praktik klinik mahasiswa Fakultas Ilmu Kesehatan (K3, Fisioterapi, Keperawatan) dan riset kesehatan kerja.",
         "mitraList": [
           {
             "nama": "RS Kasih Ibu Surakarta",
@@ -1112,7 +1112,7 @@ export const EXTRA_DEFAULTS = {
       {
         "bidang": "Keselamatan Kerja (K3) & Ergonomi Industri",
         "fokus": "Mitigasi risiko bahaya di perkebunan dan pabrik otomotif, pencegahan musculoskeletal disorders pada pekerja, dan inovasi intervensi fisioterapi.",
-        "fakultas": "Fakultas Kesehatan (FKes)"
+        "fakultas": "Fakultas Ilmu Kesehatan (FIK)"
       },
       {
         "bidang": "Komunikasi Lintas Budaya & Ekowisata Berkelanjutan",
@@ -1329,7 +1329,7 @@ export const EXTRA_DEFAULTS = {
         "id": "fh-k3",
         "title": "E-Brosur S1 Keselamatan & Kesehatan Kerja (K3)",
         "faculty": "fh",
-        "facultyName": "Fakultas Kesehatan",
+        "facultyName": "Fakultas Ilmu Kesehatan",
         "degree": "S1",
         "degreeTitle": "S.Tr.Kes.",
         "fileSize": "18.5 MB",
@@ -1347,7 +1347,7 @@ export const EXTRA_DEFAULTS = {
         "id": "fh-fis",
         "title": "E-Brosur S1 Fisioterapi (Physiotherapy)",
         "faculty": "fh",
-        "facultyName": "Fakultas Kesehatan",
+        "facultyName": "Fakultas Ilmu Kesehatan",
         "degree": "S1",
         "degreeTitle": "S.Ft.",
         "fileSize": "19.1 MB",
@@ -1365,7 +1365,7 @@ export const EXTRA_DEFAULTS = {
         "id": "fh-kep",
         "title": "E-Brosur D3 Keperawatan (Nursing)",
         "faculty": "fh",
-        "facultyName": "Fakultas Kesehatan",
+        "facultyName": "Fakultas Ilmu Kesehatan",
         "degree": "D3",
         "degreeTitle": "A.Md.Kep.",
         "fileSize": "15.4 MB",
@@ -2804,7 +2804,7 @@ export const EXTRA_SPECS: Record<string, FieldSpec[]> = {
           "key": "faculty",
           "label": "Kelompok Fakultas",
           "type": "select",
-          "options": [{"value":"all_pmb","label":"Panduan PMB Umum"},{"value":"fst","label":"Fakultas Sains & Teknologi"},{"value":"feb","label":"Fakultas Ekonomi & Bisnis"},{"value":"fsh","label":"Fakultas Sosial Humaniora"},{"value":"fh","label":"Fakultas Kesehatan"}]
+          "options": [{"value":"all_pmb","label":"Panduan PMB Umum"},{"value":"fst","label":"Fakultas Sains & Teknologi"},{"value":"feb","label":"Fakultas Ekonomi & Bisnis"},{"value":"fsh","label":"Fakultas Sosial Humaniora"},{"value":"fh","label":"Fakultas Ilmu Kesehatan"}]
         },
         {
           "key": "facultyName",

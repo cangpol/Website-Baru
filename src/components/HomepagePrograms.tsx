@@ -124,7 +124,7 @@ const fallbackFaculties: FacultyWithPrograms[] = [
   },
   {
     id: "fkes",
-    name: "Fakultas Kesehatan",
+    name: "Fakultas Ilmu Kesehatan",
     code: "FKes",
     slug: "kesehatan",
     description: "Menyiapkan tenaga kesehatan berdedikasi tinggi, praktisi keselamatan kerja industri (K3), dan rehabilitasi fisik holistik.",

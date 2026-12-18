@@ -235,7 +235,7 @@ export default function AdminDownloadCenterPage() {
             <option value="Fakultas Sains & Teknologi">Fakultas Sains & Teknologi</option>
             <option value="Fakultas Ekonomi & Bisnis">Fakultas Ekonomi & Bisnis</option>
             <option value="Fakultas Sosial Humaniora">Fakultas Sosial Humaniora</option>
-            <option value="Fakultas Kesehatan">Fakultas Kesehatan</option>
+            <option value="Fakultas Kesehatan">Fakultas Ilmu Kesehatan</option>
             <option value="Panduan Akademik">Panduan Akademik</option>
           </select>
         </div>
@@ -385,7 +385,7 @@ export default function AdminDownloadCenterPage() {
                     <option value="Fakultas Sains & Teknologi">Fakultas Sains & Teknologi</option>
                     <option value="Fakultas Ekonomi & Bisnis">Fakultas Ekonomi & Bisnis</option>
                     <option value="Fakultas Sosial Humaniora">Fakultas Sosial Humaniora</option>
-                    <option value="Fakultas Kesehatan">Fakultas Kesehatan</option>
+                    <option value="Fakultas Kesehatan">Fakultas Ilmu Kesehatan</option>
                     <option value="Panduan Akademik">Panduan Akademik</option>
                   </select>
                 </div>

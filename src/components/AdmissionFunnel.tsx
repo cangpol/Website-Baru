@@ -176,7 +176,7 @@ export default function AdmissionFunnel({ programs = [] }: { programs?: ProgramO
                     <option value="pariwisata">Pariwisata (S1)</option>
                     <option value="bahasa-inggris">Bahasa Inggris (S1)</option>
                   </optgroup>
-                  <optgroup label="Fakultas Kesehatan">
+                  <optgroup label="Fakultas Ilmu Kesehatan">
                     <option value="kesehatan-dan-keselamatan-kerja">Kesehatan & Keselamatan Kerja (S1)</option>
                     <option value="fisioterapi">Fisioterapi (S1)</option>
                     <option value="keperawatan">Keperawatan (D3)</option>

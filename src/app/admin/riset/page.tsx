@@ -1119,7 +1119,7 @@ export default function AdminRisetPage() {
                     <option value="Fakultas Sains & Teknologi">Fakultas Sains &amp; Teknologi</option>
                     <option value="Fakultas Ekonomi & Bisnis">Fakultas Ekonomi &amp; Bisnis</option>
                     <option value="Fakultas Sosial Humaniora">Fakultas Sosial Humaniora</option>
-                    <option value="Fakultas Kesehatan">Fakultas Kesehatan</option>
+                    <option value="Fakultas Kesehatan">Fakultas Ilmu Kesehatan</option>
                   </select>
                 </div>
               </div>

@@ -1371,7 +1371,7 @@ export const prodiList: ProdiData[] = [
     accreditation: "Baik Sekali",
     accreditationBody: "LAM-PTKes",
     faculty: {
-      name: "Fakultas Kesehatan",
+      name: "Fakultas Ilmu Kesehatan",
       code: "FH",
       slug: "fh",
     },
@@ -1553,7 +1553,7 @@ export const prodiList: ProdiData[] = [
     accreditation: "Baik Sekali",
     accreditationBody: "LAM-PTKes",
     faculty: {
-      name: "Fakultas Kesehatan",
+      name: "Fakultas Ilmu Kesehatan",
       code: "FH",
       slug: "fh",
     },
@@ -1735,7 +1735,7 @@ export const prodiList: ProdiData[] = [
     accreditation: "Baik Sekali",
     accreditationBody: "LAM-PTKes",
     faculty: {
-      name: "Fakultas Kesehatan",
+      name: "Fakultas Ilmu Kesehatan",
       code: "FH",
       slug: "fh",
     },
