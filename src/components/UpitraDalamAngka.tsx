@@ -1,9 +1,44 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import Image from "next/image";
-import { motion } from "framer-motion";
+import { motion, animate, useInView, useReducedMotion } from "framer-motion";
 import { HomepageStats, defaultHomepageStats } from "@/lib/homepageData";
+
+// Angka naik dari 0 saat kartu terlihat. Nilai dari admin seperti "600+", "85%", "1200+";
+// nilai yang bukan angka murni (mis. "1.200") ditampilkan apa adanya.
+function CountUp({ value }: { value: string }) {
+  const match = /^(\D*)(\d+)(\D*)$/.exec(value.trim());
+  const target = match ? Number(match[2]) : 0;
+  const animated = match !== null;
+  const reduceMotion = useReducedMotion();
+  const ref = useRef<HTMLSpanElement>(null);
+  const inView = useInView(ref, { once: true });
+  const [n, setN] = useState(0);
+
+  useEffect(() => {
+    if (!animated || !inView) return;
+    if (reduceMotion) {
+      setN(target);
+      return;
+    }
+    const controls = animate(0, target, {
+      duration: 1.6,
+      ease: "easeOut",
+      onUpdate: (v) => setN(Math.round(v)),
+    });
+    return () => controls.stop();
+  }, [inView, target, reduceMotion, animated]);
+
+  if (!match) return <span>{value}</span>;
+  return (
+    <span ref={ref}>
+      {match[1]}
+      {n}
+      {match[3]}
+    </span>
+  );
+}
 
 export default function UpitraDalamAngka({ initialData }: { initialData?: HomepageStats }) {
   const [statsData, setStatsData] = useState<HomepageStats>(initialData || defaultHomepageStats);
@@ -51,7 +86,7 @@ export default function UpitraDalamAngka({ initialData }: { initialData?: Homepa
                   className="flex min-h-[112px] min-w-0 flex-col items-center justify-center rounded-xl bg-white p-3 text-center shadow-[0_2px_6px_rgba(15,23,42,0.18)] transition-all duration-300 hover:-translate-y-0.5 lg:min-h-[132px]"
                 >
                   <span className="mb-2 text-3xl font-extrabold leading-none tracking-tight text-[#222] lg:text-[34px]">
-                    {item.value}
+                    <CountUp value={item.value} />
                   </span>
                   <span className="text-[11px] font-bold leading-tight text-[#006bbd] sm:text-xs lg:text-[13px]">
                     {item.label}
