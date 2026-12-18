@@ -61,7 +61,7 @@ export default function HeroSlider({ initialData }: { initialData?: HomepageHero
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.2, ease: "easeOut" }}
-              className="text-xs sm:text-[clamp(11px,1.05vw,14px)] text-white leading-[1.4] font-medium max-w-[min(34vw,420px)] drop-shadow-[0_1px_4px_rgba(0,0,0,0.25)]"
+              className="text-xs sm:text-[clamp(11px,1.05vw,14px)] text-white leading-[1.4] font-medium max-w-xs sm:max-w-[min(34vw,420px)] drop-shadow-[0_1px_4px_rgba(0,0,0,0.25)]"
             >
               {hero.subtitle}
             </motion.p>

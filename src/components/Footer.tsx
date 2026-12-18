@@ -60,7 +60,7 @@ export default function Footer() {
     <footer className="bg-[#2f69b9] text-white font-sans">
       <div className="max-w-[1440px] mx-auto px-[clamp(20px,8.8vw,120px)] pt-14 pb-10">
         {/* Logo + social */}
-        <div className="flex items-center justify-between gap-4 pb-9 border-b border-[#7fb8e6]">
+        <div className="flex flex-wrap items-center justify-between gap-4 pb-9 border-b border-[#7fb8e6]">
           <Link href="/" className="inline-flex items-center gap-4" aria-label="UPITRA Beranda">
             {/* shortcut: logo is the colour version on a white tile; swap in a white-line logo asset if one exists */}
             <span className="w-[78px] h-[78px] rounded-xl bg-white p-1.5 flex shrink-0">
