@@ -13,7 +13,6 @@ export default function AdminKemahasiswaanPage() {
         { key: "tugas-dan-fungsi", title: "Tugas dan Fungsi", desc: "Subhalaman Tugas dan Fungsi" },
         { key: "program-pengembangan", title: "Program Pengembangan", desc: "Subhalaman Program Pengembangan" },
         { key: "organisasi-mahasiswa", title: "Organisasi Mahasiswa & UKM", desc: "Subhalaman Organisasi Mahasiswa" },
-        { key: "prestasi-mahasiswa", title: "Prestasi Mahasiswa", desc: "Subhalaman Prestasi Mahasiswa" },
         { key: "galeri-kegiatan", title: "Galeri Kegiatan", desc: "Subhalaman Galeri Kegiatan" },
         { key: "kalender-akademik", title: "Jadwal Kalender Akademik", desc: "Tabel jadwal di subhalaman Kalender Akademik" },
       ]}

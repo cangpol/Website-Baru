@@ -82,6 +82,7 @@ const nextConfig: NextConfig = {
       { source: "/kesehatan-dan-keselamatan-kerja", destination: "/akademik", permanent: false },
       { source: "/fisioterapi", destination: "/akademik", permanent: false },
       { source: "/keperawatan", destination: "/akademik", permanent: false },
+      { source: "/kemahasiswaan/prestasi-mahasiswa", destination: "/kemahasiswaan", permanent: false },
       // Menu Profil kini berjalan di dalam /profil (tab), halaman lama dialihkan.
       { source: "/profil/tentang-upitra", destination: "/profil", permanent: true },
       { source: "/profil/visi-misi-tujuan", destination: "/profil?tab=visi-misi", permanent: true },

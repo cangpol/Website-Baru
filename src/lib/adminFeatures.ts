@@ -99,7 +99,6 @@ export const ADMIN_PAGE_RULES: Record<string, { module: string; fields?: string[
   "tugas-dan-fungsi": { module: "kemahasiswaan" },
   "program-pengembangan": { module: "kemahasiswaan" },
   "organisasi-mahasiswa": { module: "kemahasiswaan" },
-  "prestasi-mahasiswa": { module: "kemahasiswaan" },
   "galeri-kegiatan": { module: "kemahasiswaan" },
   "kalender-akademik": { module: "kemahasiswaan" },
   kerjasama: { module: "galeriKerjasama", fields: ["kegiatan"] },

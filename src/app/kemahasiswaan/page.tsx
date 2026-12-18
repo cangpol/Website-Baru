@@ -152,11 +152,6 @@ export default function KemahasiswaanPage() {
                 </figure>
               ))}
             </div>
-            <div className="mt-5 text-right">
-              <Link href="/kemahasiswaan/prestasi-mahasiswa" className="text-xs font-semibold text-[#006bbd] hover:underline">
-                Selengkapnya &gt;
-              </Link>
-            </div>
           </div>
         </section>
       </main>

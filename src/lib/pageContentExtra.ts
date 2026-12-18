@@ -2,7 +2,7 @@
 // Editable via /admin/konten-halaman. Defaults are used until an admin saves a page.
 import type { FieldSpec } from "./pageContent";
 
-export const EXTRA_KEYS = ["pimpinan","visi-misi","prestasi-capaian","galeri-kegiatan","kalender-akademik","organisasi-mahasiswa","prestasi-mahasiswa","program-pengembangan","tugas-dan-fungsi","daftar-kerjasama","kegiatan-kerjasama","kelompok-mitra","career-center","e-learning","immersion-program","perpustakaan","tracer-study","pusat-penelitian","entrepreneurship","ebrochure","life-at-upitra","mitra-kerjasama","pengaturan-situs","profil-tentang","profil-dna","pengumuman","profil-banner","fakultas-tautan"] as const;
+export const EXTRA_KEYS = ["pimpinan","visi-misi","prestasi-capaian","galeri-kegiatan","kalender-akademik","organisasi-mahasiswa","program-pengembangan","tugas-dan-fungsi","daftar-kerjasama","kegiatan-kerjasama","kelompok-mitra","career-center","e-learning","immersion-program","perpustakaan","tracer-study","pusat-penelitian","entrepreneurship","ebrochure","life-at-upitra","mitra-kerjasama","pengaturan-situs","profil-tentang","profil-dna","pengumuman","profil-banner","fakultas-tautan"] as const;
 
 export const EXTRA_LABELS = {
   "pimpinan": "Pimpinan",
@@ -11,7 +11,6 @@ export const EXTRA_LABELS = {
   "galeri-kegiatan": "Galeri Kegiatan Mahasiswa",
   "kalender-akademik": "Kalender Akademik (Kemahasiswaan)",
   "organisasi-mahasiswa": "Organisasi Mahasiswa & UKM",
-  "prestasi-mahasiswa": "Prestasi Mahasiswa",
   "program-pengembangan": "Program Pengembangan",
   "tugas-dan-fungsi": "Tugas dan Fungsi",
   "daftar-kerjasama": "Daftar Kerjasama (MoU)",
@@ -42,7 +41,6 @@ export const EXTRA_PATHS: Record<string, string> = {
   "galeri-kegiatan": "/kemahasiswaan/galeri-kegiatan",
   "kalender-akademik": "/kemahasiswaan/kalender-akademik",
   "organisasi-mahasiswa": "/kemahasiswaan/organisasi-mahasiswa",
-  "prestasi-mahasiswa": "/kemahasiswaan/prestasi-mahasiswa",
   "program-pengembangan": "/kemahasiswaan/program-pengembangan",
   "tugas-dan-fungsi": "/kemahasiswaan/tugas-dan-fungsi",
   "daftar-kerjasama": "/kerjasama/daftar-kerjasama",
@@ -605,55 +603,6 @@ export const EXTRA_DEFAULTS = {
         "nama": "Kerohanian & Pelayanan Kasih Ignasian",
         "kategori": "Spiritualitas & Sosial",
         "desc": "Pembinaan rohani, doa bersama, retret tahunan, dan pelayanan bakti kasih sosial ke panti werdha dan anak asuh."
-      }
-    ]
-  },
-  "prestasi-mahasiswa": {
-    "prestasiList": [
-      {
-        "tahun": "2026",
-        "kategori": "Teknologi & AI",
-        "juara": "Juara 1 Tingkat Nasional",
-        "kejuaraan": "National Agri-Tech & Smart Farming Hackathon 2026",
-        "penyelenggara": "Kementerian Pertanian RI & Konsorsium Perguruan Tinggi",
-        "tim": "Bagas Satria & Tim (S1 Informatika & Sistem Informasi)",
-        "deskripsi": "Menciptakan prototipe sensorik tanah cerdas terkoneksi cloud untuk efisiensi pemupukan kelapa sawit di unit bisnis Triputra Agro Persada."
-      },
-      {
-        "tahun": "2026",
-        "kategori": "Bisnis & Manajemen",
-        "juara": "Juara 2 & Best Presentation",
-        "kejuaraan": "National Corporate Case Competition Triputra Youth Summit",
-        "penyelenggara": "Triputra Group Talent Management Jakarta",
-        "tim": "Anisa Rahmawati & Tim (S1 Manajemen)",
-        "deskripsi": "Solusi optimalisasi rute distribusi logistik ramah lingkungan berbasis algoritma routing pintar di PT Adi Sarana Armada Tbk."
-      },
-      {
-        "tahun": "2026",
-        "kategori": "Kesehatan & K3",
-        "juara": "Juara 1 Kategori Riset Terapan",
-        "kejuaraan": "Kompetisi Nasional Inovasi K3 Industri Manufaktur 2026",
-        "penyelenggara": "Dewan K3 Nasional (DK3N)",
-        "tim": "Rizky Pratama & Tim (S1 Keselamatan & Kesehatan Kerja)",
-        "deskripsi": "Aplikasi penilaian postur kerja otomatis menggunakan Computer Vision untuk menurunkan angka insiden Low Back Pain di pabrik otomotif."
-      },
-      {
-        "tahun": "2026",
-        "kategori": "Bahasa & Debat",
-        "juara": "Juara 3 & Overall Best Speaker",
-        "kejuaraan": "Central Java University English Debating Championship",
-        "penyelenggara": "LLDIKTI Wilayah VI Jawa Tengah",
-        "tim": "Maria Jessica (S1 Bahasa Inggris)",
-        "deskripsi": "Membahas mosi regulasi kecerdasan buatan, etika data global, dan diplomasi ketahanan pangan negara berkembang."
-      },
-      {
-        "tahun": "2025",
-        "kategori": "Pariwisata & Hospitality",
-        "juara": "Gold Medal Table Setting & Tourism Video",
-        "kejuaraan": "National Hospitality Skills Competition 2025",
-        "penyelenggara": "Asosiasi Pendidikan Tinggi Pariwisata Indonesia (HILDIKTIPARI)",
-        "tim": "Tim S1 Pariwisata UPITRA",
-        "deskripsi": "Peragaan standar tata hidang bintang lima berpadu unsur kearifan kuliner tradisional keraton Surakarta."
       }
     ]
   },
@@ -2355,51 +2304,6 @@ export const EXTRA_SPECS: Record<string, FieldSpec[]> = {
         },
         {
           "key": "desc",
-          "label": "Deskripsi",
-          "type": "textarea"
-        }
-      ]
-    }
-  ],
-  "prestasi-mahasiswa": [
-    {
-      "key": "prestasiList",
-      "label": "Daftar Prestasi",
-      "type": "list",
-      "itemLabel": "Prestasi",
-      "fields": [
-        {
-          "key": "tahun",
-          "label": "Tahun",
-          "type": "text"
-        },
-        {
-          "key": "kategori",
-          "label": "Kategori",
-          "type": "text"
-        },
-        {
-          "key": "juara",
-          "label": "Juara",
-          "type": "text"
-        },
-        {
-          "key": "kejuaraan",
-          "label": "Kejuaraan",
-          "type": "text"
-        },
-        {
-          "key": "penyelenggara",
-          "label": "Penyelenggara",
-          "type": "text"
-        },
-        {
-          "key": "tim",
-          "label": "Tim",
-          "type": "text"
-        },
-        {
-          "key": "deskripsi",
           "label": "Deskripsi",
           "type": "textarea"
         }
