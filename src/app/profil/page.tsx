@@ -6,6 +6,7 @@ import FloatingWhatsApp from "@/components/FloatingWhatsApp";
 import ProfilTabs from "@/components/profil/ProfilTabs";
 import { isProfilTabKey } from "@/lib/profilTabs";
 import { getPageContentMerged } from "@/server/page-content";
+import PagePreload from "@/server/page-preload";
 import { BANNER_SUBTITLE, BANNER_TITLE } from "@/lib/bannerText";
 
 export const metadata: Metadata = {
@@ -54,7 +55,9 @@ export default async function ProfilPage({
           </div>
         </section>
 
-        <ProfilTabs initialTab={initialTab} />
+        <PagePreload content={["profil-tentang", "pimpinan", "visi-misi", "profil-dna", "pengumuman"]}>
+          <ProfilTabs initialTab={initialTab} />
+        </PagePreload>
       </main>
 
       <Footer />

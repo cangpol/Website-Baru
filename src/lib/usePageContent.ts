@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { usePagePreload } from "@/lib/pagePreload";
 import { BANNER_DEFAULTS as CORE_BANNERS, CONTENT_DEFAULTS, type PageContentKey, type PageContentMap } from "@/lib/pageContent";
 
 type Banner = { title: string; description: string; imageUrl: string };
@@ -9,15 +10,19 @@ const NO_BANNER: Banner = { title: "", description: "", imageUrl: "" };
 
 // Defaults first (so the page renders instantly), then DB values override per field.
 export function usePageContent<K extends PageContentKey>(key: K) {
-  const [content, setContent] = useState<PageContentMap[K]>(CONTENT_DEFAULTS[key]);
-  const [banner, setBanner] = useState<Banner>(BANNER_DEFAULTS[key] ?? NO_BANNER);
+  // Layout server bisa sudah membaca datanya: pakai itu agar tidak berkedip dari isi bawaan.
+  const pre = usePagePreload();
+  const preContent = pre.content?.[key] as PageContentMap[K] | undefined;
+  const preBanner = pre.banners?.[key];
+  const [content, setContent] = useState<PageContentMap[K]>(preContent ?? CONTENT_DEFAULTS[key]);
+  const [banner, setBanner] = useState<Banner>(preBanner ?? BANNER_DEFAULTS[key] ?? NO_BANNER);
 
   useEffect(() => {
-    fetch(`/api/page-content?page=${key}`)
+    if (!preContent) fetch(`/api/page-content?page=${key}`)
       .then((r) => r.json())
       .then((j) => j?.ok && j.data && setContent({ ...CONTENT_DEFAULTS[key], ...j.data }))
       .catch(() => {});
-    if (!BANNER_DEFAULTS[key]) return;
+    if (!BANNER_DEFAULTS[key] || preBanner) return;
     fetch(`/api/banner?page=${key}`)
       .then((r) => r.json())
       .then((j) => {
@@ -30,7 +35,7 @@ export function usePageContent<K extends PageContentKey>(key: K) {
         }
       })
       .catch(() => {});
-  }, [key]);
+  }, [key, preContent, preBanner]);
 
   return { content, banner };
 }

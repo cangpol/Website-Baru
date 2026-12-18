@@ -10,6 +10,7 @@ import { prodiList } from "@/lib/prodiData";
 import { buildProdiCards, levelName, type DbProgram } from "@/lib/akademikProdi";
 import { BANNER_SUBTITLE, BANNER_TITLE } from "@/lib/bannerText";
 import { usePageContent } from "@/lib/usePageContent";
+import { usePagePreload } from "@/lib/pagePreload";
 
 interface AkademikBanner {
   title: string;
@@ -107,16 +108,43 @@ const fallbackPrograms: DbProgram[] = prodiOrder
   .filter((p): p is NonNullable<typeof p> => Boolean(p))
   .map((p) => ({ name: p.name.replace(/^(S1|D3) /, ""), slug: p.slug, degreeLevel: p.name.startsWith("D3") ? "DIPLOMA" : "BACHELOR", coverImage: null }));
 
+// Gabungkan data fakultas dari admin ke kartu bawaan.
+function mergeFaculties(base: FakultasItem[], data: { code?: string; name?: string; icon?: string | null; description?: string | null; programs?: DbProgram[] }[]): FakultasItem[] {
+  return base.map((f) => {
+    // Fakultas Ilmu Kesehatan berkode FH di database.
+    const dbCode = f.code === "FIK" ? "FH" : f.code;
+    const match = data.find((d) => d.code?.toUpperCase() === dbCode.toUpperCase());
+    if (!match) return f;
+    return {
+      ...f,
+      name: match.name || f.name,
+      cover: match.icon || f.cover,
+      desc: match.description || f.desc,
+      prodiTags: (match.programs ?? []).map(levelName),
+    };
+  });
+}
+
 export default function AkademikOverviewPage() {
-  const [banner, setBanner] = useState<AkademikBanner>(defaultBanner);
+  // Server sudah membaca banner dan data fakultas (layout), jadi kartu tidak berkedip dari isi bawaan.
+  const pre = usePagePreload();
+  const preBanner = pre.banners?.akademik;
+  const preFaculties = pre.faculties as Parameters<typeof mergeFaculties>[1] | undefined;
+  const hasFaculties = Array.isArray(preFaculties) && preFaculties.length > 0;
+
+  const [banner, setBanner] = useState<AkademikBanner>({
+    title: preBanner?.title || defaultBanner.title,
+    description: preBanner?.description || defaultBanner.description,
+    imageUrl: preBanner?.imageUrl || defaultBanner.imageUrl,
+  });
   // Alamat situs tiap fakultas diatur di admin (Fakultas > Alamat Situs Fakultas).
   const { content: links } = usePageContent("fakultas-tautan");
   const siteOf = (id: string) => ({ feb: links.febUrl, fsh: links.fshUrl, fst: links.fstUrl, fkes: links.fikUrl })[id as "feb"] || "#";
-  const [faculties, setFaculties] = useState<FakultasItem[]>(fakultasData);
-
-  const [dbPrograms, setDbPrograms] = useState<DbProgram[]>(fallbackPrograms);
+  const [faculties, setFaculties] = useState<FakultasItem[]>(() => (hasFaculties ? mergeFaculties(fakultasData, preFaculties!) : fakultasData));
+  const [dbPrograms, setDbPrograms] = useState<DbProgram[]>(() => (hasFaculties ? preFaculties!.flatMap((d) => d.programs ?? []) : fallbackPrograms));
 
   useEffect(() => {
+    if (preBanner && pre.faculties) return;
     fetch("/api/banner?page=akademik")
       .then((res) => res.json())
       .then((json) => {
@@ -136,25 +164,11 @@ export default function AkademikOverviewPage() {
       .then((json) => {
         if (json?.ok && Array.isArray(json.data) && json.data.length > 0) {
           setDbPrograms(json.data.flatMap((d: { programs?: DbProgram[] }) => d.programs ?? []));
-          setFaculties((prev) =>
-            prev.map((f) => {
-              // Fakultas Ilmu Kesehatan berkode FH di database.
-              const dbCode = f.code === "FIK" ? "FH" : f.code;
-              const match = json.data.find((d: { code?: string }) => d.code?.toUpperCase() === dbCode.toUpperCase());
-              if (!match) return f;
-              return {
-                ...f,
-                name: match.name || f.name,
-                cover: match.icon || f.cover,
-                desc: match.description || f.desc,
-                prodiTags: (match.programs as DbProgram[]).map(levelName),
-              };
-            })
-          );
+          setFaculties((prev) => mergeFaculties(prev, json.data));
         }
       })
       .catch(() => {});
-  }, []);
+  }, [preBanner, pre.faculties]);
 
   const programs = useMemo(() => buildProdiCards(dbPrograms, prodiImages, prodiOrder), [dbPrograms]);
 
