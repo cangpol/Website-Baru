@@ -146,7 +146,6 @@ export default function AIChatAssistant() {
   ]);
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
-  const [showTooltip, setShowTooltip] = useState(true);
 
   const bottomRef = useRef<HTMLDivElement>(null);
 
@@ -232,35 +231,6 @@ export default function AIChatAssistant() {
             transition={{ duration: 0.2 }}
             className="fixed bottom-3 right-3 sm:bottom-8 sm:right-8 z-[10000] flex items-center"
           >
-            {/* Tooltip callout badge on desktop */}
-            {showTooltip && (
-              <motion.div
-                initial={{ opacity: 0, x: 20, scale: 0.9 }}
-                animate={{ opacity: 1, x: 0, scale: 1 }}
-                exit={{ opacity: 0, x: 20, scale: 0.9 }}
-                transition={{ duration: 0.3 }}
-                className="hidden md:flex items-center gap-2.5 mr-4 px-4 py-2.5 rounded-2xl bg-white/95 backdrop-blur-md border border-sky-200/80 shadow-xl shadow-sky-900/10 text-slate-800"
-              >
-                <div className="w-2 h-2 rounded-full bg-blue-500 animate-pulse" />
-                <div className="text-left">
-                  <p className="text-[11px] font-bold text-[#0b2545] leading-none flex items-center gap-1">
-                    <span>Veronica</span>
-                    <Sparkles className="w-3 h-3 text-sky-500 inline" />
-                  </p>
-                </div>
-                <button
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    setShowTooltip(false);
-                  }}
-                  className="text-slate-400 hover:text-slate-600 p-0.5 rounded-full hover:bg-slate-100 transition-colors ml-1"
-                  aria-label="Tutup info"
-                >
-                  <X className="w-3 h-3" />
-                </button>
-              </motion.div>
-            )}
-
             {/* Ambient Glow Pulse Halo */}
             <motion.div
               animate={{
@@ -279,7 +249,6 @@ export default function AIChatAssistant() {
             <motion.button
               onClick={() => {
                 setOpen(true);
-                setShowTooltip(false);
               }}
               whileHover={{ scale: 1.1, y: -4 }}
               whileTap={{ scale: 0.94 }}
