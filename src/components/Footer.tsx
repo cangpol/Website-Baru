@@ -13,7 +13,7 @@ const columns: Col[][] = [
       ["Tentang UPITRA", "/profil/tentang-upitra"],
       ["Visi, Misi, dan Tujuan", "/profil/visi-misi-tujuan"],
       ["Pimpinan Universitas", "/profil/pimpinan-universitas"],
-      ["Berita Kampus", "/profil/berita-kampus"],
+      ["Berita Kampus", "/#berita-kampus"],
       ["Pengumuman", "/profil/pengumuman"],
       ["UPITRA DNA", "/profil"],
     ],

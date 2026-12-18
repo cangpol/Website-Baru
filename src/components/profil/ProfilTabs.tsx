@@ -8,7 +8,6 @@ import ProfilTentangContent from "@/components/profil/ProfilTentangContent";
 import ProfilVideoSection from "@/components/profil/ProfilVideoSection";
 import ProfilVisiMisiContent from "@/components/profil/ProfilVisiMisiContent";
 import ProfilPimpinanContent from "@/components/profil/ProfilPimpinanContent";
-import ProfilBeritaContent from "@/components/profil/ProfilBeritaContent";
 import ProfilPengumumanContent from "@/components/profil/ProfilPengumumanContent";
 import ProfilDnaContent from "@/components/profil/ProfilDnaContent";
 
@@ -16,7 +15,6 @@ const panels: Record<ProfilTabKey, () => React.ReactNode> = {
   tentang: () => <ProfilTentangContent />,
   "visi-misi": () => <ProfilVisiMisiContent />,
   pimpinan: () => <ProfilPimpinanContent />,
-  berita: () => <ProfilBeritaContent />,
   pengumuman: () => <ProfilPengumumanContent />,
   dna: () => <ProfilDnaContent />,
 };

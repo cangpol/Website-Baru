@@ -2976,7 +2976,7 @@ export const EXTRA_SPECS: Record<string, FieldSpec[]> = {
     }
   ],
   "profil-tentang": [
-    { "key": "beritaIntro", "label": "Kalimat di bawah judul Berita Kampus (daftar beritanya diatur di menu Riset & Berita)", "type": "textarea" },
+    { "key": "beritaIntro", "label": "Kalimat di bawah judul Berita Kampus (tampil di bagian Berita Kampus beranda; daftar beritanya diatur di menu Riset & Berita)", "type": "textarea" },
     {
       "key": "judul",
       "label": "Judul Bagian Atas",

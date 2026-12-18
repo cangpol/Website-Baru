@@ -3,6 +3,7 @@ import HeroSlider from "@/components/HeroSlider";
 import WelcomeAdmissionWaves from "@/components/WelcomeAdmissionWaves";
 import HomepageImmersion from "@/components/HomepageImmersion";
 import UpitraDalamAngka from "@/components/UpitraDalamAngka";
+import HomepageBeritaKampus from "@/components/HomepageBeritaKampus";
 import KabarCeritaKampus from "@/components/KabarCeritaKampus";
 import CtaReadyFamily from "@/components/CtaReadyFamily";
 import FloatingWhatsApp from "@/components/FloatingWhatsApp";
@@ -32,6 +33,9 @@ export default async function HomePage() {
 
         {/* 4. UPITRA Dalam Angka (6 Metrik Prestasi & Capaian 1440x642) */}
         {content.visibility.stats && <UpitraDalamAngka initialData={content.stats} />}
+
+        {/* Berita Kampus (dikelola di Admin > Riset & Berita) */}
+        <HomepageBeritaKampus />
 
         {/* 6. Siap Jadi Keluarga UPITRA? (CTA Banner Bersama UPITRA) */}
         {content.visibility.cta && <CtaReadyFamily initialData={content.cta} />}

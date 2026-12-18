@@ -1,3 +1,4 @@
+import { redirect } from "next/navigation";
 import Image from "next/image";
 import type { Metadata } from "next";
 import Navbar from "@/components/Navbar";
@@ -23,6 +24,8 @@ export default async function ProfilPage({
   // Tautan lama / footer: /profil?tab=pimpinan. Tab selanjutnya berpindah di klien.
   const raw = (await searchParams).tab;
   const requested = Array.isArray(raw) ? raw[0] : raw;
+  // Tab Berita Kampus sudah pindah ke beranda.
+  if (requested === "berita") redirect("/#berita-kampus");
   const initialTab = isProfilTabKey(requested) ? requested : "tentang";
   // Foto yang dihapus admin tersimpan sebagai "" sehingga kembali ke foto bawaan.
   const bannerImage = (await getPageContentMerged("profil-banner")).image || "/images/gedung-upitra.jpg";

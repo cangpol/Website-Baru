@@ -44,7 +44,7 @@ function toNewsArticle(a: ApiArticle): NewsArticle {
 
 // Berita dibaca dari database (yang dikelola di /admin/riset); data statis hanya cadangan
 // bila database belum berisi berita yang terbit.
-export default function ProfilBeritaContent() {
+export default function HomepageBeritaKampus() {
   const [articles, setArticles] = useState<NewsArticle[]>(staticArticles);
   const { content } = usePageContent("profil-tentang") as { content: Record<string, unknown> };
 
@@ -58,12 +58,14 @@ export default function ProfilBeritaContent() {
   }, []);
 
   return (
-    <div className="space-y-5">
-      <div className="space-y-2">
-        <h2 className="text-3xl font-extrabold text-[#2f69b9] sm:text-[34px]">Berita Kampus</h2>
-        <p className="whitespace-pre-line text-sm text-slate-900 sm:text-[15px]">{content.beritaIntro as string}</p>
+    <section id="berita-kampus" aria-label="Berita Kampus" className="w-full scroll-mt-20 bg-white">
+      <div className="mx-auto w-full max-w-[1440px] space-y-5 px-4 py-12 sm:px-12 lg:px-[120px] lg:py-16">
+        <div className="space-y-2">
+          <h2 className="text-3xl font-extrabold text-[#2f69b9] sm:text-[34px]">Berita Kampus</h2>
+          <p className="whitespace-pre-line text-sm text-slate-900 sm:text-[15px]">{content.beritaIntro as string}</p>
+        </div>
+        <BeritaKampusClient initialArticles={articles} />
       </div>
-      <BeritaKampusClient initialArticles={articles} />
-    </div>
+    </section>
   );
 }
