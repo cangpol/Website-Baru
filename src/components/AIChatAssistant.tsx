@@ -230,7 +230,7 @@ export default function AIChatAssistant() {
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.8, y: 15 }}
             transition={{ duration: 0.2 }}
-            className="fixed bottom-6 right-6 sm:bottom-8 sm:right-8 z-[10000] flex items-center"
+            className="fixed bottom-3 right-3 sm:bottom-8 sm:right-8 z-[10000] flex items-center"
           >
             {/* Tooltip callout badge on desktop */}
             {showTooltip && (
@@ -290,13 +290,13 @@ export default function AIChatAssistant() {
               <img
                 src="/images/ai/upitra-ai-assistant.png"
                 alt="Veronica"
-                className="relative z-10 w-20 h-20 sm:w-24 sm:h-24 object-contain drop-shadow-[0_12px_24px_rgba(2,132,199,0.35)] group-hover:drop-shadow-[0_16px_32px_rgba(2,132,199,0.5)] transition-all duration-300"
+                className="relative z-10 w-14 h-14 sm:w-24 sm:h-24 object-contain drop-shadow-[0_12px_24px_rgba(2,132,199,0.35)] group-hover:drop-shadow-[0_16px_32px_rgba(2,132,199,0.5)] transition-all duration-300"
               />
 
               {/* Active Status Badge (Dekat Headset) */}
-              <span className="absolute top-1 right-2 z-20 flex h-4 w-4">
+              <span className="absolute top-0 right-1 sm:top-1 sm:right-2 z-20 flex h-3 w-3 sm:h-4 sm:w-4">
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-blue-400 opacity-75"></span>
-                <span className="relative inline-flex rounded-full h-4 w-4 bg-blue-500 border-2 border-white shadow-xs"></span>
+                <span className="relative inline-flex rounded-full h-3 w-3 sm:h-4 sm:w-4 bg-blue-500 border-2 border-white shadow-xs"></span>
               </span>
             </motion.button>
           </motion.div>
