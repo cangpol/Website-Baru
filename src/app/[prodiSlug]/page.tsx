@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 import { getProdiBySlug, getAllProdi, getRelatedProdi } from "@/lib/prodiData";
-import ProdiNavbar from "@/components/ProdiNavbar";
+import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import FloatingWhatsApp from "@/components/FloatingWhatsApp";
 import ProdiDetailView from "@/components/ProdiDetailView";
@@ -89,7 +89,7 @@ export default async function ProdiPage({
 
   return (
     <div className="min-h-screen flex flex-col bg-white">
-      <ProdiNavbar prodi={prodi} />
+      <Navbar />
       <main className="flex-1">
         <ProdiDetailView prodi={prodi} relatedProdi={related} />
       </main>

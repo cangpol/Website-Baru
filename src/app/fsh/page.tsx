@@ -3,7 +3,7 @@ import { getPageContentMerged } from "@/server/page-content";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import FloatingWhatsApp from "@/components/FloatingWhatsApp";
-import PageHeader from "@/components/PageHeader";
+import PageBanner from "@/components/PageBanner";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { 
@@ -31,26 +31,22 @@ export default async function FakultasSosialHumanioraPage() {
   const prodiListFSH = __c.prodiListFSH as (typeof EXTRA_DEFAULTS)["fakultas-fsh"]["prodiListFSH"];
   const labFSH = __c.labFSH as (typeof EXTRA_DEFAULTS)["fakultas-fsh"]["labFSH"];
   return (
-    <div className="min-h-screen bg-slate-50 flex flex-col font-sans">
+    <div className="min-h-screen bg-white flex flex-col font-sans">
       <Navbar />
 
-      <PageHeader 
-        badge="Fakultas UPITRA"
+      <PageBanner
+        image={(__c.image as string) || EXTRA_DEFAULTS["fakultas-fsh"].image}
         title="Fakultas Sosial & Humaniora (FSH)"
         description="Mengembangkan talenta hospitality global, pakar komunikasi bisnis internasional, dan pemimpin industri pariwisata berwawasan budaya luhur."
-        breadcrumbs={[
-          { label: "Akademik", href: "/akademik" },
-          { label: "Fakultas Sosial Humaniora" }
-        ]}
       />
 
-      <main className="flex-1 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 space-y-16">
+      <main className="flex-1 max-w-[1440px] mx-auto px-4 sm:px-12 lg:px-[120px] py-12 sm:py-16 space-y-16">
         
         {/* Ringkasan Profil Fakultas */}
         <section className="bg-white rounded-3xl p-8 sm:p-12 border border-slate-200 shadow-xs grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           <div className="lg:col-span-8 space-y-4">
             <span className="text-xs font-bold text-blue-700 uppercase tracking-wider">Keunggulan FSH UPITRA</span>
-            <h2 className="text-2xl sm:text-3xl font-black text-[#0b2545] leading-tight">
+            <h2 className="text-2xl sm:text-2xl font-extrabold text-[#2b6cc4] uppercase leading-tight">
               Pusat Pengembangan Keahlian Komunikasi Lintas Budaya & Manajemen Keramahtamahan Kelas Dunia
             </h2>
             <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
@@ -72,15 +68,15 @@ export default async function FakultasSosialHumanioraPage() {
             </div>
           </div>
 
-          <div className="lg:col-span-4 bg-[#06172e] text-white p-6 sm:p-8 rounded-2xl border border-blue-900 shadow-lg space-y-3">
+          <div className="lg:col-span-4 bg-[#0d72c0] text-white p-6 sm:p-8 rounded-2xl border border-[#0d72c0] shadow-lg space-y-3">
             <div className="w-12 h-12 rounded-xl bg-blue-600 text-white flex items-center justify-center shadow-md">
               <Globe className="w-6 h-6" />
             </div>
             <h3 className="text-lg font-black text-white">Kode Fakultas: FSH</h3>
-            <p className="text-xs text-slate-300 leading-relaxed">
+            <p className="text-xs text-white/90 leading-relaxed">
               Mengasah kecerdasan emosional, kompetensi multibahasa, dan keramahan profesional berakar pada nilai-nilai Ignasian.
             </p>
-            <div className="pt-2 border-t border-blue-900 text-xs text-sky-300 font-semibold">
+            <div className="pt-2 border-t border-[#0d72c0] text-xs text-white font-semibold">
               2 Program Studi Sarjana (S1)
             </div>
           </div>
@@ -90,7 +86,7 @@ export default async function FakultasSosialHumanioraPage() {
         <section className="space-y-6">
           <div className="max-w-2xl">
             <span className="text-xs font-bold text-blue-700 uppercase tracking-wider">Pilihan Jurusan</span>
-            <h2 className="text-2xl sm:text-3xl font-black text-[#0b2545] mt-1">
+            <h2 className="text-2xl sm:text-2xl font-extrabold text-[#2b6cc4] uppercase mt-1">
               Program Studi di Bawah Naungan FSH
             </h2>
             <p className="text-slate-600 text-sm mt-2">
@@ -161,7 +157,7 @@ export default async function FakultasSosialHumanioraPage() {
         <section className="bg-white rounded-3xl p-8 sm:p-12 border border-slate-200 shadow-xs space-y-6">
           <div className="max-w-2xl">
             <span className="text-xs font-bold text-blue-700 uppercase tracking-wider">Sarana Praktikum Modern</span>
-            <h2 className="text-2xl sm:text-3xl font-black text-[#0b2545] mt-1">
+            <h2 className="text-2xl sm:text-2xl font-extrabold text-[#2b6cc4] uppercase mt-1">
               Fasilitas Laboratorium FSH
             </h2>
             <p className="text-slate-600 text-sm mt-2">
@@ -187,12 +183,12 @@ export default async function FakultasSosialHumanioraPage() {
         </section>
 
         {/* CTA Admission FSH */}
-        <section className="bg-gradient-to-r from-[#06172e] to-[#0b2545] rounded-3xl p-8 sm:p-12 text-white border border-blue-900 shadow-xl flex flex-col md:flex-row items-center justify-between gap-6">
+        <section className="bg-[#0d72c0] rounded-3xl p-8 sm:p-12 text-white border border-[#0d72c0] shadow-xl flex flex-col md:flex-row items-center justify-between gap-6">
           <div className="space-y-2 max-w-xl text-center md:text-left">
             <h3 className="text-xl sm:text-2xl font-black text-white">
               Siap Menembus Karir Global di Bidang Pariwisata & Komunikasi Internasional?
             </h3>
-            <p className="text-xs sm:text-sm text-slate-300">
+            <p className="text-xs sm:text-sm text-white/90">
               Daftarkan diri Anda di Fakultas Sosial & Humaniora UPITRA. Raih Beasiswa Penuh 100% dan pengalaman magang di jaringan industri perhotelan nasional.
             </p>
           </div>
@@ -200,7 +196,7 @@ export default async function FakultasSosialHumanioraPage() {
           <div className="flex items-center gap-3 shrink-0 flex-wrap justify-center">
             <Link
               href="/ebrochure"
-              className="px-5 py-3 rounded-xl bg-blue-950/80 border border-blue-800 text-xs font-bold text-white hover:bg-blue-900 transition-all"
+              className="px-5 py-3 rounded-xl bg-white/15 border border-white/40 text-xs font-bold text-white hover:bg-white/25 transition-all"
             >
               Unduh Brosur FSH
             </Link>

@@ -1203,6 +1203,7 @@ export const EXTRA_DEFAULTS = {
     ]
   },
   "fakultas-feb": {
+    "image": "/images/akademik/fakultas-feb.jpg",
     "prodiListFEB": [
       {
         "name": "S1 Manajemen",
@@ -1247,6 +1248,7 @@ export const EXTRA_DEFAULTS = {
     ]
   },
   "fakultas-fst": {
+    "image": "/images/akademik/fakultas-fst.jpg",
     "prodiListFST": [
       {
         "name": "S1 Informatika",
@@ -1304,6 +1306,7 @@ export const EXTRA_DEFAULTS = {
     ]
   },
   "fakultas-fsh": {
+    "image": "/images/akademik/fakultas-fsh.jpg",
     "prodiListFSH": [
       {
         "name": "S1 Pariwisata",
@@ -1364,6 +1367,7 @@ export const EXTRA_DEFAULTS = {
     ]
   },
   "fakultas-fkes": {
+    "image": "/images/akademik/fakultas-fkes.jpg",
     "prodiListFKes": [
       {
         "name": "S1 Keselamatan & Kesehatan Kerja (K3)",
@@ -3045,6 +3049,11 @@ export const EXTRA_SPECS: Record<string, FieldSpec[]> = {
   ],
   "fakultas-feb": [
     {
+      "key": "image",
+      "label": "Foto Banner (disarankan 1440 × 480 px)",
+      "type": "image"
+    },
+    {
       "key": "prodiListFEB",
       "label": "Program Studi FEB",
       "type": "list",
@@ -3102,6 +3111,11 @@ export const EXTRA_SPECS: Record<string, FieldSpec[]> = {
     }
   ],
   "fakultas-fst": [
+    {
+      "key": "image",
+      "label": "Foto Banner (disarankan 1440 × 480 px)",
+      "type": "image"
+    },
     {
       "key": "prodiListFST",
       "label": "Program Studi FST",
@@ -3161,6 +3175,11 @@ export const EXTRA_SPECS: Record<string, FieldSpec[]> = {
   ],
   "fakultas-fsh": [
     {
+      "key": "image",
+      "label": "Foto Banner (disarankan 1440 × 480 px)",
+      "type": "image"
+    },
+    {
       "key": "prodiListFSH",
       "label": "Program Studi FSH",
       "type": "list",
@@ -3218,6 +3237,11 @@ export const EXTRA_SPECS: Record<string, FieldSpec[]> = {
     }
   ],
   "fakultas-fkes": [
+    {
+      "key": "image",
+      "label": "Foto Banner (disarankan 1440 × 480 px)",
+      "type": "image"
+    },
     {
       "key": "prodiListFKes",
       "label": "Program Studi FKes",

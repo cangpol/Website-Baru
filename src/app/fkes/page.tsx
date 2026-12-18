@@ -3,7 +3,7 @@ import { getPageContentMerged } from "@/server/page-content";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import FloatingWhatsApp from "@/components/FloatingWhatsApp";
-import PageHeader from "@/components/PageHeader";
+import PageBanner from "@/components/PageBanner";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { 
@@ -30,26 +30,22 @@ export default async function FakultasKesehatanPage() {
   const prodiListFKes = __c.prodiListFKes as (typeof EXTRA_DEFAULTS)["fakultas-fkes"]["prodiListFKes"];
   const labFKes = __c.labFKes as (typeof EXTRA_DEFAULTS)["fakultas-fkes"]["labFKes"];
   return (
-    <div className="min-h-screen bg-slate-50 flex flex-col font-sans">
+    <div className="min-h-screen bg-white flex flex-col font-sans">
       <Navbar />
 
-      <PageHeader 
-        badge="Fakultas UPITRA"
+      <PageBanner
+        image={(__c.image as string) || EXTRA_DEFAULTS["fakultas-fkes"].image}
         title="Fakultas Kesehatan (FKes)"
         description="Mencetak tenaga ahli keselamatan kerja industri (HSE), fisioterapis kompeten, dan perawat profesional yang berintegritas tinggi serta berjiwa belarasa."
-        breadcrumbs={[
-          { label: "Akademik", href: "/akademik" },
-          { label: "Fakultas Kesehatan" }
-        ]}
       />
 
-      <main className="flex-1 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 space-y-16">
+      <main className="flex-1 max-w-[1440px] mx-auto px-4 sm:px-12 lg:px-[120px] py-12 sm:py-16 space-y-16">
         
         {/* Ringkasan Profil Fakultas */}
         <section className="bg-white rounded-3xl p-8 sm:p-12 border border-slate-200 shadow-xs grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           <div className="lg:col-span-8 space-y-4">
             <span className="text-xs font-bold text-blue-700 uppercase tracking-wider">Keunggulan FKes UPITRA</span>
-            <h2 className="text-2xl sm:text-3xl font-black text-[#0b2545] leading-tight">
+            <h2 className="text-2xl sm:text-2xl font-extrabold text-[#2b6cc4] uppercase leading-tight">
               Pusat Pendidikan Ahli K3 Industri, Fisioterapi & Keperawatan Terkemuka di Jawa Tengah
             </h2>
             <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
@@ -71,15 +67,15 @@ export default async function FakultasKesehatanPage() {
             </div>
           </div>
 
-          <div className="lg:col-span-4 bg-[#06172e] text-white p-6 sm:p-8 rounded-2xl border border-blue-900 shadow-lg space-y-3">
+          <div className="lg:col-span-4 bg-[#0d72c0] text-white p-6 sm:p-8 rounded-2xl border border-[#0d72c0] shadow-lg space-y-3">
             <div className="w-12 h-12 rounded-xl bg-blue-600 text-white flex items-center justify-center shadow-md">
               <Stethoscope className="w-6 h-6" />
             </div>
             <h3 className="text-lg font-black text-white">Kode Fakultas: FKes</h3>
-            <p className="text-xs text-slate-300 leading-relaxed">
+            <p className="text-xs text-white/90 leading-relaxed">
               Mendidik praktisi kesehatan yang mengedepankan keselamatan jiwa, etika profesi, dan ketulusan pelayanan kasih pada sesama.
             </p>
-            <div className="pt-2 border-t border-blue-900 text-xs text-sky-300 font-semibold">
+            <div className="pt-2 border-t border-[#0d72c0] text-xs text-white font-semibold">
               3 Program Studi (S1 & D3)
             </div>
           </div>
@@ -89,7 +85,7 @@ export default async function FakultasKesehatanPage() {
         <section className="space-y-6">
           <div className="max-w-2xl">
             <span className="text-xs font-bold text-blue-700 uppercase tracking-wider">Pilihan Jurusan</span>
-            <h2 className="text-2xl sm:text-3xl font-black text-[#0b2545] mt-1">
+            <h2 className="text-2xl sm:text-2xl font-extrabold text-[#2b6cc4] uppercase mt-1">
               Program Studi di Bawah Naungan FKes
             </h2>
             <p className="text-slate-600 text-sm mt-2">
@@ -160,7 +156,7 @@ export default async function FakultasKesehatanPage() {
         <section className="bg-white rounded-3xl p-8 sm:p-12 border border-slate-200 shadow-xs space-y-6">
           <div className="max-w-2xl">
             <span className="text-xs font-bold text-blue-700 uppercase tracking-wider">Laboratorium & Simulasi Klinis</span>
-            <h2 className="text-2xl sm:text-3xl font-black text-[#0b2545] mt-1">
+            <h2 className="text-2xl sm:text-2xl font-extrabold text-[#2b6cc4] uppercase mt-1">
               Fasilitas Laboratorium FKes
             </h2>
             <p className="text-slate-600 text-sm mt-2">
@@ -186,12 +182,12 @@ export default async function FakultasKesehatanPage() {
         </section>
 
         {/* CTA Admission FKes */}
-        <section className="bg-gradient-to-r from-[#06172e] to-[#0b2545] rounded-3xl p-8 sm:p-12 text-white border border-blue-900 shadow-xl flex flex-col md:flex-row items-center justify-between gap-6">
+        <section className="bg-[#0d72c0] rounded-3xl p-8 sm:p-12 text-white border border-[#0d72c0] shadow-xl flex flex-col md:flex-row items-center justify-between gap-6">
           <div className="space-y-2 max-w-xl text-center md:text-left">
             <h3 className="text-xl sm:text-2xl font-black text-white">
               Siap Menjadi Ahli K3 Industri atau Tenaga Kesehatan Handal?
             </h3>
-            <p className="text-xs sm:text-sm text-slate-300">
+            <p className="text-xs sm:text-sm text-white/90">
               Daftarkan diri Anda di Fakultas Kesehatan UPITRA. Dapatkan Beasiswa Triputra Peduli 100% dan penempatan kerja di sektor industri dan kesehatan.
             </p>
           </div>
@@ -199,7 +195,7 @@ export default async function FakultasKesehatanPage() {
           <div className="flex items-center gap-3 shrink-0 flex-wrap justify-center">
             <Link
               href="/ebrochure"
-              className="px-5 py-3 rounded-xl bg-blue-950/80 border border-blue-800 text-xs font-bold text-white hover:bg-blue-900 transition-all"
+              className="px-5 py-3 rounded-xl bg-white/15 border border-white/40 text-xs font-bold text-white hover:bg-white/25 transition-all"
             >
               Unduh Brosur FKes
             </Link>

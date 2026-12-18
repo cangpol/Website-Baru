@@ -15,7 +15,6 @@ import {
   Briefcase, 
   Award, 
   ArrowRight, 
-  ChevronRight, 
   ChevronDown, 
   CheckCircle2, 
   Download, 
@@ -26,7 +25,18 @@ import {
   Sparkles,
   School
 } from "lucide-react";
-import { BANNER_SUBTITLE, BANNER_TITLE } from "@/lib/bannerText";
+import PageBanner from "@/components/PageBanner";
+
+const SECTION_LINKS = [
+  { label: "Profil", href: "#ringkasan" },
+  { label: "Peminatan", href: "#peminatan" },
+  { label: "Dosen", href: "#dosen" },
+  { label: "Kurikulum", href: "#kurikulum" },
+  { label: "Prospek Karir", href: "#karir" },
+  { label: "Fasilitas Lab", href: "#fasilitas" },
+  { label: "Beasiswa & Admisi", href: "#biaya" },
+  { label: "FAQ", href: "#faq" },
+];
 
 interface ProdiDetailViewProps {
   prodi: ProdiData;
@@ -56,199 +66,92 @@ export default function ProdiDetailView({ prodi, relatedProdi }: ProdiDetailView
   return (
     <div className="bg-white text-slate-800 selection:bg-blue-600 selection:text-white [&_[id]]:scroll-mt-16">
       
-      {/* ========================================================= */}
-      {/* 1. CINEMATIC HERO SECTION (Framer Motion Stagger Entrance) */}
-      {/* ========================================================= */}
-      <section className="relative bg-[#052a52] text-white pt-10 pb-14 lg:pb-16 overflow-hidden">
-        {/* Background Image with Ambient Gradient & Deep Scrim */}
-        <div className="absolute inset-0 z-0">
-          <img 
-            src={prodi.heroImage} 
-            alt={prodi.name} 
-            className="w-full h-full object-cover opacity-35 filter saturate-110 scale-100"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#052a52] via-transparent to-transparent" />
-        </div>
+      <PageBanner image={prodi.heroImage} title={prodi.name} kicker={prodi.englishName} description={prodi.tagline}>
+        <a
+          href="https://pmb.upitra.ac.id"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center gap-2 rounded-lg px-5 py-3 text-xs font-bold transition-colors sm:text-sm bg-[#FFC20E] text-slate-900 hover:bg-[#f0b400]"
+        >
+          <span>Daftar PMB 2026/2027</span>
+          <ArrowRight className="h-4 w-4" />
+        </a>
+        <Link href="/ebrochure" className="inline-flex items-center gap-2 rounded-lg px-5 py-3 text-xs font-bold transition-colors sm:text-sm border border-white/70 text-white hover:bg-white/15">
+          <Download className="h-4 w-4" />
+          <span>Unduh Silabus &amp; Brosur</span>
+        </Link>
+        <a
+          href={`https://wa.me/628112907500?text=Halo%20Admisi%20UPITRA%2C%20saya%20tertarik%20dengan%20${encodeURIComponent(prodi.name)}`}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center gap-2 rounded-lg px-5 py-3 text-xs font-bold transition-colors sm:text-sm border border-white/70 text-white hover:bg-white/15"
+        >
+          <PhoneCall className="h-4 w-4" />
+          <span>Konsultasi WhatsApp</span>
+        </a>
+        <button
+          onClick={handleCopyLink}
+          className="inline-flex items-center gap-2 rounded-lg px-5 py-3 text-xs font-bold transition-colors sm:text-sm cursor-pointer border border-white/70 text-white hover:bg-white/15"
+          title="Salin tautan prodi ini"
+        >
+          {copiedLink ? <Check className="h-4 w-4" /> : <Share2 className="h-4 w-4" />}
+          <span>{copiedLink ? "Tersalin" : "Bagikan"}</span>
+        </button>
+      </PageBanner>
 
-        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-8">
-          
-          {/* Breadcrumb Navigation */}
-          <motion.nav 
-            initial={{ opacity: 0, y: -10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.4 }}
-            className="flex items-center gap-2 text-[11px] font-medium text-slate-300 mb-5 flex-wrap"
-          >
-            <Link href="/" className="hover:text-white transition-colors">Beranda</Link>
-            <ChevronRight className="w-3 h-3 text-slate-500" />
-            <Link href="/programs" className="hover:text-white transition-colors">Program Akademik</Link>
-            <ChevronRight className="w-3 h-3 text-slate-500" />
-            <span className="text-slate-400">{prodi.faculty.name}</span>
-            <ChevronRight className="w-3 h-3 text-slate-500" />
-            <span className="text-sky-300 font-bold">{prodi.name}</span>
-          </motion.nav>
+      {/* Navigasi bagian halaman */}
+      <nav
+        aria-label="Bagian halaman"
+        className="mx-auto flex w-full max-w-[1440px] flex-wrap items-center justify-center gap-x-8 gap-y-2 px-4 py-5 sm:px-12 lg:px-[120px]"
+      >
+        {SECTION_LINKS.map((l) => (
+          <a key={l.href} href={l.href} className="text-xs font-bold text-[#2b6cc4] hover:underline sm:text-sm">
+            {l.label}
+          </a>
+        ))}
+      </nav>
 
-          {/* Badges Row */}
-          <motion.div 
-            initial={{ opacity: 0, y: 15 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.1 }}
-            className="flex flex-wrap items-center gap-2 mb-4"
-          >
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-black tracking-wide bg-blue-600/30 border border-blue-400/40 text-sky-200 backdrop-blur-md">
-              <Zap className="w-3 h-3 text-sky-300" />
+      {/* Ringkasan program */}
+      <section className="bg-white pb-10">
+        <div className="mx-auto w-full max-w-[1440px] space-y-4 px-4 sm:px-12 lg:px-[120px]">
+          <div className="flex flex-wrap gap-2">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-blue-200 bg-blue-50 px-3 py-1 text-[11px] font-bold text-[#2b6cc4]">
+              <Zap className="h-3.5 w-3.5" />
               {theme.fieldBadge}
             </span>
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold bg-white text-[#0b2545] shadow-xs">
-              <GraduationCap className="w-3.5 h-3.5 text-blue-600" />
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-blue-200 bg-blue-50 px-3 py-1 text-[11px] font-bold text-[#2b6cc4]">
+              <GraduationCap className="h-3.5 w-3.5" />
               Gelar: {prodi.degreeTitle} ({prodi.degreeFullName})
             </span>
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-semibold bg-blue-500/20 text-sky-200 border border-blue-400/30">
-              <ShieldCheck className="w-3.5 h-3.5 text-sky-300" />
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-blue-200 bg-blue-50 px-3 py-1 text-[11px] font-bold text-[#2b6cc4]">
+              <ShieldCheck className="h-3.5 w-3.5" />
               Akreditasi {prodi.accreditation}
             </span>
-            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-bold bg-white/10 text-slate-200 border border-white/20">
-              Jenjang {prodi.degreeLevel} • {prodi.faculty.code}
-            </span>
-          </motion.div>
-
-          {/* Main Title & Headline */}
-          <motion.div 
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            className="max-w-4xl space-y-3"
-          >
-            <h1 className={`${BANNER_TITLE} text-white`}>
-              {prodi.name}
-            </h1>
-            <p className="text-base sm:text-xl font-semibold text-sky-300 italic">
-              {prodi.englishName}
-            </p>
-            <p className={`${BANNER_SUBTITLE} text-slate-200 max-w-2xl`}>
-              {prodi.tagline}
-            </p>
-          </motion.div>
-
-          {/* Fast Metrics Row (5 Cards) with Motion Stagger */}
-          <motion.div 
-            initial={{ opacity: 0, y: 25 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.3 }}
-            className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 pt-6 pb-6"
-          >
-            <div className="bg-white/10 backdrop-blur-md border border-white/15 rounded-xl p-3 hover:bg-white/15 transition-colors">
-              <div className="text-slate-300 text-[10.5px] font-semibold flex items-center gap-1">
-                <GraduationCap className="w-3.5 h-3.5 text-sky-300" />
-                Jenjang Studi
+          </div>
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+            {[
+              { icon: GraduationCap, label: "Jenjang Studi", value: `Program ${prodi.degreeLevel}` },
+              { icon: Clock, label: "Masa Studi", value: prodi.duration },
+              { icon: BookOpen, label: "Beban SKS", value: prodi.totalSks },
+              { icon: Briefcase, label: "Pola Pembelajaran", value: prodi.studyMode },
+              { icon: MapPin, label: "Lokasi Kampus", value: "Surakarta, Solo" },
+            ].map((m) => (
+              <div key={m.label} className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
+                <div className="flex items-center gap-1.5 text-[11px] font-bold text-[#2b6cc4]">
+                  <m.icon className="h-3.5 w-3.5" />
+                  {m.label}
+                </div>
+                <div className="mt-1 text-sm font-bold text-slate-900">{m.value}</div>
               </div>
-              <div className="text-sm font-bold text-white mt-0.5">
-                Program {prodi.degreeLevel}
-              </div>
-            </div>
-
-            <div className="bg-white/10 backdrop-blur-md border border-white/15 rounded-xl p-3 hover:bg-white/15 transition-colors">
-              <div className="text-slate-300 text-[10.5px] font-semibold flex items-center gap-1">
-                <Clock className="w-3.5 h-3.5 text-sky-300" />
-                Masa Studi
-              </div>
-              <div className="text-sm font-bold text-white mt-0.5">
-                {prodi.duration}
-              </div>
-            </div>
-
-            <div className="bg-white/10 backdrop-blur-md border border-white/15 rounded-xl p-3 hover:bg-white/15 transition-colors">
-              <div className="text-slate-300 text-[10.5px] font-semibold flex items-center gap-1">
-                <BookOpen className="w-3.5 h-3.5 text-sky-300" />
-                Beban SKS
-              </div>
-              <div className="text-sm font-bold text-white mt-0.5">
-                {prodi.totalSks}
-              </div>
-            </div>
-
-            <div className="bg-white/10 backdrop-blur-md border border-white/15 rounded-xl p-3 hover:bg-white/15 transition-colors">
-              <div className="text-slate-300 text-[10.5px] font-semibold flex items-center gap-1">
-                <Briefcase className="w-3.5 h-3.5 text-sky-300" />
-                Pola Pembelajaran
-              </div>
-              <div className="text-xs font-bold text-white mt-0.5 line-clamp-1">
-                {prodi.studyMode}
-              </div>
-            </div>
-
-            <div className="bg-white/10 backdrop-blur-md border border-white/15 rounded-xl p-3 col-span-2 sm:col-span-1 hover:bg-white/15 transition-colors">
-              <div className="text-slate-300 text-[10.5px] font-semibold flex items-center gap-1">
-                <MapPin className="w-3.5 h-3.5 text-sky-300" />
-                Lokasi Kampus
-              </div>
-              <div className="text-xs font-bold text-white mt-0.5 line-clamp-1">
-                Surakarta, Solo
-              </div>
-            </div>
-          </motion.div>
-
-          {/* Action CTAs */}
-          <motion.div 
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.4 }}
-            className="flex flex-wrap items-center gap-2.5 pt-1"
-          >
-            <a 
-              href="https://pmb.upitra.ac.id"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl font-bold text-xs bg-white hover:bg-blue-50 text-[#00508f] shadow-lg shadow-black/20 transition-colors"
-            >
-              <span>Daftar PMB 2026/2027</span>
-              <ArrowRight className="w-4 h-4" />
-            </a>
-
-            <Link 
-              href="/ebrochure"
-              className="inline-flex items-center gap-1.5 px-4 py-3.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white font-bold text-xs backdrop-blur-sm transition-all"
-            >
-              <Download className="w-3.5 h-3.5 text-sky-300" />
-              <span>Unduh Silabus &amp; Brosur</span>
-            </Link>
-
-            <a 
-              href={`https://wa.me/628112907500?text=Halo%20Admisi%20UPITRA%2C%20saya%20tertarik%20dengan%20${encodeURIComponent(prodi.name)}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 px-4 py-3.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white font-bold text-xs backdrop-blur-sm transition-all"
-            >
-              <PhoneCall className="w-3.5 h-3.5" />
-              <span>Konsultasi WhatsApp</span>
-            </a>
-
-            <button
-              onClick={handleCopyLink}
-              className="cursor-pointer inline-flex items-center gap-1 px-3 py-3 rounded-xl bg-black/40 hover:bg-black/60 text-slate-300 text-xs font-medium border border-white/10 transition-all ml-auto"
-              title="Salin tautan prodi ini"
-            >
-              {copiedLink ? (
-                <>
-                  <Check className="w-3.5 h-3.5 text-sky-300" />
-                  <span className="text-sky-300 text-[11px]">Tersalin</span>
-                </>
-              ) : (
-                <>
-                  <Share2 className="w-3.5 h-3.5" />
-                  <span className="text-[11px]">Bagikan</span>
-                </>
-              )}
-            </button>
-          </motion.div>
-
+            ))}
+          </div>
         </div>
       </section>
 
       {/* ========================================================= */}
       {/* 2. SECTION: WIDGET INTERAKTIF SPESIFIK BIDANG ILMU         */}
       {/* ========================================================= */}
-      <section className="py-14 bg-[#eef5fd] border-b border-blue-100">
+      <section className="py-14 bg-[#cfdff0] border-b border-blue-100">
         <div className="max-w-7xl mx-auto px-4 sm:px-8">
           
           <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-3">
@@ -256,7 +159,7 @@ export default function ProdiDetailView({ prodi, relatedProdi }: ProdiDetailView
               <span className="inline-block text-[10px] font-black px-2.5 py-0.5 rounded-full uppercase tracking-wider mb-2 bg-white text-[#006bbd] border border-blue-200">
                 {theme.widget.badge}
               </span>
-              <h2 className="text-xl sm:text-3xl font-black text-[#0b2545] tracking-tight">
+              <h2 className="text-xl sm:text-3xl font-extrabold text-[#2b6cc4] uppercase tracking-tight">
                 {theme.widget.title}
               </h2>
             </div>
@@ -312,7 +215,7 @@ export default function ProdiDetailView({ prodi, relatedProdi }: ProdiDetailView
                 <School className="w-3.5 h-3.5 text-blue-600" />
                 <span>Profil Program Studi</span>
               </div>
-              <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black text-[#0b2545] tracking-tight">
+              <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#2b6cc4] uppercase tracking-tight">
                 Mempersiapkan Ahli Berdaya Saing Global
               </h2>
               <div className="space-y-2 text-xs sm:text-sm text-slate-600 leading-relaxed">
@@ -349,7 +252,7 @@ export default function ProdiDetailView({ prodi, relatedProdi }: ProdiDetailView
               <div className="text-[11px] font-extrabold text-blue-600 tracking-widest uppercase">
                 SPECIALIZATION TRACKS
               </div>
-              <h3 className="text-xl sm:text-3xl font-black text-[#0b2545] tracking-tight">
+              <h3 className="text-xl sm:text-3xl font-extrabold text-[#2b6cc4] uppercase tracking-tight">
                 Pilihan Peminatan &amp; Konsentrasi Keahlian
               </h3>
             </div>
@@ -384,7 +287,7 @@ export default function ProdiDetailView({ prodi, relatedProdi }: ProdiDetailView
               <div className="text-[11px] font-extrabold text-blue-600 tracking-widest uppercase">
                 FAKULTAS &amp; TENAGA PENGAJAR
               </div>
-              <h3 className="text-xl sm:text-3xl font-black text-[#0b2545] tracking-tight">
+              <h3 className="text-xl sm:text-3xl font-extrabold text-[#2b6cc4] uppercase tracking-tight">
                 Dosen &amp; Kaprodi {prodi.name}
               </h3>
               <p className="text-xs sm:text-sm text-slate-600">
@@ -466,14 +369,14 @@ export default function ProdiDetailView({ prodi, relatedProdi }: ProdiDetailView
       {/* ========================================================= */}
       {/* 4. SECTION: KURIKULUM & TAHAPAN STUDI (Animated Tabs)     */}
       {/* ========================================================= */}
-      <section id="kurikulum" className="py-14 sm:py-20 bg-slate-50 border-b border-slate-200">
+      <section id="kurikulum" className="py-14 sm:py-20 bg-[#cfdff0] border-b border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-8 space-y-8">
           
           <div className="text-center max-w-2xl mx-auto space-y-1.5">
             <div className="text-[11px] font-extrabold text-blue-600 tracking-widest uppercase">
               ACADEMIC ROADMAP
             </div>
-            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black text-[#0b2545] tracking-tight">
+            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#2b6cc4] uppercase tracking-tight">
               Kurikulum &amp; Tahapan Pembelajaran
             </h2>
             <p className="text-xs sm:text-sm text-slate-600">
@@ -554,7 +457,7 @@ export default function ProdiDetailView({ prodi, relatedProdi }: ProdiDetailView
             <div className="text-[11px] font-extrabold text-blue-600 tracking-widest uppercase">
               CAREER OPPORTUNITIES
             </div>
-            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black text-[#0b2545] tracking-tight">
+            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#2b6cc4] uppercase tracking-tight">
               Prospek Karir &amp; Lapangan Kerja Luas
             </h2>
             <p className="text-xs sm:text-sm text-slate-600">
@@ -591,14 +494,14 @@ export default function ProdiDetailView({ prodi, relatedProdi }: ProdiDetailView
       {/* ========================================================= */}
       {/* 6. SECTION: FASILITAS LABORATORIUM & STUDIO               */}
       {/* ========================================================= */}
-      <section id="fasilitas" className="py-14 sm:py-20 bg-slate-50 border-b border-slate-200">
+      <section id="fasilitas" className="py-14 sm:py-20 bg-[#cfdff0] border-b border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-8 space-y-10">
           
           <div className="text-center max-w-2xl mx-auto space-y-1.5">
             <div className="text-[11px] font-extrabold text-blue-600 tracking-widest uppercase">
               LEARNING FACILITIES
             </div>
-            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black text-[#0b2545] tracking-tight">
+            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#2b6cc4] uppercase tracking-tight">
               Fasilitas Laboratorium &amp; Riset Terpadu
             </h2>
             <p className="text-xs sm:text-sm text-slate-600">
@@ -704,7 +607,7 @@ export default function ProdiDetailView({ prodi, relatedProdi }: ProdiDetailView
                 <Award className="w-4 h-4 text-blue-600" />
                 <span>Program Beasiswa Triputra Peduli</span>
               </div>
-              <h2 className="text-2xl sm:text-3xl font-black text-[#0b2545] tracking-tight">
+              <h2 className="text-2xl sm:text-3xl font-extrabold text-[#2b6cc4] uppercase tracking-tight">
                 Beasiswa Penuh s/d 100% Bebas Uang Gedung
               </h2>
               <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
@@ -741,14 +644,14 @@ export default function ProdiDetailView({ prodi, relatedProdi }: ProdiDetailView
       {/* ========================================================= */}
       {/* 8. SECTION: FAQ ACCORDION (Framer Motion Height)          */}
       {/* ========================================================= */}
-      <section id="faq" className="py-14 sm:py-20 bg-slate-50 border-b border-slate-200">
+      <section id="faq" className="py-14 sm:py-20 bg-[#cfdff0] border-b border-slate-200">
         <div className="max-w-4xl mx-auto px-4 sm:px-8 space-y-8">
           
           <div className="text-center max-w-2xl mx-auto space-y-1.5">
             <div className="text-[11px] font-extrabold text-blue-600 tracking-widest uppercase">
               FREQUENTLY ASKED QUESTIONS
             </div>
-            <h2 className="text-2xl sm:text-3xl font-black text-[#0b2545] tracking-tight">
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#2b6cc4] uppercase tracking-tight">
               Pertanyaan Umum Seputar {prodi.name}
             </h2>
           </div>
@@ -795,10 +698,10 @@ export default function ProdiDetailView({ prodi, relatedProdi }: ProdiDetailView
       {/* ========================================================= */}
       {/* 9. SECTION: CTA PENDAFTARAN PMB                           */}
       {/* ========================================================= */}
-      <section className="py-14 sm:py-16 bg-[#06172e] text-white">
+      <section className="py-14 sm:py-16 bg-[#0d72c0] text-white">
         <div className="max-w-5xl mx-auto px-4 sm:px-8 text-center space-y-6">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-blue-600/30 border border-blue-400/40 text-sky-200 text-xs font-bold uppercase tracking-wider">
-            <Sparkles className="w-3.5 h-3.5 text-sky-300" />
+          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/15 border border-white/30 text-white text-xs font-bold uppercase tracking-wider">
+            <Sparkles className="w-3.5 h-3.5 text-white" />
             <span>Penerimaan Mahasiswa Baru TA 2026 / 2027</span>
           </div>
 
@@ -806,7 +709,7 @@ export default function ProdiDetailView({ prodi, relatedProdi }: ProdiDetailView
             Mulai Perjalanan Akademik Anda di {prodi.name} UPITRA
           </h2>
 
-          <p className="text-xs sm:text-sm text-slate-300 max-w-2xl mx-auto leading-relaxed">
+          <p className="text-xs sm:text-sm text-white/90 max-w-2xl mx-auto leading-relaxed">
             Daftar sekarang untuk mengamankan kuota program studi pilihan Anda dan raih kesempatan beasiswa penuh dari Triputra Group.
           </p>
 
@@ -815,7 +718,7 @@ export default function ProdiDetailView({ prodi, relatedProdi }: ProdiDetailView
               href="https://pmb.upitra.ac.id"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl font-bold text-xs sm:text-sm bg-blue-600 hover:bg-blue-500 text-white shadow-lg shadow-blue-600/40 transition-all hover:scale-105"
+              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl font-bold text-xs sm:text-sm bg-[#FFC20E] hover:bg-[#f0b400] text-slate-900 shadow-lg shadow-black/20 transition-all hover:scale-105"
             >
               <span>Daftar PMB Online</span>
               <ArrowRight className="w-4 h-4" />
@@ -845,7 +748,7 @@ export default function ProdiDetailView({ prodi, relatedProdi }: ProdiDetailView
                 <div className="text-[11px] font-extrabold text-blue-600 tracking-widest uppercase">
                   EXPLORE MORE PROGRAMS
                 </div>
-                <h3 className="text-xl sm:text-2xl font-black text-[#0b2545] tracking-tight">
+                <h3 className="text-xl sm:text-2xl font-extrabold text-[#2b6cc4] uppercase tracking-tight">
                   Program Studi Terkait di {prodi.faculty.name}
                 </h3>
               </div>
