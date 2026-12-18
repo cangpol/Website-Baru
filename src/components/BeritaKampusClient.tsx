@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { ChevronDown, Search } from "lucide-react";
 import { NewsArticle } from "@/lib/newsData";
 
@@ -11,6 +12,7 @@ export interface BeritaKampusClientProps {
 
 const LABEL = "mb-1.5 block text-[11px] font-bold uppercase tracking-wider text-[#222]";
 const FIELD = "w-full rounded-xl border border-slate-100 bg-slate-50 py-2.5 text-sm text-slate-700 focus:border-[#2f69b9] focus:outline-none";
+// Foto dari URL luar tidak dioptimalkan: host di luar next.config akan ditolak next/image.
 const CARD = "overflow-hidden rounded-2xl bg-white shadow-[0_4px_14px_rgba(47,105,185,0.15)] transition-shadow hover:shadow-[0_6px_20px_rgba(47,105,185,0.25)]";
 
 export default function BeritaKampusClient({ initialArticles }: BeritaKampusClientProps) {
@@ -30,7 +32,9 @@ export default function BeritaKampusClient({ initialArticles }: BeritaKampusClie
     <div className="space-y-4">
       {featured && (
         <Link href={`/riset/${featured.slug}`} className={`${CARD} grid grid-cols-1 md:grid-cols-2`}>
-          <img src={featured.coverImage} alt={featured.title} className="h-full max-h-[320px] min-h-[240px] w-full object-cover" />
+          <div className="relative h-full max-h-[320px] min-h-[240px] w-full">
+            <Image src={featured.coverImage} alt={featured.title} fill sizes="(max-width: 768px) 100vw, 600px" unoptimized={!featured.coverImage.startsWith("/")} className="object-cover" />
+          </div>
           <div className="flex flex-col items-start justify-center gap-2 p-6">
             <span className="rounded-full bg-[#e6f0fb] px-3 py-0.5 text-xs font-bold text-[#2f69b9]">{featured.categoryLabel}</span>
             <h3 className="text-lg font-bold leading-snug text-[#222] sm:text-[22px]">{featured.title}</h3>
@@ -66,7 +70,9 @@ export default function BeritaKampusClient({ initialArticles }: BeritaKampusClie
         <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {(showAll ? shown : shown.slice(0, 6)).map((a) => (
             <Link key={a.id} href={`/riset/${a.slug}`} className={CARD}>
-              <img src={a.coverImage} alt={a.title} loading="lazy" className="aspect-[16/11] w-full bg-slate-100 object-cover" />
+              <div className="relative aspect-[16/11] w-full bg-slate-100">
+                <Image src={a.coverImage} alt={a.title} fill sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 400px" unoptimized={!a.coverImage.startsWith("/")} className="object-cover" />
+              </div>
               <div className="space-y-1 px-5 py-4">
                 <h4 className="line-clamp-2 text-lg font-bold leading-snug text-[#222]">{a.title}</h4>
                 <p className="line-clamp-1 text-sm font-bold text-[#2f69b9]">{a.summary}</p>
