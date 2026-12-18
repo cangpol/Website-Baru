@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react";
 import Image from "next/image";
+import { TopiSanta } from "@/components/HiasanNatal";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { HomepageHero, defaultHomepageHero } from "@/lib/homepageData";
@@ -74,6 +75,8 @@ export default function HeroSlider({ initialData }: { initialData?: HomepageHero
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.3, ease: "easeOut" }}
           >
+            <span className="relative inline-block">
+            <TopiSanta className="-top-7 -right-7 z-10 w-16 rotate-6" />
             <Link
               href={hero.ctaHref || "https://pmb.upitra.ac.id"}
               target="_blank"
@@ -82,6 +85,7 @@ export default function HeroSlider({ initialData }: { initialData?: HomepageHero
             >
               {hero.ctaLabel || "Daftar Sekarang"}
             </Link>
+            </span>
           </motion.div>
         </motion.div>
 
