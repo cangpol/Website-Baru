@@ -39,6 +39,8 @@ export default function HeroSlider({ initialData }: { initialData?: HomepageHero
             sizes="100vw"
             className="pointer-events-none object-cover object-[58%_center]"
           />
+          {/* Gradasi gelap di sisi teks agar terbaca di atas foto terang. */}
+          <div className="absolute inset-0 bg-gradient-to-r from-black/65 via-black/35 to-transparent" />
         </div>
 
         <motion.div 
@@ -61,7 +63,7 @@ export default function HeroSlider({ initialData }: { initialData?: HomepageHero
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.2, ease: "easeOut" }}
-              className="text-xs sm:text-[clamp(11px,1.05vw,14px)] text-white leading-[1.4] font-medium max-w-xs sm:max-w-[min(34vw,420px)] drop-shadow-[0_1px_4px_rgba(0,0,0,0.25)]"
+              className="text-sm sm:text-[clamp(13px,1.15vw,16px)] text-white leading-[1.4] font-medium max-w-xs sm:max-w-[min(42vw,480px)] drop-shadow-[0_1px_4px_rgba(0,0,0,0.25)]"
             >
               {hero.subtitle}
             </motion.p>
