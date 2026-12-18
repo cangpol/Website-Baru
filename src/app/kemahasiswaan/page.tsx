@@ -40,9 +40,9 @@ export default function KemahasiswaanPage() {
         <section className="bg-white py-10 sm:py-14">
           <div className={`mx-auto max-w-[1440px] ${SECTION_X}`}>
             <h2 className={H2}>Tentang Kemahasiswaan</h2>
-            <p className="mt-5 whitespace-pre-line text-justify text-sm leading-relaxed text-slate-800">{content.about}</p>
+            <p className="mt-5 whitespace-pre-line text-left sm:text-justify text-sm leading-relaxed text-slate-800">{content.about}</p>
             <h3 className="mt-6 text-lg font-bold text-slate-900">Tugas dan Fungsi Bidang Kemahasiswaan</h3>
-            <p className="mt-2 whitespace-pre-line text-justify text-sm leading-relaxed text-slate-800">{content.tugas}</p>
+            <p className="mt-2 whitespace-pre-line text-left sm:text-justify text-sm leading-relaxed text-slate-800">{content.tugas}</p>
           </div>
         </section>
 
@@ -57,7 +57,7 @@ export default function KemahasiswaanPage() {
               {programs.map((p, i) => (
                 <article key={i} className="flex flex-col rounded-2xl bg-white p-6 shadow-sm">
                   <h3 className="border-b border-sky-300/70 pb-3 text-center text-sm font-bold text-slate-900">{p.title}</h3>
-                  <p className="mt-4 text-justify text-xs leading-relaxed text-slate-700">{p.desc}</p>
+                  <p className="mt-4 text-left sm:text-justify text-xs leading-relaxed text-slate-700">{p.desc}</p>
                   <ul className="mt-4 flex-1 space-y-1 text-xs text-slate-700">
                     {p.items
                       .split("\n")
