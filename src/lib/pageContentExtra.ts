@@ -1737,7 +1737,8 @@ export const EXTRA_DEFAULTS = {
     "instagram": "https://instagram.com",
     "tiktok": "https://tiktok.com",
     "youtube": "https://youtube.com",
-    "facebook": "https://facebook.com"
+    "facebook": "https://facebook.com",
+    "temaNatal": "mati"
   },
   "profil-tentang": {
     "beritaIntro": "Universitas bereputasi unggul, berorientasi global, dan bersemangat kebhinekaan demi Indonesia yang semakin bermartabat.",
@@ -2973,6 +2974,12 @@ export const EXTRA_SPECS: Record<string, FieldSpec[]> = {
       "key": "facebook",
       "label": "Tautan Facebook",
       "type": "text"
+    },
+    {
+      "key": "temaNatal",
+      "label": "Tema Natal (salju, lampu, topi Santa)",
+      "type": "select",
+      "options": [{"value":"nyala","label":"Nyala"},{"value":"mati","label":"Mati"}]
     }
   ],
   "profil-tentang": [
