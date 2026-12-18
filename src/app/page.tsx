@@ -41,7 +41,8 @@ export default async function HomePage() {
         {content.visibility.stats && <UpitraDalamAngka initialData={content.stats} />}
 
         {/* Berita Kampus (dikelola di Admin > Riset & Berita) */}
-        <HomepageBeritaKampus articles={articles} intro={String(tentang.beritaIntro ?? "")} />
+        {/* Isi berita tidak dipakai panel ini; dikosongkan agar halaman tetap ringan. */}
+        <HomepageBeritaKampus articles={articles.map((b) => ({ ...b, content: "" }))} intro={String(tentang.beritaIntro ?? "")} />
 
         {/* 6. Siap Jadi Keluarga UPITRA? (CTA Banner Bersama UPITRA) */}
         {content.visibility.cta && <CtaReadyFamily initialData={content.cta} />}
