@@ -2,6 +2,7 @@
 
 import { swalToast, swalConfirmDelete, type SwalKind } from "@/lib/swal";
 import { AccordionRow } from "@/components/admin/AccordionRow";
+import { useAdminAccess } from "@/components/admin/AdminAccess";
 import { useState, useEffect, useMemo } from "react";
 import Link from "next/link";
 import Image from "next/image";
@@ -78,7 +79,7 @@ const emptyNewsForm: AdminArticleItem = {
   id: "",
   title: "",
   slug: "",
-  category: "Riset",
+  category: "Berita Kampus",
   summary: "",
   content: "",
   coverImage: "/images/kegiatan.jpg",
@@ -93,6 +94,7 @@ const emptyNewsForm: AdminArticleItem = {
 };
 
 export default function AdminRisetPage() {
+  const { isSuper } = useAdminAccess();
   const [activeTab, setActiveTab] = useState<"berita" | "banner_profil" | "portal" | "publikasi" | null>("berita");
 
   const showToast = (message: string, type?: SwalKind) => {
@@ -148,9 +150,10 @@ export default function AdminRisetPage() {
     try {
       const [articlesData, bannerData, portalsData, pubsData] = await Promise.all([
         getAllAdminArticles(),
-        getPageHeaderBanner("riset"),
-        getRisetPortals(),
-        getRisetPublications(),
+        // Penulis Konten hanya berhak atas berita; bagian lain boleh gagal dimuat.
+        getPageHeaderBanner("riset").catch(() => null),
+        getRisetPortals().catch(() => null),
+        getRisetPublications().catch(() => null),
       ]);
 
       setArticles(articlesData as AdminArticleItem[]);
@@ -657,6 +660,8 @@ export default function AdminRisetPage() {
         </div>
         </AccordionRow>
 
+      {isSuper && (
+        <>
       {/* ========================================================================= */}
       {/* TAB 2: HEADER BANNER & PORTAL LPPM */}
       {/* ========================================================================= */}
@@ -883,6 +888,8 @@ export default function AdminRisetPage() {
           </div>
         </div>
         </AccordionRow>
+        </>
+      )}
       </div>
 
       {/* ========================================================================= */}

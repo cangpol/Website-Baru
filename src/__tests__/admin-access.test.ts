@@ -6,16 +6,23 @@ const ADMIN_MODULES = ["gelombang", "instagram", "videoProfil", "programs", "kal
 const SUPER_MODULES = ["beranda", "settings", "profil", "articles", "kerjasama", "layanan", "pmb", "tours", "aiDataset", "media", "users", "akademik", "superadmin"];
 
 describe("hak akses admin", () => {
-  it("memberi admin tepat delapan bagian", () => {
-    expect(ADMIN_FEATURES).toHaveLength(8);
+  it("memberi admin tepat delapan bagian bersama, ditambah Berita Kampus", () => {
+    expect(ADMIN_FEATURES).toHaveLength(9);
     for (const role of ["STAFF_PMB", "CONTENT_WRITER"]) {
       for (const m of ADMIN_MODULES) expect(denialReason(role, m, {}), `${role} ${m}`).toBeNull();
       for (const m of SUPER_MODULES) expect(denialReason(role, m, {}), `${role} ${m}`).not.toBeNull();
     }
   });
 
+  it("Berita Kampus hanya untuk Penulis Konten", () => {
+    expect(denialReason("CONTENT_WRITER", "berita", {})).toBeNull();
+    expect(denialReason("CONTENT_WRITER", "berita", { berita: false })).toMatch(/dinonaktifkan/);
+    expect(denialReason("STAFF_PMB", "berita", {})).toMatch(/tidak tersedia/);
+    expect(denialReason("CONTENT_WRITER", "articles", {})).not.toBeNull();
+  });
+
   it("memberi Super Admin semua akses, juga saat saklar dimatikan", () => {
-    for (const m of [...ADMIN_MODULES, ...SUPER_MODULES]) expect(denialReason("SUPERADMIN", m, { gelombang: false })).toBeNull();
+    for (const m of [...ADMIN_MODULES, "berita", ...SUPER_MODULES]) expect(denialReason("SUPERADMIN", m, { gelombang: false })).toBeNull();
   });
 
   it("saklar hanya bisa mematikan, tidak bisa memberi akses tambahan", () => {

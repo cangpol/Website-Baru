@@ -19,6 +19,8 @@ export interface AdminFeature {
   modules: string[];
   /** ID menu sidebar yang tercakup bagian ini. */
   menuIds: string[];
+  /** Bila diisi, hanya peran ini yang memilikinya (contoh: Berita Kampus khusus Penulis Konten). */
+  roles?: string[];
 }
 
 export const ADMIN_FEATURES: AdminFeature[] = [
@@ -72,6 +74,14 @@ export const ADMIN_FEATURES: AdminFeature[] = [
     menuIds: ["kemahasiswaan"],
   },
   {
+    id: "berita",
+    label: "Berita Kampus",
+    description: "Menambah, mengubah, dan menghapus berita di tab Berita Kampus halaman Profil. Hanya untuk peran Penulis Konten.",
+    modules: ["berita"],
+    menuIds: ["riset"],
+    roles: ["CONTENT_WRITER"],
+  },
+  {
     id: "galeri-kerjasama",
     label: "Galeri Kerjasama",
     description: "Galeri dan daftar kegiatan kerjasama.",
@@ -115,6 +125,11 @@ export function featuresForMenu(menuId: string): AdminFeature[] {
   return ADMIN_FEATURES.filter((f) => f.menuIds.includes(menuId));
 }
 
+/** Bagian yang memang tersedia untuk peran ini (sebelum saklar Super Admin). */
+export function isFeatureForRole(feature: AdminFeature, role: string): boolean {
+  return !feature.roles || feature.roles.includes(role);
+}
+
 /** Menyala kecuali dimatikan Super Admin. */
 export function isFeatureEnabled(feature: AdminFeature, flags: FeatureFlags): boolean {
   return flags[feature.id] !== false;
@@ -127,11 +142,12 @@ export function denialReason(role: string, moduleKey: string, flags: FeatureFlag
   if (moduleKey === "dashboard") return null;
   // Unggah berkas dibutuhkan untuk mengisi bagian mana pun yang masih menyala.
   if (moduleKey === "upload") {
-    return ADMIN_FEATURES.some((f) => isFeatureEnabled(f, flags))
+    return ADMIN_FEATURES.some((f) => isFeatureForRole(f, role) && isFeatureEnabled(f, flags))
       ? null
       : "Akses ditolak: tidak ada bagian yang boleh Anda kelola saat ini.";
   }
   const feature = featureForModule(moduleKey);
   if (!feature) return "Akses ditolak: bagian ini hanya dapat diubah oleh Super Admin.";
+  if (!isFeatureForRole(feature, role)) return "Akses ditolak: bagian ini tidak tersedia untuk peran Anda.";
   return isFeatureEnabled(feature, flags) ? null : "Fitur ini dinonaktifkan oleh Super Admin.";
 }

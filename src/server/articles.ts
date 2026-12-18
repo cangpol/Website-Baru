@@ -197,7 +197,7 @@ export async function getArticleBySlug(slug: string) {
 }
 
 export async function getAllAdminArticles() {
-  await requirePermission("articles", "read");
+  await requirePermission("berita", "read");
 
   try {
     const articles = await prisma.article.findMany({
@@ -238,7 +238,7 @@ export async function getAllAdminArticles() {
 }
 
 export async function saveArticleAction(id: string | null, rawInput: ArticleInput) {
-  const session = await requirePermission("articles", id ? "update" : "create");
+  const session = await requirePermission("berita", id ? "update" : "create");
 
   const validated = articleInputSchema.safeParse(rawInput);
   if (!validated.success) {
@@ -381,7 +381,7 @@ export async function saveArticleAction(id: string | null, rawInput: ArticleInpu
 }
 
 export async function softDeleteArticleAction(id: string) {
-  const session = await requirePermission("articles", "delete");
+  const session = await requirePermission("berita", "delete");
 
   try {
     const existing = await prisma.article.findUnique({ where: { id } });

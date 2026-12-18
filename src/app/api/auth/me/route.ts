@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { getSession, getFeatureFlags } from "@/lib/auth";
-import { ADMIN_FEATURES, isFeatureEnabled } from "@/lib/adminFeatures";
+import { ADMIN_FEATURES, isFeatureEnabled, isFeatureForRole } from "@/lib/adminFeatures";
 
 export async function GET() {
   try {
@@ -11,7 +11,7 @@ export async function GET() {
     // Fitur yang aktif untuk peran ini (Super Admin selalu memiliki semuanya).
     const flags = await getFeatureFlags();
     const features = Object.fromEntries(
-      ADMIN_FEATURES.map((f) => [f.id, session.role === "SUPERADMIN" ? true : isFeatureEnabled(f, flags)])
+      ADMIN_FEATURES.map((f) => [f.id, session.role === "SUPERADMIN" ? true : isFeatureForRole(f, session.role) && isFeatureEnabled(f, flags)])
     );
     return NextResponse.json({
       ok: true,
