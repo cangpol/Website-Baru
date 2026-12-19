@@ -1,3 +1,4 @@
+import { pageMeta } from "@/lib/seo";
 import { EXTRA_DEFAULTS } from "@/lib/pageContentExtra";
 import { getPageContentMerged } from "@/server/page-content";
 import Navbar from "@/components/Navbar";
@@ -18,10 +19,7 @@ import {
   ArrowRight 
 } from "lucide-react";
 
-export const metadata: Metadata = {
-  title: "Tugas dan Fungsi Bidang Kemahasiswaan - UPITRA Surakarta",
-  description: "Tugas pokok dan fungsi Direktorat Kemahasiswaan Universitas Pignatelli Triputra dalam membina karakter, penalaran, minat bakat, dan kesejahteraan mahasiswa.",
-};
+export const metadata: Metadata = pageMeta("Tugas dan Fungsi Bidang Kemahasiswaan - UPITRA Surakarta", "Tugas pokok dan fungsi Direktorat Kemahasiswaan Universitas Pignatelli Triputra dalam membina karakter, penalaran, minat bakat, dan kesejahteraan mahasiswa.", "/kemahasiswaan/tugas-dan-fungsi");
 
 
 export default async function TugasDanFungsiKemahasiswaanPage() {

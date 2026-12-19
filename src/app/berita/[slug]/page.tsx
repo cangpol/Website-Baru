@@ -11,6 +11,8 @@ import {
   NewsArticle
 } from "@/lib/newsData";
 import { getArticleBySlug as getDbArticleBySlug } from "@/server/articles";
+import { pageMeta } from "@/lib/seo";
+import { siteUrl } from "@/lib/siteUrl";
 
 interface PageProps {
   params: Promise<{
@@ -30,15 +32,9 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     };
   }
 
-  return {
-    title: `${article.title} - UPITRA Surakarta`,
-    description: article.summary || ("excerpt" in article ? (article as any).excerpt : article.title),
-    openGraph: {
-      title: article.title,
-      description: article.summary || ("excerpt" in article ? (article as any).excerpt : article.title),
-      images: [article.coverImage || ("imageUrl" in article ? (article as any).imageUrl : "/images/kegiatan.jpg")],
-    },
-  };
+  const ringkasan = article.summary || article.title;
+  const meta = pageMeta(`${article.title} - UPITRA`, ringkasan, `/berita/${slug}`, article.coverImage || "/images/kegiatan.jpg");
+  return { ...meta, openGraph: { ...meta.openGraph, type: "article" } };
 }
 
 export function generateStaticParams() {
@@ -49,7 +45,7 @@ export function generateStaticParams() {
     }));
 }
 
-export default async function RisetBeritaDetailPage({ params }: PageProps) {
+export default async function BeritaDetailPage({ params }: PageProps) {
   const { slug } = await params;
   
   // 1. Coba baca dari database Prisma
@@ -73,7 +69,7 @@ export default async function RisetBeritaDetailPage({ params }: PageProps) {
       attachmentName: dbArticle.attachmentName || undefined,
       attachmentSize: dbArticle.attachmentSize || undefined,
       publishedDate: dbArticle.publishedAt?.split("T")[0] || new Date().toISOString().split("T")[0],
-      publishedAt: dbArticle.publishedAt || "Hari ini",
+      publishedAt: new Date(dbArticle.publishedAt).toLocaleDateString("id-ID", { timeZone: "Asia/Jakarta", day: "numeric", month: "long", year: "numeric" }),
       readTime: "3 menit baca",
       author: {
         name: dbArticle.authorName || "Humas UPITRA",
@@ -96,6 +92,20 @@ export default async function RisetBeritaDetailPage({ params }: PageProps) {
 
   return (
     <div className="min-h-screen flex flex-col bg-slate-50 text-slate-800 font-sans">
+      <script
+        type="application/ld+json"
+        // "<" di-escape supaya judul tidak dapat menutup tag script.
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "NewsArticle",
+            headline: article.title,
+            image: [new URL(article.coverImage, siteUrl()).href],
+            datePublished: article.publishedDate,
+            author: { "@type": "Organization", name: "Universitas Pignatelli Triputra" },
+          }).replace(/</g, "\\u003c"),
+        }}
+      />
       <Navbar />
 
       <BeritaDetailClientView

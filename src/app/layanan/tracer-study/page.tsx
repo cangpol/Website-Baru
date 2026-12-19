@@ -1,3 +1,4 @@
+import { pageMeta } from "@/lib/seo";
 import { EXTRA_DEFAULTS } from "@/lib/pageContentExtra";
 import { getPageContentMerged } from "@/server/page-content";
 import Navbar from "@/components/Navbar";
@@ -18,10 +19,7 @@ import {
   FileCheck 
 } from "lucide-react";
 
-export const metadata: Metadata = {
-  title: "Tracer Study Alumni - Layanan UPITRA",
-  description: "Portal survei penelusuran lulusan (Tracer Study) Universitas Pignatelli Triputra Surakarta: Evaluasi daya serap kerja, kepuasan pengguna lulusan, dan kuesioner alumni.",
-};
+export const metadata: Metadata = pageMeta("Tracer Study Alumni - Layanan UPITRA", "Portal survei penelusuran lulusan (Tracer Study) Universitas Pignatelli Triputra Surakarta: Evaluasi daya serap kerja, kepuasan pengguna lulusan, dan kuesioner alumni.", "/layanan/tracer-study");
 
 
 

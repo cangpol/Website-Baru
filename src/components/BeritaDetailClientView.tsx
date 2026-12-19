@@ -127,7 +127,7 @@ export default function BeritaDetailClientView({
   }
 
   const shareText = encodeURIComponent(`${article.title} - Baca selengkapnya di UPITRA Official`);
-  const shareUrl = encodeURIComponent(`https://www.upitra.ac.id/riset/${article.slug}`);
+  const shareUrl = encodeURIComponent(`https://upitra.ac.id/berita/${article.slug}`);
 
   return (
     <main className="flex-1">
@@ -443,7 +443,7 @@ export default function BeritaDetailClientView({
                 {relatedArticles.map((rel) => (
                   <Link
                     key={rel.id}
-                    href={`/riset/${rel.slug}`}
+                    href={`/berita/${rel.slug}`}
                     className="group flex items-start gap-3 p-2 rounded-xl hover:bg-blue-50/60 transition-colors cursor-pointer"
                   >
                     <img

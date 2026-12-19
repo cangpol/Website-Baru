@@ -1,3 +1,4 @@
+import { pageMeta } from "@/lib/seo";
 import { EXTRA_DEFAULTS } from "@/lib/pageContentExtra";
 import { getPageContentMerged } from "@/server/page-content";
 import Navbar from "@/components/Navbar";
@@ -17,10 +18,7 @@ import {
   ArrowRight 
 } from "lucide-react";
 
-export const metadata: Metadata = {
-  title: "Kegiatan Kerjasama - Kerjasama UPITRA",
-  description: "Dokumentasi implementasi program kerjasama nyata UPITRA Surakarta: Campus recruitment, dosen praktisi industri, magang bersertifikat, dan beasiswa ikatan dinas.",
-};
+export const metadata: Metadata = pageMeta("Kegiatan Kerjasama - Kerjasama UPITRA", "Dokumentasi implementasi program kerjasama nyata UPITRA Surakarta: Campus recruitment, dosen praktisi industri, magang bersertifikat, dan beasiswa ikatan dinas.", "/kerjasama/kegiatan-kerjasama");
 
 
 export default async function KegiatanKerjasamaPage() {

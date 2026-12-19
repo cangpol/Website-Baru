@@ -1,3 +1,4 @@
+import { pageMeta } from "@/lib/seo";
 import { EXTRA_DEFAULTS } from "@/lib/pageContentExtra";
 import { getPageContentMerged } from "@/server/page-content";
 import Navbar from "@/components/Navbar";
@@ -18,10 +19,7 @@ import {
   Briefcase 
 } from "lucide-react";
 
-export const metadata: Metadata = {
-  title: "Mitra Kerjasama Strategis - Kerjasama UPITRA",
-  description: "Jejaring kemitraan strategis Universitas Pignatelli Triputra Surakarta: Triputra Group, BUMN, rumah sakit terkemuka, dan perguruan tinggi bereputasi.",
-};
+export const metadata: Metadata = pageMeta("Mitra Kerjasama Strategis - Kerjasama UPITRA", "Jejaring kemitraan strategis Universitas Pignatelli Triputra Surakarta: Triputra Group, BUMN, rumah sakit terkemuka, dan perguruan tinggi bereputasi.", "/kerjasama/mitra-kerjasama");
 
 
 export default async function MitraKerjasamaPage() {

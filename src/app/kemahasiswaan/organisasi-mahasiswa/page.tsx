@@ -1,3 +1,4 @@
+import { pageMeta } from "@/lib/seo";
 import { EXTRA_DEFAULTS } from "@/lib/pageContentExtra";
 import { getPageContentMerged } from "@/server/page-content";
 import Navbar from "@/components/Navbar";
@@ -19,10 +20,7 @@ import {
   HeartHandshake 
 } from "lucide-react";
 
-export const metadata: Metadata = {
-  title: "Organisasi Mahasiswa (Ormawa) & UKM - Kemahasiswaan UPITRA",
-  description: "Direktori organisasi kemahasiswaan Universitas Pignatelli Triputra Surakarta: BEM, DPM, Himpunan Mahasiswa Program Studi (HMPS), dan ragam Unit Kegiatan Mahasiswa (UKM).",
-};
+export const metadata: Metadata = pageMeta("Organisasi Mahasiswa (Ormawa) & UKM - Kemahasiswaan UPITRA", "Direktori organisasi kemahasiswaan Universitas Pignatelli Triputra Surakarta: BEM, DPM, Himpunan Mahasiswa Program Studi (HMPS), dan ragam Unit Kegiatan Mahasiswa (UKM).", "/kemahasiswaan/organisasi-mahasiswa");
 
 
 

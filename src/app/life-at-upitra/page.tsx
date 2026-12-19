@@ -1,3 +1,4 @@
+import { pageMeta } from "@/lib/seo";
 import { getPageContentMerged } from "@/server/page-content";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -22,10 +23,7 @@ import {
 } from "lucide-react";
 import { BANNER_SUBTITLE, BANNER_TITLE } from "@/lib/bannerText";
 
-export const metadata: Metadata = {
-  title: "Life at UPITRA - Dinamika Kehidupan Kampus & Mahasiswa di Surakarta",
-  description: "Jelajahi kehidupan mahasiswa di Universitas Pignatelli Triputra Surakarta. Kota Solo yang asri, organisasi kemahasiswaan aktif, smart campus, dan jejaring komunitas.",
-};
+export const metadata: Metadata = pageMeta("Life at UPITRA - Dinamika Kehidupan Kampus & Mahasiswa di Surakarta", "Jelajahi kehidupan mahasiswa di Universitas Pignatelli Triputra Surakarta. Kota Solo yang asri, organisasi kemahasiswaan aktif, smart campus, dan jejaring komunitas.", "/life-at-upitra");
 
 const PILLAR_ICONS = [MapPin, Users, Building2, HeartHandshake];
 const UKM_ICONS = [Sparkles, Music, Award, HeartHandshake];

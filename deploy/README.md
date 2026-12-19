@@ -379,6 +379,22 @@ to change; anything saved on the new sites in the meantime stays in its database
 
 **Afterwards:** the `new` and `pmb-new` records can be deleted, and the TTLs raised again.
 
+### Before and after the switch: login, search engines, DNS security
+
+- **SSO:** in the Azure app registration add the redirect URI
+  `https://upitra.ac.id/api/auth/sso/callback` *before* the switch.
+- **Search engines:** `robots.txt` blocks everything until the site runs as
+  `upitra.ac.id`. Afterwards check `/robots.txt`, then submit
+  `https://upitra.ac.id/sitemap.xml` in Google Search Console.
+- **DKIM first:** enable it for `upitra.ac.id` in Microsoft 365 Defender and add the
+  two `selector1`/`selector2._domainkey` CNAME records it shows.
+- **DMARC** (TXT `_dmarc`): start with
+  `v=DMARC1; p=quarantine; pct=100; rua=mailto:<mailbox for reports>`. After a few
+  weeks of clean reports change `p=quarantine` to `p=reject`.
+- **CAA** (both are needed; the subdomains use Let's Encrypt, ZeroSSL and Sectigo):
+  `0 issue "letsencrypt.org"` and `0 issue "sectigo.com"`. Check that no other
+  certificate authority is in use before adding them.
+
 ## Useful commands
 
 In `/opt/upitra/Website-Baru/deploy`, plain `docker compose` means the website

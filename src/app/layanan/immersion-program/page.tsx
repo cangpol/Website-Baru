@@ -1,3 +1,4 @@
+import { pageMeta } from "@/lib/seo";
 import { EXTRA_DEFAULTS } from "@/lib/pageContentExtra";
 import { getPageContentMerged } from "@/server/page-content";
 import Navbar from "@/components/Navbar";
@@ -18,10 +19,7 @@ import {
   Award 
 } from "lucide-react";
 
-export const metadata: Metadata = {
-  title: "Triputra Immersion Program - Layanan Unggulan UPITRA",
-  description: "Program unggulan Triputra Immersion: Pengalaman kerja langsung mahasiswa UPITRA di unit bisnis Triputra Group di seluruh Indonesia dengan mentoring eksekutif.",
-};
+export const metadata: Metadata = pageMeta("Triputra Immersion Program - Layanan Unggulan UPITRA", "Program unggulan Triputra Immersion: Pengalaman kerja langsung mahasiswa UPITRA di unit bisnis Triputra Group di seluruh Indonesia dengan mentoring eksekutif.", "/layanan/immersion-program");
 
 
 

@@ -1,3 +1,4 @@
+import { pageMeta } from "@/lib/seo";
 import { redirect } from "next/navigation";
 import Image from "next/image";
 import type { Metadata } from "next";
@@ -10,11 +11,7 @@ import { getPageContentMerged } from "@/server/page-content";
 import PagePreload from "@/server/page-preload";
 import { BANNER_SUBTITLE, BANNER_TITLE, BANNER_SHADE } from "@/lib/bannerText";
 
-export const metadata: Metadata = {
-  title: "Profil Kampus UPITRA - Universitas Pignatelli Triputra",
-  description:
-    "Mengenal lebih dekat Universitas Pignatelli Triputra: transformasi kelembagaan, sejarah, kolaborasi dengan Triputra Group, serta video profil kampus.",
-};
+export const metadata: Metadata = pageMeta("Profil Kampus UPITRA - Universitas Pignatelli Triputra", "Mengenal lebih dekat Universitas Pignatelli Triputra: transformasi kelembagaan, sejarah, kolaborasi dengan Triputra Group, serta video profil kampus.", "/profil");
 
 export default async function ProfilPage({
   searchParams,

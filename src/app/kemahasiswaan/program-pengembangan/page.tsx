@@ -1,3 +1,4 @@
+import { pageMeta } from "@/lib/seo";
 import { EXTRA_DEFAULTS } from "@/lib/pageContentExtra";
 import { getPageContentMerged } from "@/server/page-content";
 import Navbar from "@/components/Navbar";
@@ -18,10 +19,7 @@ import {
   GraduationCap 
 } from "lucide-react";
 
-export const metadata: Metadata = {
-  title: "Program Pengembangan Mahasiswa - Kemahasiswaan UPITRA",
-  description: "Program unggulan pengembangan karakter, kepemimpinan Triputra DNA, Latihan Keterampilan Manajemen Mahasiswa (LKMM), dan pembinaan prestasi di UPITRA.",
-};
+export const metadata: Metadata = pageMeta("Program Pengembangan Mahasiswa - Kemahasiswaan UPITRA", "Program unggulan pengembangan karakter, kepemimpinan Triputra DNA, Latihan Keterampilan Manajemen Mahasiswa (LKMM), dan pembinaan prestasi di UPITRA.", "/kemahasiswaan/program-pengembangan");
 
 
 export default async function ProgramPengembanganMahasiswaPage() {

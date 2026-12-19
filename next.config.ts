@@ -2,6 +2,7 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   output: "standalone",
+  poweredByHeader: false,
   turbopack: {
     rules: {
       "*.css": {
@@ -51,6 +52,13 @@ const nextConfig: NextConfig = {
             key: "Permissions-Policy",
             value: "camera=(), microphone=(), geolocation=()",
           },
+          { key: "Cross-Origin-Opener-Policy", value: "same-origin" },
+          // Ditegakkan: aturan yang aman. Aturan sumber daya penuh masih Report-Only.
+          { key: "Content-Security-Policy", value: "object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'" },
+          {
+            key: "Content-Security-Policy-Report-Only",
+            value: "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self'; frame-src https://www.youtube.com https://www.youtube-nocookie.com https://www.google.com https://drive.google.com; media-src 'self' https:",
+          },
           ...(process.env.NODE_ENV === "production"
             ? [
                 {
@@ -89,16 +97,15 @@ const nextConfig: NextConfig = {
       { source: "/profil/pimpinan-universitas", destination: "/profil?tab=pimpinan", permanent: true },
       { source: "/profil/berita-kampus", destination: "/#berita-kampus", permanent: true },
       { source: "/profil/pengumuman", destination: "/profil?tab=pengumuman", permanent: true },
-      {
-        source: "/berita",
-        destination: "/riset",
-        permanent: true,
-      },
-      {
-        source: "/berita/:slug*",
-        destination: "/riset/:slug*",
-        permanent: true,
-      },
+      // Berita memakai /berita/<slug> seperti situs lama; alamat /riset/<slug> dialihkan.
+      { source: "/riset/:slug((?!pusat-penelitian-dan-publikasi)[^/]+)", destination: "/berita/:slug", permanent: true },
+      // Alamat lain dari situs lama.
+      { source: "/pengumuman/:path*", destination: "/profil?tab=pengumuman", permanent: true },
+      { source: "/program-studi/:path*", destination: "/akademik", permanent: true },
+      { source: "/about", destination: "/profil", permanent: true },
+      { source: "/brosur", destination: "/ebrochure", permanent: true },
+      { source: "/video", destination: "/profil", permanent: true },
+      { source: "/cari", destination: "/berita", permanent: true },
     ];
   },
 };

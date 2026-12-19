@@ -537,7 +537,7 @@ export default function AdminRisetPage() {
                                 {art.title}
                               </div>
                               <div className="text-[11px] text-slate-400 font-mono">
-                                /riset/{art.slug}
+                                /berita/{art.slug}
                               </div>
                               {art.summary && (
                                 <p className="text-xs text-slate-500 line-clamp-1">
@@ -586,7 +586,7 @@ export default function AdminRisetPage() {
                         <td className="py-4 px-5 text-right">
                           <div className="flex items-center justify-end gap-1.5">
                             <Link
-                              href={`/riset/${art.slug}`}
+                              href={`/berita/${art.slug}`}
                               target="_blank"
                               title="Lihat Halaman Publik"
                               className="p-1.5 rounded-lg bg-slate-100 text-slate-600 hover:bg-slate-200 transition-colors"
@@ -950,7 +950,7 @@ export default function AdminRisetPage() {
                   </button>
                 </div>
                 <div className="flex items-center bg-slate-50 border border-slate-200 rounded-xl px-3 focus-within:border-blue-500 focus-within:bg-white">
-                  <span className="text-slate-400 font-mono text-[11px] shrink-0">/riset/</span>
+                  <span className="text-slate-400 font-mono text-[11px] shrink-0">/berita/</span>
                   <input
                     type="text"
                     required

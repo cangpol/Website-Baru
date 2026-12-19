@@ -170,7 +170,7 @@ export default async function HomepageNewsEvents() {
 
                   <div className="px-6 pb-6 pt-1">
                     <Link
-                      href={`/riset/${item.slug}`}
+                      href={`/berita/${item.slug}`}
                       className="inline-flex items-center gap-1.5 text-xs font-bold text-[#006bbd] group-hover:text-[#072b61] transition-colors"
                     >
                       <span>Baca Selengkapnya</span>

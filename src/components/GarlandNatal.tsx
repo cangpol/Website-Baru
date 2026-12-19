@@ -1,6 +1,5 @@
-// Untaian daun cemara dengan lampu, bola, dan lonceng di atas halaman, di bawah navbar (Tema Natal).
+// Gambar untaian daun cemara dengan lampu, bola, dan lonceng (Tema Natal).
 
-const LEBAR = 480; // satu modul: dua lengkungan
 const HIJAU = ["#2f5d34", "#457a3f", "#6b8f4e"];
 
 // Titik dan arah pada lengkungan yang menggantung dari (x0,6) ke (x0+240,6).
@@ -57,29 +56,23 @@ function Lonceng() {
   );
 }
 
-export default function GarlandNatal() {
+/** Satu modul untaian cemara; dipakai HiasanTema.tsx. */
+export function ModulNatal({ m }: { m: number }) {
   return (
-    <div className="absolute inset-x-0 top-16 z-40 h-[34px] overflow-hidden sm:h-[46px]">
-      {/* Untaian digambar setinggi 76px lalu diperkecil (HP 45%, layar lebar 60%). */}
-      <svg className="h-[76px] w-[223%] origin-top-left scale-45 sm:w-[167%] sm:scale-60">
-        {Array.from({ length: 10 }, (_, m) => (
-          <g key={m} transform={`translate(${m * LEBAR} 0)`}>
-            <path d="M0 6Q120 52 240 6Q360 52 480 6" fill="none" stroke="#5b3a1a" strokeWidth="4" />
-            {DAUN.map((d, i) => (
-              <path key={i} d={d} stroke={HIJAU[i]} strokeWidth="1.8" strokeLinecap="round" />
-            ))}
-            {LAMPU.map((p, i) => (
-              <g key={i} className="motion-safe:animate-pulse" style={{ animationDelay: `${(i % 4) * 0.4}s` }}>
-                <circle cx={p.x} cy={p.y} r="7" fill="#ffd166" opacity="0.35" />
-                <circle cx={p.x} cy={p.y} r="3.2" fill="#fff3c4" />
-              </g>
-            ))}
-            <Bola x={22} y={42} r={13} warna="#1f7a54" motif="#e9c46a" />
-            {m % 2 ? <Lonceng /> : <Bola x={240} y={48} r={16} warna="#d8b25a" motif="#fff1c1" />}
-            <Bola x={458} y={45} r={13} warna="#b3121f" motif="#f4a3a8" />
-          </g>
-        ))}
-      </svg>
-    </div>
+    <>
+      <path d="M0 6Q120 52 240 6Q360 52 480 6" fill="none" stroke="#5b3a1a" strokeWidth="4" />
+      {DAUN.map((d, i) => (
+        <path key={i} d={d} stroke={HIJAU[i]} strokeWidth="1.8" strokeLinecap="round" />
+      ))}
+      {LAMPU.map((p, i) => (
+        <g key={i} className="motion-safe:animate-pulse" style={{ animationDelay: `${(i % 4) * 0.4}s` }}>
+          <circle cx={p.x} cy={p.y} r="7" fill="#ffd166" opacity="0.35" />
+          <circle cx={p.x} cy={p.y} r="3.2" fill="#fff3c4" />
+        </g>
+      ))}
+      <Bola x={22} y={42} r={13} warna="#1f7a54" motif="#e9c46a" />
+      {m % 2 ? <Lonceng /> : <Bola x={240} y={48} r={16} warna="#d8b25a" motif="#fff1c1" />}
+      <Bola x={458} y={45} r={13} warna="#b3121f" motif="#f4a3a8" />
+    </>
   );
 }

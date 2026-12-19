@@ -1,3 +1,4 @@
+import { pageMeta } from "@/lib/seo";
 import { EXTRA_DEFAULTS } from "@/lib/pageContentExtra";
 import { getPageContentMerged } from "@/server/page-content";
 import Navbar from "@/components/Navbar";
@@ -18,10 +19,7 @@ import {
   FileText 
 } from "lucide-react";
 
-export const metadata: Metadata = {
-  title: "E-Learning & Portal LMS - Layanan UPITRA",
-  description: "Portal perkuliahan daring Learning Management System (LMS) Universitas Pignatelli Triputra Surakarta: Akses materi kuliah digital, kuis interaktif, dan panduan belajar daring.",
-};
+export const metadata: Metadata = pageMeta("E-Learning & Portal LMS - Layanan UPITRA", "Portal perkuliahan daring Learning Management System (LMS) Universitas Pignatelli Triputra Surakarta: Akses materi kuliah digital, kuis interaktif, dan panduan belajar daring.", "/layanan/e-learning");
 
 
 

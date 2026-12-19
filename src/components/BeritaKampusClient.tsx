@@ -31,7 +31,7 @@ export default function BeritaKampusClient({ initialArticles }: BeritaKampusClie
   return (
     <div className="space-y-4">
       {featured && (
-        <Link href={`/riset/${featured.slug}`} className={`${CARD} grid grid-cols-1 md:grid-cols-2`}>
+        <Link href={`/berita/${featured.slug}`} className={`${CARD} grid grid-cols-1 md:grid-cols-2`}>
           <div className="relative min-h-[240px] w-full md:min-h-[320px]">
             <Image src={featured.coverImage} alt={featured.title} fill sizes="(max-width: 768px) 100vw, 600px" unoptimized={!featured.coverImage.startsWith("/")} className="object-cover" />
           </div>
@@ -69,7 +69,7 @@ export default function BeritaKampusClient({ initialArticles }: BeritaKampusClie
       {shown.length > 0 ? (
         <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {(showAll ? shown : shown.slice(0, 6)).map((a) => (
-            <Link key={a.id} href={`/riset/${a.slug}`} className={CARD}>
+            <Link key={a.id} href={`/berita/${a.slug}`} className={CARD}>
               <div className="relative aspect-[16/11] w-full bg-slate-100">
                 <Image src={a.coverImage} alt={a.title} fill sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 400px" unoptimized={!a.coverImage.startsWith("/")} className="object-cover" />
               </div>

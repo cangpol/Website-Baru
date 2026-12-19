@@ -1,5 +1,6 @@
 "use client";
 
+import { HiasanMaskot } from "@/components/HiasanTema";
 import { useState, useRef, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { 
@@ -262,12 +263,7 @@ export default function AIChatAssistant() {
                 className="relative z-10 w-14 h-14 sm:w-24 sm:h-24 object-contain drop-shadow-[0_12px_24px_rgba(2,132,199,0.35)] group-hover:drop-shadow-[0_16px_32px_rgba(2,132,199,0.5)] transition-all duration-300"
               />
 
-              {/* Topi Santa, hanya tampil saat Tema Natal nyala (lihat TemaNatal.tsx) */}
-              <svg aria-hidden viewBox="0 0 48 36" className="hidden [[data-natal]_&]:block absolute -top-1.5 left-1/2 z-20 w-8 sm:-top-2 sm:w-12 -translate-x-[58%] -rotate-12 drop-shadow">
-                <path d="M7 27C10 12 20 3 31 5c7 1 11 7 12 14l-7-5c0 5 1 9 3 13z" fill="#d62828" />
-                <rect x="3" y="25" width="39" height="9" rx="4.5" fill="#fff" />
-                <circle cx="42" cy="20" r="5" fill="#fff" />
-              </svg>
+              <HiasanMaskot />
 
               {/* Active Status Badge (Dekat Headset) */}
               <span className="absolute top-0 right-1 sm:top-1 sm:right-2 z-20 flex h-3 w-3 sm:h-4 sm:w-4">

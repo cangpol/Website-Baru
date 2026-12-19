@@ -1,3 +1,4 @@
+import { pageMeta } from "@/lib/seo";
 import { EXTRA_DEFAULTS } from "@/lib/pageContentExtra";
 import { getPageContentMerged } from "@/server/page-content";
 import Navbar from "@/components/Navbar";
@@ -18,10 +19,7 @@ import {
   GraduationCap 
 } from "lucide-react";
 
-export const metadata: Metadata = {
-  title: "Prestasi & Capaian - Profil UPITRA",
-  description: "Daftar capaian prestasi akademik, rekor serapan kerja lulusan di Triputra Group, akreditasi Baik Sekali, dan torehan juara mahasiswa UPITRA.",
-};
+export const metadata: Metadata = pageMeta("Prestasi & Capaian - Profil UPITRA", "Daftar capaian prestasi akademik, rekor serapan kerja lulusan di Triputra Group, akreditasi Baik Sekali, dan torehan juara mahasiswa UPITRA.", "/profil/prestasi-dan-capaian");
 
 
 

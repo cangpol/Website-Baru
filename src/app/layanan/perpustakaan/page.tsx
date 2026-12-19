@@ -1,3 +1,4 @@
+import { pageMeta } from "@/lib/seo";
 import { EXTRA_DEFAULTS } from "@/lib/pageContentExtra";
 import { getPageContentMerged } from "@/server/page-content";
 import Navbar from "@/components/Navbar";
@@ -18,10 +19,7 @@ import {
   Download 
 } from "lucide-react";
 
-export const metadata: Metadata = {
-  title: "Perpustakaan & E-Resources - Layanan UPITRA",
-  description: "Layanan Perpustakaan Universitas Pignatelli Triputra Surakarta: Katalog OPAC, ribuan e-book, akses jurnal internasional bereputasi, dan ruang baca modern.",
-};
+export const metadata: Metadata = pageMeta("Perpustakaan & E-Resources - Layanan UPITRA", "Layanan Perpustakaan Universitas Pignatelli Triputra Surakarta: Katalog OPAC, ribuan e-book, akses jurnal internasional bereputasi, dan ruang baca modern.", "/layanan/perpustakaan");
 
 
 export default async function PerpustakaanPage() {

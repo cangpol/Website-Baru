@@ -11,6 +11,23 @@ import Footer from "@/components/Footer";
 import { getHomepageContent } from "@/server/homepage";
 import { getPublishedArticles } from "@/server/articles";
 import { getPageContentMerged } from "@/server/page-content";
+import { pageMeta } from "@/lib/seo";
+
+export const metadata = pageMeta(
+  "UPITRA - Universitas Pignatelli Triputra | Campus to Career",
+  "Portal resmi Universitas Pignatelli Triputra (UPITRA) Surakarta. Temukan program studi dan daftar menjadi mahasiswa.",
+  "/"
+);
+
+const ORGANISASI = {
+  "@context": "https://schema.org",
+  "@type": "CollegeOrUniversity",
+  name: "Universitas Pignatelli Triputra",
+  alternateName: "UPITRA",
+  url: "https://upitra.ac.id",
+  logo: "https://upitra.ac.id/images/logo-upitra.png",
+  address: { "@type": "PostalAddress", streetAddress: "Jl. Duwet No. 1, Karangasem, Laweyan", addressLocality: "Surakarta", postalCode: "57145", addressCountry: "ID" },
+};
 
 export default async function HomePage() {
   const [content, articles, tentang] = await Promise.all([
@@ -22,6 +39,7 @@ export default async function HomePage() {
   return (
     <div className="min-h-screen flex flex-col bg-white text-slate-800 relative selection:bg-[#006bbd] selection:text-white font-sans">
       {/* 1. Header & Navigation Bar (Pure White, Sticky ~64px, Logo + Menu + CTA) */}
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ORGANISASI) }} />
       <Navbar />
 
       <main className="flex-1">

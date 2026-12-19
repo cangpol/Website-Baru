@@ -17,6 +17,7 @@ import {
   Handshake,
   Award,
   CalendarDays,
+  Palette,
   Newspaper,
   GraduationCap,
   Microscope,
@@ -85,6 +86,15 @@ const sidebarNavigation: SidebarItem[] = [
     href: "/admin/konten-halaman",
     icon: LayoutDashboard,
     badge: "Gambar & Teks",
+    badgeColor: "bg-blue-500/20 text-sky-200 border-blue-400/30",
+  },
+  {
+    id: "tema",
+    groupTitle: "TEMA",
+    label: "Tema Situs",
+    href: "/admin/tema",
+    icon: Palette,
+    badge: "Hari Raya",
     badgeColor: "bg-blue-500/20 text-sky-200 border-blue-400/30",
   },
   {

@@ -1,3 +1,4 @@
+import { pageMeta } from "@/lib/seo";
 import { EXTRA_DEFAULTS } from "@/lib/pageContentExtra";
 import { getPageContentMerged } from "@/server/page-content";
 import Navbar from "@/components/Navbar";
@@ -15,10 +16,7 @@ import {
   HeartHandshake 
 } from "lucide-react";
 
-export const metadata: Metadata = {
-  title: "Galeri Kegiatan Mahasiswa - Kemahasiswaan UPITRA",
-  description: "Dokumentasi visual momen inspiratif, festival seni, inisiasi mahasiswa baru, dan bakti sosial mahasiswa Universitas Pignatelli Triputra Surakarta.",
-};
+export const metadata: Metadata = pageMeta("Galeri Kegiatan Mahasiswa - Kemahasiswaan UPITRA", "Dokumentasi visual momen inspiratif, festival seni, inisiasi mahasiswa baru, dan bakti sosial mahasiswa Universitas Pignatelli Triputra Surakarta.", "/kemahasiswaan/galeri-kegiatan");
 
 
 export default async function GaleriKegiatanMahasiswaPage() {

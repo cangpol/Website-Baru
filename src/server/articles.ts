@@ -338,7 +338,7 @@ export async function saveArticleAction(id: string | null, rawInput: ArticleInpu
         details: JSON.stringify({ title: updated.title, published: updated.published, slug: updated.slug }),
       });
 
-      await invalidateEntity(CACHE_TAGS.ARTICLES, `/riset/${updated.slug}`);
+      await invalidateEntity(CACHE_TAGS.ARTICLES, `/berita/${updated.slug}`);
       await invalidateEntity(CACHE_TAGS.page(updated.slug), "/riset");
 
       return { ok: true, data: updated, message: "Artikel berhasil diperbarui." };

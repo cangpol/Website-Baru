@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from "react";
 import Image from "next/image";
-import { TopiSanta } from "@/components/HiasanNatal";
+import { HiasanTombol } from "@/components/HiasanTema";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { HomepageHero, defaultHomepageHero } from "@/lib/homepageData";
@@ -45,14 +45,14 @@ export default function HeroSlider({ initialData }: { initialData?: HomepageHero
         </div>
 
         <motion.div 
-          initial={{ opacity: 0, y: 20 }}
+          initial={false}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, ease: "easeOut" }}
           className="relative z-20 max-w-[min(680px,100%)] flex flex-col justify-start gap-5 sm:gap-6"
         >
           <div className="space-y-3 sm:space-y-3.5">
             <motion.h1 
-              initial={{ opacity: 0, y: 16 }}
+              initial={false}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.1, ease: "easeOut" }}
               className="text-[clamp(2rem,4.9vw,4.4rem)] font-extrabold text-white tracking-tight leading-[1.08] drop-shadow-[0_2px_8px_rgba(0,0,0,0.30)] font-sans whitespace-pre-line"
@@ -61,7 +61,7 @@ export default function HeroSlider({ initialData }: { initialData?: HomepageHero
             </motion.h1>
 
             <motion.p 
-              initial={{ opacity: 0, y: 16 }}
+              initial={false}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.2, ease: "easeOut" }}
               className="text-sm sm:text-[clamp(13px,1.15vw,16px)] text-white leading-[1.4] font-medium max-w-xs sm:max-w-[min(42vw,480px)] drop-shadow-[0_1px_4px_rgba(0,0,0,0.25)]"
@@ -71,12 +71,12 @@ export default function HeroSlider({ initialData }: { initialData?: HomepageHero
           </div>
 
           <motion.div
-            initial={{ opacity: 0, y: 16 }}
+            initial={false}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.3, ease: "easeOut" }}
           >
             <span className="relative inline-block">
-            <TopiSanta className="-top-7 -right-7 z-10 w-16 rotate-6" />
+            <HiasanTombol />
             <Link
               href={hero.ctaHref || "https://pmb.upitra.ac.id"}
               target="_blank"

@@ -14,7 +14,7 @@ function CountUp({ value }: { value: string }) {
   const reduceMotion = useReducedMotion();
   const ref = useRef<HTMLSpanElement>(null);
   const inView = useInView(ref, { once: true });
-  const [n, setN] = useState(0);
+  const [n, setN] = useState<number | null>(null); // null: belum dianimasikan, tampilkan nilai asli
 
   useEffect(() => {
     if (!animated || !inView) return;
@@ -34,7 +34,7 @@ function CountUp({ value }: { value: string }) {
   return (
     <span ref={ref}>
       {match[1]}
-      {n}
+      {n ?? match[2]}
       {match[3]}
     </span>
   );

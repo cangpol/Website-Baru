@@ -1,3 +1,4 @@
+import { pageMeta } from "@/lib/seo";
 import { EXTRA_DEFAULTS } from "@/lib/pageContentExtra";
 import { getPageContentMerged } from "@/server/page-content";
 import { getMouList } from "@/server/partners";
@@ -18,10 +19,7 @@ import {
   CheckCircle2 
 } from "lucide-react";
 
-export const metadata: Metadata = {
-  title: "Daftar Kerjasama (MoU & MoA) - Kerjasama UPITRA",
-  description: "Direktori dokumen resmi nota kesepahaman (MoU) dan perjanjian kerjasama (MoA) aktif antara UPITRA Surakarta dengan institusi mitra industri, universitas, dan pemerintah.",
-};
+export const metadata: Metadata = pageMeta("Daftar Kerjasama (MoU & MoA) - Kerjasama UPITRA", "Direktori dokumen resmi nota kesepahaman (MoU) dan perjanjian kerjasama (MoA) aktif antara UPITRA Surakarta dengan institusi mitra industri, universitas, dan pemerintah.", "/kerjasama/daftar-kerjasama");
 
 
 export default async function DaftarKerjasamaPage() {
