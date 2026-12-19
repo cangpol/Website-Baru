@@ -68,8 +68,28 @@ export default function TemaSitus() {
       warna: jenis.warna[i % jenis.warna.length],
     }));
 
+    // Kejutan saat digulir: partikel memudar, lalu turun lagi dari atas setelah jeda (2–8 detik, makin bawah makin lama).
+    let tunda = 0;
+    let pudar = 1;
+    let yLama = window.scrollY;
+    const gulir = () => {
+      const y = window.scrollY;
+      if (y <= 150) tunda = 0;
+      else if (y > yLama) tunda = performance.now() + 2000 + 6000 * Math.min(1, y / (document.documentElement.scrollHeight - window.innerHeight));
+      yLama = y;
+    };
+    window.addEventListener("scroll", gulir, { passive: true });
+
     const gambar = () => {
+      frame = requestAnimationFrame(gambar);
       ctx.clearRect(0, 0, canvas.width, canvas.height);
+      if (performance.now() < tunda) {
+        pudar = Math.max(0, pudar - 0.04);
+        if (pudar === 0) return;
+      } else {
+        if (pudar === 0) for (const s of butir) Object.assign(s, { x: Math.random() * canvas.width, y: -Math.random() * canvas.height });
+        pudar = 1;
+      }
       for (const s of butir) {
         s.y += s.v;
         s.fase += 0.01;
@@ -79,6 +99,7 @@ export default function TemaSitus() {
           s.x = Math.random() * canvas.width;
         }
         ctx.save();
+        ctx.globalAlpha = pudar;
         ctx.translate(s.x, s.y);
         if (jenis.bentuk !== "salju") ctx.rotate(s.fase);
         // Bayangan supaya warna terang tetap terlihat di latar putih.
@@ -88,7 +109,6 @@ export default function TemaSitus() {
         lukis(ctx, jenis.bentuk, s.r);
         ctx.restore();
       }
-      frame = requestAnimationFrame(gambar);
     };
     gambar();
     window.addEventListener("resize", ukur);
@@ -96,6 +116,7 @@ export default function TemaSitus() {
     return () => {
       cancelAnimationFrame(frame);
       window.removeEventListener("resize", ukur);
+      window.removeEventListener("scroll", gulir);
       ctx.clearRect(0, 0, canvas.width, canvas.height);
     };
   }, [aktif, tema]);
