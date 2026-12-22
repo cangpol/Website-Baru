@@ -8,7 +8,7 @@
 #   upitra-pmb      /opt/upitra/PMB/deploy/docker-compose.yml   pmb-api, pmb-web
 #   upitra-sarpras  /opt/upitra/SI-Sarpras/deploy/docker-compose.yml   sarpras-web, sarpras-db (own MySQL)
 #   upitra-helpdesk /opt/upitra/IT-Service-Solution/deploy/docker-compose.yml   helpdesk-api, helpdesk-web, helpdesk-db (own PostgreSQL)
-#   partnership-ten /opt/upitra/Tracker-TEN/deploy/docker-compose.yml   partnership-web, partnership-db (own PostgreSQL)
+#   partnership-ten /opt/ten/Tracker-TEN/deploy/docker-compose.yml   partnership-web, partnership-db (own PostgreSQL)
 #
 # Start this one first: it creates the shared networks the app stacks join.
 #   docker compose -f infra.yml up -d

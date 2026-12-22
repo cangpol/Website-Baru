@@ -119,7 +119,7 @@
 
 # ---------------------------------------------------------------------------
 # Partnership TEN (cangpol/Tracker-TEN, stack partnership-ten in
-# /opt/upitra/Tracker-TEN/deploy): one Node server for the API and the React app
+# /opt/ten/Tracker-TEN/deploy): one Node server for the API and the React app
 # ---------------------------------------------------------------------------
 {$PARTNERSHIPS_DOMAIN} {
 	import security
