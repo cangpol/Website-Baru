@@ -65,15 +65,16 @@ export default function HomepageImmersion({ initialData }: { initialData?: Homep
   if (poster) {
     return (
       <section className="w-full bg-white" aria-label="Program Immersion 3+1">
-        <div className="mx-auto w-full max-w-[1440px]">
+        {/* Latar dan rasio tetap menjaga ruang poster selama gambar dimuat; berkas /uploads/ ikut dikecilkan otomatis. */}
+        <div className="mx-auto w-full max-w-[1440px] bg-slate-50" style={{ aspectRatio: "1440 / 880" }}>
           <Image
             src={poster}
             alt="Poster Program Immersion 3+1 UPITRA"
             width={1440}
-            height={934}
-            sizes="100vw"
-            unoptimized={poster.startsWith("/uploads/") || poster.startsWith("http")}
-            className="h-auto w-full"
+            height={880}
+            sizes="(max-width: 1440px) 100vw, 1440px"
+            unoptimized={poster.startsWith("http")}
+            className="h-full w-full object-contain"
           />
         </div>
       </section>
