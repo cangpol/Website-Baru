@@ -24,7 +24,8 @@ const columns: Col[][] = [
   ],
   [
     { title: "Kemahasiswaan", links: [["Organisasi", "/kemahasiswaan/organisasi-mahasiswa"], ["Unit Kegiatan Mahasiswa", "/kemahasiswaan"]] },
-    { title: "Kerjasama", links: [["Mitra Kerjasama", "/kerjasama/mitra-kerjasama"], ["Galeri Kegiatan Kerjasama", "/kerjasama/kegiatan-kerjasama"]] },
+    // Kolom Kerjasama disembunyikan sementara, sejalan dengan menu navbar. Buka komentar untuk menampilkannya lagi.
+    // { title: "Kerjasama", links: [["Mitra Kerjasama", "/kerjasama/mitra-kerjasama"], ["Galeri Kegiatan Kerjasama", "/kerjasama/kegiatan-kerjasama"]] },
   ],
   [{ title: "Portal Kampus", links: [["Ekosistem Kampus", "/layanan"], ["Media Sosial", "https://instagram.com"]] }],
 ];
