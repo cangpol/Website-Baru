@@ -118,7 +118,7 @@ export default function Footer() {
         </div>
 
         <p className="mt-12 text-center text-[13px] italic">
-          Copyright © {new Date().getFullYear()} UPITRA. All rights reserved. Powered by Marketing &amp; IT UPITRA. #raisokerjo
+          Copyright © {new Date().getFullYear()} UPITRA. All rights reserved.
         </p>
       </div>
     </footer>
