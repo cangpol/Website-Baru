@@ -18,7 +18,8 @@ const navLinks = [
   { href: "/akademik", label: "Akademik" },
   { href: "/riset", label: "Riset" },
   { href: "/kemahasiswaan", label: "Kemahasiswaan" },
-  { href: "/kerjasama", label: "Kerjasama" },
+  // Kerjasama disembunyikan sementara; halamannya tetap ada. Aktifkan lagi dengan membuka komentar ini.
+  // { href: "/kerjasama", label: "Kerjasama" },
   { href: "/layanan", label: "Portal Kampus" },
 ];
 
