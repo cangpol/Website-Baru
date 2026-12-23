@@ -138,6 +138,19 @@ function FormattedMessage({ content, isUser }: { content: string; isUser: boolea
 
 export default function AIChatAssistant() {
   const [open, setOpen] = useState(false);
+  // Saat digulir ke bawah maskot menyelinap ke tepi kanan agar tidak menutupi konten.
+  const [menepi, setMenepi] = useState(false);
+  useEffect(() => {
+    let yLama = window.scrollY;
+    const gulir = () => {
+      const y = window.scrollY;
+      if (y < 300 || y < yLama - 8) setMenepi(false);
+      else if (y > yLama + 8) setMenepi(true);
+      yLama = y;
+    };
+    window.addEventListener("scroll", gulir, { passive: true });
+    return () => window.removeEventListener("scroll", gulir);
+  }, []);
   const [messages, setMessages] = useState<Message[]>([
     {
       role: "ai",
@@ -230,7 +243,7 @@ export default function AIChatAssistant() {
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.8, y: 15 }}
             transition={{ duration: 0.2 }}
-            className="fixed bottom-3 right-3 sm:bottom-8 sm:right-8 z-[10000] flex items-center"
+            className={`fixed bottom-3 right-3 sm:bottom-8 sm:right-8 z-[10000] flex items-center transition-[translate] duration-300 hover:translate-x-0 sm:hover:translate-x-0 focus-within:translate-x-0 sm:focus-within:translate-x-0 ${menepi ? "translate-x-[calc(100%-0.75rem)] sm:translate-x-[calc(100%+0.25rem)]" : ""}`}
           >
             {/* Ambient Glow Pulse Halo */}
             <motion.div
