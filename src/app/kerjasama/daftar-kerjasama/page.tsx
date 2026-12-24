@@ -19,7 +19,7 @@ import {
   CheckCircle2 
 } from "lucide-react";
 
-export const metadata: Metadata = pageMeta("Daftar Kerjasama (MoU & MoA) - Kerjasama UPITRA", "Direktori dokumen resmi nota kesepahaman (MoU) dan perjanjian kerjasama (MoA) aktif antara UPITRA Surakarta dengan institusi mitra industri, universitas, dan pemerintah.", "/kerjasama/daftar-kerjasama");
+export const metadata: Metadata = pageMeta("Daftar Kerjasama (MoU & MoA) - Kerjasama UPITRA", "Direktori dokumen resmi MoU dan MoA aktif antara UPITRA Surakarta dengan mitra industri, universitas, dan pemerintah.", "/kerjasama/daftar-kerjasama");
 
 
 export default async function DaftarKerjasamaPage() {

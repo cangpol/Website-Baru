@@ -57,7 +57,7 @@ const nextConfig: NextConfig = {
           { key: "Content-Security-Policy", value: "object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'" },
           {
             key: "Content-Security-Policy-Report-Only",
-            value: "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self'; frame-src https://www.youtube.com https://www.youtube-nocookie.com https://www.google.com https://drive.google.com; media-src 'self' https:",
+            value: "default-src 'self'; script-src 'self' 'unsafe-inline' https://translate.google.com https://translate.googleapis.com https://www.gstatic.com; style-src 'self' 'unsafe-inline' https://www.gstatic.com https://translate.googleapis.com; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https://translate.googleapis.com; frame-src https://www.youtube.com https://www.youtube-nocookie.com https://www.google.com https://drive.google.com; media-src 'self' https:",
           },
           ...(process.env.NODE_ENV === "production"
             ? [

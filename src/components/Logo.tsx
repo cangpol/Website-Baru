@@ -12,6 +12,7 @@ export default function Logo({ className = "", showText = true }: LogoProps) {
       href="/" 
       className={`inline-flex items-center gap-2.5 sm:gap-3 group shrink-0 select-none ${className}`} 
       aria-label="UPITRA Beranda"
+      translate="no"
     >
       <div className="relative w-8 h-8 sm:w-9 sm:h-9 shrink-0">
         <Image

@@ -3,6 +3,7 @@ import { Montserrat } from "next/font/google";
 import "./globals.css";
 import { siteUrl } from "@/lib/siteUrl";
 import TemaSitus from "@/components/TemaSitus";
+import TerjemahanSitus from "@/components/TerjemahanSitus";
 
 const montserrat = Montserrat({
   subsets: ["latin"],
@@ -37,6 +38,7 @@ export default function RootLayout({
       <body className="min-h-full flex flex-col font-sans bg-white text-slate-800">
         {children}
         <TemaSitus />
+        <TerjemahanSitus />
       </body>
     </html>
   );

@@ -23,7 +23,7 @@ import {
 } from "lucide-react";
 import { BANNER_SUBTITLE, BANNER_TITLE } from "@/lib/bannerText";
 
-export const metadata: Metadata = pageMeta("Life at UPITRA - Dinamika Kehidupan Kampus & Mahasiswa di Surakarta", "Jelajahi kehidupan mahasiswa di Universitas Pignatelli Triputra Surakarta. Kota Solo yang asri, organisasi kemahasiswaan aktif, smart campus, dan jejaring komunitas.", "/life-at-upitra");
+export const metadata: Metadata = pageMeta("Life at UPITRA - Kehidupan Kampus & Mahasiswa Surakarta", "Kehidupan mahasiswa Universitas Pignatelli Triputra Surakarta: kota Solo yang asri, organisasi aktif, smart campus, dan jejaring komunitas.", "/life-at-upitra");
 
 const PILLAR_ICONS = [MapPin, Users, Building2, HeartHandshake];
 const UKM_ICONS = [Sparkles, Music, Award, HeartHandshake];

@@ -19,7 +19,7 @@ import {
   FileCheck 
 } from "lucide-react";
 
-export const metadata: Metadata = pageMeta("Tracer Study Alumni - Layanan UPITRA", "Portal survei penelusuran lulusan (Tracer Study) Universitas Pignatelli Triputra Surakarta: Evaluasi daya serap kerja, kepuasan pengguna lulusan, dan kuesioner alumni.", "/layanan/tracer-study");
+export const metadata: Metadata = pageMeta("Tracer Study Alumni - Layanan UPITRA", "Portal survei penelusuran lulusan UPITRA Surakarta: daya serap kerja, kepuasan pengguna lulusan, dan kuesioner alumni.", "/layanan/tracer-study");
 
 
 

@@ -30,6 +30,10 @@
 	import security
 	encode zstd gzip
 	reverse_proxy website:3000 {
+		# Keep retrying for up to 10 s while the container restarts during a deploy,
+		# instead of answering 502 ("no such host") straight away.
+		lb_try_duration 10s
+
 		# The app sends HSTS with includeSubDomains + preload, which would force
 		# HTTPS on every *.upitra.ac.id host (sign, siper, sisdm, vote, ...),
 		# including ones on the old server. Replace it with a header for this host only.

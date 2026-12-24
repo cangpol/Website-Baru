@@ -19,7 +19,7 @@ import {
   FileText 
 } from "lucide-react";
 
-export const metadata: Metadata = pageMeta("E-Learning & Portal LMS - Layanan UPITRA", "Portal perkuliahan daring Learning Management System (LMS) Universitas Pignatelli Triputra Surakarta: Akses materi kuliah digital, kuis interaktif, dan panduan belajar daring.", "/layanan/e-learning");
+export const metadata: Metadata = pageMeta("E-Learning & Portal LMS - Layanan UPITRA", "Portal perkuliahan daring (LMS) UPITRA Surakarta: materi kuliah digital, kuis interaktif, dan panduan belajar daring.", "/layanan/e-learning");
 
 
 

@@ -22,7 +22,7 @@ import {
 } from "lucide-react";
 import { BANNER_SUBTITLE, BANNER_TITLE } from "@/lib/bannerText";
 
-export const metadata: Metadata = pageMeta("Visi, Misi & 7 Tujuan Strategis - Universitas Pignatelli Triputra (UPITRA)", "Visi, 6 Misi resmi, dan 7 Tujuan Strategis UPITRA Surakarta. Membangun generasi unggul berkarakter Triputra DNA, berintegritas, dan berdaya saing industri.", "/visi-misi");
+export const metadata: Metadata = pageMeta("Visi, Misi & 7 Tujuan Strategis - UPITRA", "Visi, 6 Misi resmi, dan 7 Tujuan Strategis UPITRA Surakarta. Membangun generasi unggul berkarakter Triputra DNA, berintegritas, dan berdaya saing industri.", "/visi-misi");
 
 
 

@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
+import { SESSION_COOKIE_NAME, verifySessionToken } from "@/lib/sessionToken";
 
 // Next.js 16 Gateway Proxy (Menggantikan middleware konvensional)
 export function proxy(request: NextRequest) {
@@ -12,13 +13,16 @@ export function proxy(request: NextRequest) {
     return NextResponse.next();
   }
 
-  // Periksa keberadaan cookie sesi terotentikasi
-  const sessionCookie = request.cookies.get("upitra_session")?.value;
+  // Cookie harus ada dan tanda tangannya sah; cookie palsu atau kedaluwarsa dibuang.
+  const sessionCookie = request.cookies.get(SESSION_COOKIE_NAME)?.value;
 
-  if (!sessionCookie) {
+  if (!sessionCookie || !verifySessionToken(sessionCookie)) {
     const loginUrl = new URL("/u-gate", request.url);
     loginUrl.searchParams.set("redirect", pathname);
-    return NextResponse.redirect(loginUrl);
+    const res = NextResponse.redirect(loginUrl);
+    // Cookie berawalan __Host- hanya bisa dihapus bila atribut Secure ikut dikirim.
+    if (sessionCookie) res.cookies.set(SESSION_COOKIE_NAME, "", { path: "/", maxAge: 0, httpOnly: true, sameSite: "lax", secure: process.env.NODE_ENV === "production" });
+    return res;
   }
 
   return NextResponse.next();

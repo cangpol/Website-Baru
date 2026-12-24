@@ -20,7 +20,7 @@ import {
   HeartHandshake 
 } from "lucide-react";
 
-export const metadata: Metadata = pageMeta("Organisasi Mahasiswa (Ormawa) & UKM - Kemahasiswaan UPITRA", "Direktori organisasi kemahasiswaan Universitas Pignatelli Triputra Surakarta: BEM, DPM, Himpunan Mahasiswa Program Studi (HMPS), dan ragam Unit Kegiatan Mahasiswa (UKM).", "/kemahasiswaan/organisasi-mahasiswa");
+export const metadata: Metadata = pageMeta("Organisasi Mahasiswa (Ormawa) & UKM - Kemahasiswaan UPITRA", "Direktori organisasi kemahasiswaan UPITRA Surakarta: BEM, DPM, Himpunan Mahasiswa Program Studi (HMPS), dan Unit Kegiatan Mahasiswa (UKM).", "/kemahasiswaan/organisasi-mahasiswa");
 
 
 

@@ -23,7 +23,7 @@ import {
   Download 
 } from "lucide-react";
 
-export const metadata: Metadata = pageMeta("Pusat Penelitian & Publikasi (LPPM) - Riset UPITRA", "Pusat Penelitian dan Publikasi Ilmiah LPPM Universitas Pignatelli Triputra Surakarta: Roadmap riset, jurnal SINTA, skema hibah Triputra Research Grant, dan sentra HKI.", "/riset/pusat-penelitian-dan-publikasi");
+export const metadata: Metadata = pageMeta("Pusat Penelitian & Publikasi (LPPM) - Riset UPITRA", "Pusat Penelitian dan Publikasi Ilmiah LPPM UPITRA Surakarta: roadmap riset, jurnal SINTA, hibah Triputra Research Grant, dan sentra HKI.", "/riset/pusat-penelitian-dan-publikasi");
 
 
 

@@ -18,7 +18,7 @@ import {
 } from "lucide-react";
 import { BANNER_SUBTITLE, BANNER_TITLE } from "@/lib/bannerText";
 
-export const metadata: Metadata = pageMeta("Pimpinan Universitas & Rektorat - Universitas Pignatelli Triputra (UPITRA)", "Profil jajaran Pimpinan Eksekutif Universitas Pignatelli Triputra Surakarta: Rektor, para Wakil Rektor, dan Dekanat 4 Fakultas Unggulan.", "/pimpinan");
+export const metadata: Metadata = pageMeta("Pimpinan Universitas & Rektorat - UPITRA", "Profil jajaran Pimpinan Eksekutif Universitas Pignatelli Triputra Surakarta: Rektor, para Wakil Rektor, dan Dekanat 4 Fakultas Unggulan.", "/pimpinan");
 
 interface PimpinanItem {
   nama: string;

@@ -11,7 +11,7 @@ import {
   NewsArticle
 } from "@/lib/newsData";
 import { getArticleBySlug as getDbArticleBySlug } from "@/server/articles";
-import { pageMeta } from "@/lib/seo";
+import { pageMeta, potongJudul } from "@/lib/seo";
 import { siteUrl } from "@/lib/siteUrl";
 
 interface PageProps {
@@ -33,7 +33,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   }
 
   const ringkasan = article.summary || article.title;
-  const meta = pageMeta(`${article.title} - UPITRA`, ringkasan, `/berita/${slug}`, article.coverImage || "/images/kegiatan.jpg");
+  const meta = pageMeta(`${potongJudul(article.title)} - UPITRA`, ringkasan, `/berita/${slug}`, article.coverImage || "/images/kegiatan.jpg");
   return { ...meta, openGraph: { ...meta.openGraph, type: "article" } };
 }
 

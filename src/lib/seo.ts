@@ -1,5 +1,12 @@
 import type { Metadata } from "next";
 
+/** Potong di batas kata agar <title> muat di hasil pencarian (sekitar 60 karakter dengan akhiran). */
+export function potongJudul(judul: string, maks = 50): string {
+  if (judul.length <= maks) return judul;
+  const potong = judul.slice(0, maks - 1);
+  return `${potong.slice(0, Math.max(potong.lastIndexOf(" "), 20)).replace(/[\s,.:;-]+$/, "")}…`;
+}
+
 /** Judul, canonical, Open Graph, dan Twitter Card satu halaman. Alamat penuh memakai metadataBase di root layout. */
 export function pageMeta(title: string, description: string, path: string, image = "/images/hero-campus.jpg"): Metadata {
   return {

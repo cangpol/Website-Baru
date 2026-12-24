@@ -19,7 +19,7 @@ import {
   ExternalLink 
 } from "lucide-react";
 
-export const metadata: Metadata = pageMeta("Triputra Career Development Center (CDC) - Layanan UPITRA", "Pusat pengembangan karir dan bursa kerja Universitas Pignatelli Triputra Surakarta: Campus hiring eksklusif Triputra Group, konseling karir, dan magang bersertifikat.", "/layanan/career-center");
+export const metadata: Metadata = pageMeta("Triputra Career Development Center (CDC) - Layanan UPITRA", "Pusat pengembangan karir UPITRA Surakarta: campus hiring Triputra Group, konseling karir, bursa kerja, dan magang bersertifikat.", "/layanan/career-center");
 
 
 

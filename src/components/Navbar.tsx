@@ -12,6 +12,7 @@ import {
   ExternalLink
 } from "lucide-react";
 import Logo from "./Logo";
+import PilihanBahasa from "./PilihanBahasa";
 
 const navLinks = [
   { href: "/profil", label: "Profil" },
@@ -100,6 +101,8 @@ export default function Navbar() {
               })}
             </nav>
 
+            <PilihanBahasa className="hidden min-[900px]:inline-flex" />
+
             {/* CTA Button */}
             <Link
               href="https://pmb.upitra.ac.id"
@@ -109,6 +112,8 @@ export default function Navbar() {
             >
               Daftar Sekarang
             </Link>
+
+            <PilihanBahasa className="ml-auto inline-flex min-[900px]:hidden" />
 
             {/* Mobile Hamburger Button (< 1024px) */}
             <button

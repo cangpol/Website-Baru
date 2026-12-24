@@ -17,7 +17,7 @@ import {
   FileText 
 } from "lucide-react";
 
-export const metadata: Metadata = pageMeta("Kalender Akademik TA 2026/2027 - Kemahasiswaan UPITRA", "Jadwal resmi kalender akademik Universitas Pignatelli Triputra Surakarta: Masa perkuliahan semester ganjil dan genap, registrasi KRS, jadwal UTS/UAS, dan wisuda.", "/kemahasiswaan/kalender-akademik");
+export const metadata: Metadata = pageMeta("Kalender Akademik TA 2026/2027 - Kemahasiswaan UPITRA", "Jadwal resmi kalender akademik UPITRA Surakarta: perkuliahan semester ganjil dan genap, registrasi KRS, jadwal UTS/UAS, dan wisuda.", "/kemahasiswaan/kalender-akademik");
 
 
 

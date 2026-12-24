@@ -94,3 +94,8 @@ body {
 .swal-admin-popup .swal2-success-ring { border-color: rgba(2, 132, 199, 0.3) !important; }
 .swal-admin-popup .swal2-success [class^="swal2-success-line"] { background-color: #0284c7 !important; }
 .swal-admin-popup .swal2-timer-progress-bar { background: #0284c7 !important; }
+
+/* Terjemahan otomatis Google: sembunyikan bilah, tooltip, dan sorotan bawaannya. */
+body { top: 0 !important; }
+.goog-te-banner-frame, iframe.skiptranslate, #goog-gt-tt, .goog-tooltip, .goog-tooltip:hover { display: none !important; }
+.goog-text-highlight { background: none !important; box-shadow: none !important; }
