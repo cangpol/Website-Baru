@@ -3,7 +3,7 @@
 import { Suspense } from "react";
 import { useSearchParams } from "next/navigation";
 import { ShieldCheck, ArrowRight, AlertCircle } from "lucide-react";
-import Image from "next/image";
+import Logo from "@/components/Logo";
 
 const ERRORS: Record<string, string> = {
   config: "SSO belum dikonfigurasi di server. Hubungi Biro TI.",
@@ -36,16 +36,7 @@ function UGateLoginForm() {
         
         {/* Header Branding */}
         <div className="text-center space-y-3">
-          <div className="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-white p-2.5 shadow-md shadow-blue-900/10 border border-slate-100 ring-1 ring-blue-50 mx-auto">
-            <Image
-              src="/images/logo.png"
-              alt="Logo UPITRA"
-              width={48}
-              height={48}
-              className="object-contain"
-              priority
-            />
-          </div>
+          <Logo besar className="mx-auto" />
 
           <div>
             <div className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-blue-50 border border-blue-200 text-blue-700 text-[10px] font-bold uppercase tracking-wider mb-1">
