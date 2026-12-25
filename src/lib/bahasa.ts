@@ -1,7 +1,10 @@
 export const BAHASA = [
   { id: "id", label: "ID", nama: "Bahasa Indonesia" },
   { id: "en", label: "EN", nama: "English" },
-  { id: "zh-TW", label: "中文", nama: "繁體中文" },
+  { id: "zh-CN", label: "中文", nama: "简体中文" },
+  { id: "ja", label: "日本語", nama: "日本語" },
+  { id: "pt", label: "PT", nama: "Português" },
+  { id: "de", label: "DE", nama: "Deutsch" },
 ] as const;
 
 export type BahasaId = (typeof BAHASA)[number]["id"];

@@ -32,7 +32,7 @@ export default function TerjemahanSitus() {
     };
 
     window.googleTranslateElementInit = () => {
-      new window.google!.translate.TranslateElement({ pageLanguage: "id", includedLanguages: "en,zh-TW", autoDisplay: false }, "google_translate_element");
+      new window.google!.translate.TranslateElement({ pageLanguage: "id", includedLanguages: "en,zh-CN,ja,pt,de", autoDisplay: false }, "google_translate_element");
     };
     const s = document.createElement("script");
     s.id = "skrip-terjemah";
