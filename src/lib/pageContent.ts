@@ -63,11 +63,13 @@ const CORE_DEFAULTS = {
     about:
       "LPPM (Lembaga Penelitian dan Pengabdian kepada Masyarakat) Universitas Pignatelli Triputra menjadi pusat penelitian, pengabdian, dan inovasi sivitas akademika. LPPM mengoordinasikan perencanaan, pelaksanaan, monitoring, dan evaluasi kegiatan penelitian serta pengabdian kepada masyarakat, mendorong publikasi ilmiah, perlindungan kekayaan intelektual, dan hilirisasi hasil riset melalui kolaborasi dengan mitra industri dan ekosistem Triputra Group.",
     stats: [
-      { value: "625+", label: "Publikasi" },
-      { value: "2013+", label: "Pengabdian" },
-      { value: "1689", label: "Penelitian" },
-      { value: "70+", label: "Kolaborasi Penelitian" },
+      { value: "56", label: "Dokumen Scopus" },
+      { value: "1.576", label: "Dokumen Google Scholar" },
+      { value: "7.268", label: "Sitasi Google Scholar" },
+      { value: "53", label: "Dosen Terindeks SINTA" },
     ],
+    sintaUrl: "https://sinta.kemdiktisaintek.go.id/affiliations/profile/8244696",
+    sintaUpdate: "26 Desember 2026",
     research: Array.from({ length: 8 }, () => ({ title: "Judul Penelitian", meta: "Dosen Peneliti • 2025", image: "/images/kegiatan.jpg" })),
   },
   kemahasiswaan: {
@@ -165,6 +167,8 @@ const CORE_SPECS: Record<CoreContentKey, FieldSpec[]> = {
       { key: "value", label: "Angka", type: "text" },
       { key: "label", label: "Keterangan", type: "text" },
     ] },
+    { key: "sintaUrl", label: "Tautan profil SINTA (https://...; kosongkan untuk menyembunyikan)", type: "text" },
+    { key: "sintaUpdate", label: "Tanggal data SINTA (mis. 26 Desember 2026)", type: "text" },
     { key: "research", label: "Penelitian Terbaru", type: "list", itemLabel: "Penelitian", fields: [
       { key: "title", label: "Judul", type: "text" },
       { key: "meta", label: "Keterangan (peneliti • tahun)", type: "text" },

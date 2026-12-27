@@ -6,7 +6,7 @@ import Footer from "@/components/Footer";
 import FloatingWhatsApp from "@/components/FloatingWhatsApp";
 import Image from "next/image";
 import Link from "next/link";
-import { ChevronRight } from "lucide-react";
+import { ChevronRight, ExternalLink } from "lucide-react";
 import { usePageContent } from "@/lib/usePageContent";
 import { BANNER_SUBTITLE, BANNER_TITLE, BANNER_SHADE } from "@/lib/bannerText";
 
@@ -48,6 +48,9 @@ export default function RisetPortalPage() {
       .catch(() => {});
   }, []);
 
+  // Hanya tautan https yang ditampilkan.
+  const sintaUrl = /^https:\/\//.test(content.sintaUrl ?? "") ? content.sintaUrl : "";
+
   const pad = "mx-auto w-full max-w-[1440px] px-4 sm:px-12 lg:px-[120px]";
 
   return (
@@ -78,8 +81,8 @@ export default function RisetPortalPage() {
         {/* Performa Akademik */}
         <section className="bg-[#e6f0fb] py-10 lg:py-12">
           <div className={`${pad} text-center`}>
-            <h2 className="text-2xl font-extrabold text-[#006bbd]">Performa Akademik 2022-2026</h2>
-            <p className="mt-1 text-xs text-slate-600">Ringkasan capaian penelitian dan pengabdian sivitas akademika UPITRA.</p>
+            <h2 className="text-2xl font-extrabold text-[#006bbd]">Performa Riset &amp; Publikasi</h2>
+            <p className="mt-1 text-xs text-slate-600">Ringkasan capaian penelitian dan publikasi sivitas akademika UPITRA.</p>
             <div className="mt-8 flex flex-wrap justify-center gap-4 lg:gap-5">
               {content.stats.map((s) => (
                 <div key={s.label} className="flex h-[157px] w-[230px] max-w-full flex-col items-center justify-center rounded-xl bg-white px-4 shadow-sm">
@@ -88,6 +91,14 @@ export default function RisetPortalPage() {
                 </div>
               ))}
             </div>
+            {sintaUrl && (
+              <p className="mt-5 text-[11px] text-slate-600">
+                Sumber: SINTA Kemdiktisaintek{content.sintaUpdate ? `, per ${content.sintaUpdate}` : ""}.{" "}
+                <a href={sintaUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 font-semibold text-[#006bbd] hover:underline">
+                  Lihat profil UPITRA di SINTA <ExternalLink className="h-3 w-3" aria-hidden="true" />
+                </a>
+              </p>
+            )}
           </div>
         </section>
 
