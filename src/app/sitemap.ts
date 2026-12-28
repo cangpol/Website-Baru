@@ -4,7 +4,7 @@ import { siteUrl } from "@/lib/siteUrl";
 
 const STATIC = [
   "", "/berita", "/profil", "/profil/prestasi-dan-capaian", "/pimpinan", "/visi-misi", "/akademik",
-  "/riset", "/riset/pusat-penelitian-dan-publikasi",
+  "/riset",
   "/kemahasiswaan", "/kemahasiswaan/kalender-akademik", "/kemahasiswaan/organisasi-mahasiswa",
   "/kemahasiswaan/program-pengembangan", "/kemahasiswaan/tugas-dan-fungsi", "/kemahasiswaan/galeri-kegiatan",
   "/kerjasama", "/kerjasama/daftar-kerjasama", "/kerjasama/kegiatan-kerjasama", "/kerjasama/mitra-kerjasama", "/mitra-kerjasama",

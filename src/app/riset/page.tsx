@@ -5,8 +5,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import FloatingWhatsApp from "@/components/FloatingWhatsApp";
 import Image from "next/image";
-import Link from "next/link";
-import { ChevronRight, ExternalLink } from "lucide-react";
+import { ExternalLink } from "lucide-react";
 import { usePageContent } from "@/lib/usePageContent";
 import { BANNER_SUBTITLE, BANNER_TITLE, BANNER_SHADE } from "@/lib/bannerText";
 
@@ -117,11 +116,6 @@ export default function RisetPortalPage() {
                 </div>
               </article>
             ))}
-          </div>
-          <div className="mt-6 text-right">
-            <Link href="/riset/pusat-penelitian-dan-publikasi" className="inline-flex items-center gap-1 text-xs font-semibold text-[#006bbd] hover:underline">
-              Selengkapnya <ChevronRight className="h-3.5 w-3.5" />
-            </Link>
           </div>
         </section>
 

@@ -2,7 +2,7 @@
 // Editable via /admin/konten-halaman. Defaults are used until an admin saves a page.
 import type { FieldSpec } from "./pageContent";
 
-export const EXTRA_KEYS = ["pimpinan","visi-misi","prestasi-capaian","galeri-kegiatan","kalender-akademik","organisasi-mahasiswa","program-pengembangan","tugas-dan-fungsi","daftar-kerjasama","kegiatan-kerjasama","kelompok-mitra","career-center","e-learning","immersion-program","perpustakaan","tracer-study","pusat-penelitian","entrepreneurship","ebrochure","life-at-upitra","mitra-kerjasama","pengaturan-situs","profil-tentang","profil-dna","pengumuman","profil-banner","fakultas-tautan"] as const;
+export const EXTRA_KEYS = ["pimpinan","visi-misi","prestasi-capaian","galeri-kegiatan","kalender-akademik","organisasi-mahasiswa","program-pengembangan","tugas-dan-fungsi","daftar-kerjasama","kegiatan-kerjasama","kelompok-mitra","career-center","e-learning","immersion-program","perpustakaan","tracer-study","entrepreneurship","ebrochure","life-at-upitra","mitra-kerjasama","pengaturan-situs","profil-tentang","profil-dna","pengumuman","profil-banner","fakultas-tautan"] as const;
 
 export const EXTRA_LABELS = {
   "pimpinan": "Pimpinan",
@@ -21,14 +21,13 @@ export const EXTRA_LABELS = {
   "immersion-program": "Immersion Program",
   "perpustakaan": "Perpustakaan",
   "tracer-study": "Tracer Study",
-  "pusat-penelitian": "Pusat Penelitian & Publikasi",
   "entrepreneurship": "Entrepreneurship",
   "ebrochure": "E-Brosur",
   "life-at-upitra": "Life at UPITRA",
   "mitra-kerjasama": "Daftar Mitra Kerjasama",
   "pengaturan-situs": "Pengaturan Situs (Footer & Kontak)",
   "profil-tentang": "Profil: Tentang UPITRA",
-  "profil-dna": "Profil: UPITRA DNA",
+  "profil-dna": "Profil: Triputra DNA",
   "pengumuman": "Profil: Pengumuman",
   "profil-banner": "Profil: Foto Banner",
   "fakultas-tautan": "Akademik: Alamat Situs Fakultas"
@@ -51,7 +50,6 @@ export const EXTRA_PATHS: Record<string, string> = {
   "immersion-program": "/layanan/immersion-program",
   "perpustakaan": "/layanan/perpustakaan",
   "tracer-study": "/layanan/tracer-study",
-  "pusat-penelitian": "/riset/pusat-penelitian-dan-publikasi",
   "entrepreneurship": "/entrepreneurship",
   "ebrochure": "/ebrochure",
   "life-at-upitra": "/life-at-upitra",
@@ -1097,60 +1095,6 @@ export const EXTRA_DEFAULTS = {
       }
     ]
   },
-  "pusat-penelitian": {
-    "roadmapRiset": [
-      {
-        "bidang": "Kecerdasan Buatan & Transformasi Digital Industri",
-        "fokus": "Pengembangan machine learning, computer vision untuk otomasi industri manufaktur, analitik rantai pasok cerdas, dan keamanan siber.",
-        "fakultas": "Fakultas Sains & Teknologi (FST)"
-      },
-      {
-        "bidang": "Manajemen Berkelanjutan & Ekonomi Sirkular",
-        "fokus": "Strategi keberlanjutan agribisnis, tata kelola logistik hijau (*green supply chain*), akuntansi ESG (Environmental, Social, Governance), dan technopreneurship.",
-        "fakultas": "Fakultas Ekonomi & Bisnis (FEB)"
-      },
-      {
-        "bidang": "Keselamatan Kerja (K3) & Ergonomi Industri",
-        "fokus": "Mitigasi risiko bahaya di perkebunan dan pabrik otomotif, pencegahan musculoskeletal disorders pada pekerja, dan inovasi intervensi fisioterapi.",
-        "fakultas": "Fakultas Ilmu Kesehatan (FIK)"
-      },
-      {
-        "bidang": "Komunikasi Lintas Budaya & Ekowisata Berkelanjutan",
-        "fokus": "Kajian diplomasi bahasa dalam negosiasi bisnis internasional, pelestarian warisan budaya lokal Solo, dan pengembangan desa wisata mandiri.",
-        "fakultas": "Fakultas Sosial Humaniora (FSH)"
-      }
-    ],
-    "jurnalList": [
-      {
-        "nama": "Jurnal Sains Terapan & Komputasi (JSTK UPITRA)",
-        "issn": "e-ISSN: 2985-7821",
-        "index": "Terakreditasi SINTA & Google Scholar",
-        "frekuensi": "2 Terbitan per Tahun (Juni & Desember)",
-        "lingkup": "Informatika, Data Science, Sistem Informasi, Rekayasa Software."
-      },
-      {
-        "nama": "Jurnal Manajemen & Dinamika Korporasi (JMDK)",
-        "issn": "e-ISSN: 2986-1142",
-        "index": "Terakreditasi SINTA & Garuda",
-        "frekuensi": "2 Terbitan per Tahun (April & Oktober)",
-        "lingkup": "Manajemen Strategis, Rantai Pasok, Akuntansi Forensik, Perpajakan."
-      },
-      {
-        "nama": "Jurnal Keselamatan, Kesehatan Kerja & Keperawatan (JK4)",
-        "issn": "e-ISSN: 2987-3450",
-        "index": "Google Scholar & Copernicus Index",
-        "frekuensi": "2 Terbitan per Tahun (Mei & November)",
-        "lingkup": "K3 Industri, Ergonomi, Rehabilitasi Fisioterapi, Asuhan Keperawatan."
-      },
-      {
-        "nama": "Jurnal Humaniora, Bahasa & Pariwisata Nusantara",
-        "issn": "e-ISSN: 2988-5678",
-        "index": "Google Scholar & Garuda",
-        "frekuensi": "2 Terbitan per Tahun (Januari & Juli)",
-        "lingkup": "Hospitality Management, Kajian Linguistik Terapan, Budaya Pariwisata."
-      }
-    ]
-  },
   "entrepreneurship": {
     "alumniStartups": [
       {
@@ -1773,7 +1717,7 @@ export const EXTRA_DEFAULTS = {
     "videoDeskripsi": "Video ini menampilkan profil Universitas Pignatelli Triputra, peresmian gedung baru, fasilitas pembelajaran, kegiatan akademik, serta lingkungan kampus yang mendukung pengembangan mahasiswa menjadi profesional berdaya saing global."
   },
   "profil-dna": {
-    "heading": "UPITRA DNA",
+    "heading": "Triputra DNA",
     "intro": "Triputra DNA merupakan Guiding Values bagi Insan Triputra untuk mewujudnyatakan reason of being Triputra Group yakni “Ada karena Indonesia, oleh Indonesia, dan untuk Indonesia”.\n\nSebagai Guiding Values, maka Triputra DNA dinyatakan sebagai pemersatu dari keberagaman di Triputra Group, sehingga apapun jabatannya; di mana pun perusahaannya; dan sampai kapan pun Insan Triputra akan memiliki keseragaman values. Hal ini juga akan memudahkan kesamaan bahasa dan pemahaman yang pada akhirnya akan mendorong efektivitas sosialisasi dan internalisasi dalam lingkup Triputra Group.",
     "pilar": [
       {
@@ -1805,8 +1749,8 @@ export const EXTRA_DEFAULTS = {
         "image": "/images/dna/kerendahan.jpg"
       }
     ],
-    "ctaJudul": "Which UPITRA DNA Are You?",
-    "ctaTeks": "Yuk, kita coba cek UPITRA DNA mana yang paling ‘kamu’ banget!",
+    "ctaJudul": "Which Triputra DNA Are You?",
+    "ctaTeks": "Yuk, kita coba cek Triputra DNA mana yang paling ‘kamu’ banget!",
     "ctaTombol": "Cek Disini",
     "url": "https://pmb.upitra.ac.id",
     "sideImage": "/images/dna/ajakan.jpg"
@@ -2684,64 +2628,6 @@ export const EXTRA_SPECS: Record<string, FieldSpec[]> = {
           "key": "testimoni",
           "label": "Testimoni",
           "type": "textarea"
-        }
-      ]
-    }
-  ],
-  "pusat-penelitian": [
-    {
-      "key": "roadmapRiset",
-      "label": "Roadmap Riset",
-      "type": "list",
-      "itemLabel": "Roadmap",
-      "fields": [
-        {
-          "key": "bidang",
-          "label": "Bidang",
-          "type": "text"
-        },
-        {
-          "key": "fokus",
-          "label": "Fokus",
-          "type": "textarea"
-        },
-        {
-          "key": "fakultas",
-          "label": "Fakultas",
-          "type": "text"
-        }
-      ]
-    },
-    {
-      "key": "jurnalList",
-      "label": "Daftar Jurnal",
-      "type": "list",
-      "itemLabel": "Jurnal",
-      "fields": [
-        {
-          "key": "nama",
-          "label": "Nama",
-          "type": "text"
-        },
-        {
-          "key": "issn",
-          "label": "Nomor ISSN",
-          "type": "text"
-        },
-        {
-          "key": "index",
-          "label": "Terindeks Di",
-          "type": "text"
-        },
-        {
-          "key": "frekuensi",
-          "label": "Frekuensi",
-          "type": "text"
-        },
-        {
-          "key": "lingkup",
-          "label": "Lingkup",
-          "type": "text"
         }
       ]
     }

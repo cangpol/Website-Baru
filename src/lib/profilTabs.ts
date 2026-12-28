@@ -5,7 +5,7 @@ export const PROFIL_TABS: { key: ProfilTabKey; label: string }[] = [
   { key: "visi-misi", label: "Visi Misi & Tujuan" },
   { key: "pimpinan", label: "Pimpinan Universitas" },
   { key: "pengumuman", label: "Pengumuman" },
-  { key: "dna", label: "UPITRA DNA" },
+  { key: "dna", label: "Triputra DNA" },
 ];
 
 export function isProfilTabKey(value: string | null | undefined): value is ProfilTabKey {

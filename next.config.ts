@@ -97,8 +97,9 @@ const nextConfig: NextConfig = {
       { source: "/profil/pimpinan-universitas", destination: "/profil?tab=pimpinan", permanent: true },
       { source: "/profil/berita-kampus", destination: "/#berita-kampus", permanent: true },
       { source: "/profil/pengumuman", destination: "/profil?tab=pengumuman", permanent: true },
+      { source: "/riset/pusat-penelitian-dan-publikasi", destination: "/riset", permanent: false },
       // Berita memakai /berita/<slug> seperti situs lama; alamat /riset/<slug> dialihkan.
-      { source: "/riset/:slug((?!pusat-penelitian-dan-publikasi)[^/]+)", destination: "/berita/:slug", permanent: true },
+      { source: "/riset/:slug", destination: "/berita/:slug", permanent: true },
       // Alamat lain dari situs lama.
       { source: "/pengumuman/:path*", destination: "/profil?tab=pengumuman", permanent: true },
       { source: "/program-studi/:path*", destination: "/akademik", permanent: true },

@@ -15,12 +15,12 @@ const columns: Col[][] = [
       ["Pimpinan Universitas", "/profil/pimpinan-universitas"],
       ["Berita Kampus", "/#berita-kampus"],
       ["Pengumuman", "/profil/pengumuman"],
-      ["UPITRA DNA", "/profil"],
+      ["Triputra DNA", "/profil"],
     ],
   }],
   [
     { title: "Akademik", links: [["Fakultas dan Program Studi", "/akademik"]] },
-    { title: "Riset", links: [["Pusat Penelitian", "/riset/pusat-penelitian-dan-publikasi"], ["Publikasi Jurnal Ilmiah", "/riset/pusat-penelitian-dan-publikasi"]] },
+    { title: "Riset", links: [["Riset & Publikasi", "/riset"]] },
   ],
   [
     { title: "Kemahasiswaan", links: [["Organisasi", "/kemahasiswaan/organisasi-mahasiswa"], ["Unit Kegiatan Mahasiswa", "/kemahasiswaan"]] },

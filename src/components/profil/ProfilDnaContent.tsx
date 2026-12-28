@@ -17,7 +17,7 @@ const TINGGI_FOTO = ["100%", "109.7%", "112.8%", "111.5%"];
 const WRAP = "mx-auto w-full max-w-[1440px] px-4 sm:px-12 lg:px-[120px]";
 
 export default function ProfilDnaContent() {
-  // Isi diatur di Admin → Profil & Pimpinan → UPITRA DNA.
+  // Isi diatur di Admin → Profil & Pimpinan → Triputra DNA.
   const { content } = usePageContent("profil-dna") as { content: Record<string, unknown> };
   const c = content as Record<string, string>;
   const pilar = ((content.pilar as Pilar[]) ?? []).filter((p) => p?.judul?.trim());
