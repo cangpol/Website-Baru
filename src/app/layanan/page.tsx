@@ -74,14 +74,14 @@ const defaultServices: ServiceCard[] = [
     description: `<p>Platform perkuliahan daring Unity LMS untuk seluruh sivitas akademika.</p>${li(["Materi kuliah 24/7", "Pengumpulan tugas dan kuis", "Video conference"])}`,
   },
   {
-    name: "Career Center",
-    url: "https://ucc.upitra.ac.id",
-    description: `<p>Pusat bimbingan karir dan penyaluran lulusan bersama mitra industri.</p>${li(["Bimbingan karir", "Campus hiring", "Informasi lowongan kerja"])}`,
+    name: "IT Helpdesk",
+    url: "https://panix.upitra.ac.id",
+    description: `<p>Layanan bantuan teknologi informasi untuk sivitas akademika.</p>${li(["Pelaporan kendala TI", "Bantuan akun dan akses", "Pemantauan status tiket"])}`,
   },
   {
-    name: "Tracer Studi",
-    url: "/layanan/tracer-study",
-    description: `<p>Penelusuran lulusan untuk meningkatkan mutu pendidikan dan relevansi dengan dunia kerja.</p>${li(["Survei alumni", "Data penyerapan lulusan"])}`,
+    name: "Tracer & Career Center",
+    url: "https://ucc.upitra.ac.id",
+    description: `<p>Pusat karir dan penelusuran lulusan bersama mitra industri.</p>${li(["Bimbingan karir dan campus hiring", "Informasi lowongan kerja", "Survei alumni (tracer study)"])}`,
   },
   {
     name: "Immersion Program",
