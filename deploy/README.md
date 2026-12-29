@@ -281,9 +281,29 @@ PMB outside busy hours.
    if it uses the database, `upitra_db`. Do not add `ports:`; Caddy reaches it
    inside Docker by service name, so pick a name no other stack uses.
 4. Add a `lms.{$MAIN_DOMAIN} { ... }` block to `Caddyfile` (an example is at the bottom).
-5. Add a DNS A record for `lms` pointing at the VPS.
+5. Add a DNS A record for `lms` pointing at the VPS, and an AAAA record if the
+   VPS already serves IPv6 (section 9).
 6. `docker compose up -d --build` in its folder, then
    `docker compose -f infra.yml restart caddy` here.
+
+## 9. IPv6
+
+Only Caddy talks IPv6. It joins the dual-stack Docker network `upitra_edge`; the
+apps stay on IPv4 behind it. Do these in order, DNS last, because browsers prefer
+IPv6 as soon as an AAAA record exists.
+
+1. The server itself needs a working IPv6 address and default route:
+   `ping -6 -c 3 2606:4700:4700::1111`. Use a static route in netplan: Docker turns on
+   IPv6 forwarding, and the kernel then ignores router advertisements by default.
+2. `sudo ufw status` must list `80/tcp (v6)` and `443/tcp (v6)`.
+3. `cd /opt/upitra/Website-Baru/deploy && git pull && docker compose -f infra.yml up -d caddy`
+   (needs Docker 28+; all sites blink for a few seconds). If it fails on IPv6,
+   the old Caddy container keeps running.
+4. From a different network that has IPv6:
+   `curl -6 -I --resolve upitra.ac.id:443:[<VPS IPv6>] https://upitra.ac.id/`
+5. Add the AAAA records.
+
+Undo: remove the AAAA records first.
 
 ## Moving from the old single stack (once, Dec 2026)
 

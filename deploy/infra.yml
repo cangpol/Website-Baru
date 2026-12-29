@@ -32,6 +32,13 @@ x-logging: &logging
 networks:
   # Docker name: upitra_web. Caddy + every app it proxies to; gives apps internet.
   web:
+  # Docker name: upitra_edge. Only Caddy. Dual-stack, so visitors arriving over
+  # IPv6 keep their real address. (Without it Docker relays IPv6 through its proxy
+  # and every IPv6 visitor looks like one internal address, which breaks the
+  # per-IP login limits in the apps.) Kept separate from "web" so that adding IPv6
+  # does not recreate the network the app stacks are attached to.
+  edge:
+    enable_ipv6: true
   # Docker name: upitra_db. internal = no internet, no host access.
   db:
     internal: true
@@ -64,7 +71,10 @@ services:
       - ./Caddyfile:/etc/caddy/Caddyfile:ro
       - caddy-data:/data
       - caddy-config:/config
-    networks: [web]
+    networks:
+      web:
+      edge:
+        gw_priority: 1   # publish 80/443 through the dual-stack network
     logging: *logging
 
   # ---------------------------------------------------------------------------
