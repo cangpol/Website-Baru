@@ -1,5 +1,5 @@
 # Caddy gets and renews HTTPS certificates by itself (Let's Encrypt).
-# This only works once the DNS A records point at this server.
+# This only works once the DNS A (and AAAA, if any) records point at this server.
 # Host names come from .env (MAIN_DOMAIN, WWW_DOMAIN, PMB_DOMAIN, SARPRAS_DOMAIN,
 # HELPDESK_DOMAIN, PARTNERSHIPS_DOMAIN) through infra.yml.
 # Apps run in their own Compose projects; Caddy reaches them by service name on
